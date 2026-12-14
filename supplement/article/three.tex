@@ -1,0 +1,63 @@
+\section{Families containing a triple}\label{sec:three}
+
+\begin{proposition}\label{three:bound}
+If \(n\ge28\) and a legal family \(\F\) on \(I_n\) has a member of
+size three, then \(\card{\F}\le B(n)\).
+\end{proposition}
+
+We distinguish the triples by the size of their intersection.
+With one common site we study their link graph. For empty
+intersection a few witnesses suffice. With two or more common
+sites we use the first row sizes at which the common intersection
+drops to one site or becomes empty.
+
+Lemma~\ref{three:center} also applies in the pair case. Its
+proof uses Proposition~\ref{pairs:bound} only for
+\(28\le n\le51\). Write \(N=n-1\).
+
+To count genuine rows we use \(S(L,k)\) from Lemma~\ref{lem:stock}.
+At each pitch \(d\) all genuine members of pitch \(d\) occupy one
+residue class modulo \(d\). Count eligible segments spanning the
+common integer pivot \(c\), maximize over residue classes at each
+pitch and sum. For a sharper bound, the starting sites of any
+two members agree modulo the gcd of their pitches. By the Chinese
+remainder theorem we may fix a residue modulo \(l\), require
+agreement modulo \(\gcd(d,l)\) and maximize over the \(l\) choices.
+
+Assign each row through \(h\) to its first contact with an
+ordered witness \(A\) missing \(h\). Contact \(x\) on \(A\) gives
+the slot \(\{h,x\}\). For \(a\) contacts after \(i\)
+exclusions the crooked count is at most
+\(V_i(a)=a(n-i-2)-\binom a2\) by Lemma~\ref{lem:sparse}, before
+the refinements of \eqref{eq:first}. Ordinary members reduce
+this allowance. Suppose \(f\) of them use \(b\) slots. In slot \(j\)
+let \(v_j\) count sites of their union outside the span of the
+contact pair, with \(v_j=0\) for an empty slot. Lemma~\ref{lem:support}
+saves \(v_j\) in that slot. Counting possible endpoints gives
+\[
+ 4f\le\sum_j(v_j+2)^2\le(2+\textstyle\sum_jv_j)^2+4(b-1).
+\]
+We may therefore subtract the following amount from the crooked count.
+\[
+ D_b(f)=\max\{0,\ceil{\sqrt{(4f-4b+4)_+}}-2\}.
+ \tag{T1}\label{three:discount}
+\]
+Both this function and \(f-D_b(f)\) are nondecreasing on the integers.
+
+\input{three/links}
+
+\subsection{Reduction by the common sites of the triples}
+Suppose \(\F\) is strict and contains a triple. By
+Proposition~\ref{pairs:bound} and Lemma~\ref{lem:replace}, every
+pair misses at least two members. Thus the minimum size is three
+and no site is common to all rows. The intersection of the
+family \(\mathcal T\) of triple members has size \(0,1,2,3\).
+Lemma~\ref{three:center} settles size one.
+
+\input{three/empty}
+
+\input{three/thresholds}
+
+\input{three/prefix}
+
+\input{three/positions}

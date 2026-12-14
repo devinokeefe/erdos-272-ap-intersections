@@ -1,0 +1,155 @@
+\section{Reduction by the minimum size}\label{sec:join}
+
+Put \(B=B(n)\) and \(M=B+1\). A legal family is
+\emph{strict} if it has at least \(M\) rows. A pair of sites
+meeting every row is a \emph{transversal pair}. By
+Lemma~\ref{lem:common}, a strict family has no common point
+and hence no singleton. A two-element row is itself a
+transversal pair. This leaves three mutually exclusive cases.
+\begin{description}[leftmargin=2.3em,style=multiline,nosep]
+\item[U] Some pair meets every row.
+\item[T] No pair meets every row and \(m=3\). A three-element row need not be an AP.
+\item[L] No pair meets every row and \(m\ge4\).
+\end{description}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Szab\'o's construction in Section~\ref{sec:basic} gives the lower
+bound. For the upper bound, suppose that a strict family exists.
+Retain any \(M\) rows and compute all parameters for this subfamily.
+Proposition~\ref{initial:bound} excludes \(n\le12\).
+
+By Proposition~\ref{pairs:bound} no pair can meet all the rows,
+so \(m\ge3\). For \(13\le n\le19\) apply Proposition~\ref{teen:bound},
+and for \(20\le n\le27\) apply Proposition~\ref{twenties:bound}.
+For \(n\ge28\) a row of size three is excluded by
+Proposition~\ref{three:bound}.
+Only Case~L with \(n\ge28\) remains. For each \(n\) and \(m\)
+in this range, the proposition in Table~\ref{tab:cases} gives
+\(\card\F\le B\), contradicting \(\card\F=M\).
+\end{proof}
+
+\begin{table}[ht]
+\caption{Propositions excluding Case~L by order \(n\) and minimum row size \(m\).}
+\label{tab:cases}
+\centering
+\setlength{\arraycolsep}{11pt}
+\renewcommand{\arraystretch}{1.1}
+\(\begin{array}{@{}rccc@{}}
+\toprule
+ n &m=4&m=5&m\ge6\\\midrule
+28\text{--}36&\ref{four:bound}&\ref{five:bound}&\ref{five:bound}\\
+37\text{--}79&\ref{four:bound}&\ref{five:bound}&\ref{six:bound}\\
+80\text{--}999&\ref{large:bound}&\ref{large:bound}&\ref{large:bound}\\
+n\ge1000&\ref{prop:infinite}&\ref{prop:infinite}&\ref{prop:infinite}\\
+\bottomrule
+\end{array}\)
+\end{table}
+
+An \emph{omitter} of a site or set is a row disjoint from it.
+The following observation lets us use the exclusion of one case
+to strengthen the hypotheses in another.
+
+\begin{lemma}[Replacement]\label{lem:replace}
+A transversal pair can be adjoined to a legal family if it is
+absent. If the upper bound holds in Case~U at order \(n\), every
+pair has at least two omitters in any strict family at that order.
+If it holds in both Cases U and T, every AP triple has at least
+two omitters in any strict family at that order with \(m\ge4\).
+\end{lemma}
+\begin{proof}
+Every nonempty subset of a pair or an AP triple is an AP.
+Thus we may insert either set if it is absent and meets every
+row. A pair with no omitter is a transversal, so Case~U applies
+directly. A pair with one omitter must be absent. Replacing
+its sole omitter by the pair gives a strict family in Case~U.
+
+If \(m\ge4\), no AP triple is a row. Suppose that such a triple
+has at most one omitter. Delete that omitter if present and
+insert the triple. The resulting family is strict and has minimum
+size three, so it lies in Case~U or Case~T.
+\end{proof}
+
+The last insertion would fail for a crooked triple contained in
+another row, since their intersection would be the triple itself.
+
+\subsection{Two thresholds}
+Intersect the rows in order of increasing size. Put
+\(H_j=\bigcap_{R\in\F,\ \card R\le j}R\), taking an empty
+intersection to be \(I_n\). For \(n\ge2\) and a family with no
+common point, define
+\[
+ r=\min\{j:\card{H_j}\le1\},\qquad
+ s=\min\{j:H_j=\varnothing\}.
+\]
+Thus \(m\le r\le s\le n\). All rows of size below \(r\) share
+two sites, and all those of size below \(s\) share one. Every
+site has an omitter of size at most \(s\). For each site of
+\(H_{s-1}\) the shortest omitter has size exactly \(s\), even
+if \(r=s\) or \(s=m\).
+
+When we pass to a subfamily, short rows of the original family
+still meet every retained row. A bound for the subfamily uses its
+own parameters unless stated otherwise. We can also enlarge
+\(I_\ell\) to \(I_n\) by adding unused sites. This preserves
+legality and row sizes. If \(\ell\ge2\) and there is no common
+point, it also preserves \(r,s\). Thus for a range of orders
+we may work on the largest board with the smallest target.
+
+\subsection{Order of proof}
+Cases U and T both use estimates for triples through one site.
+The order of the implications matters because replacement is
+available only after the relevant case has been excluded.
+
+For \(13\le n\le27\) we first exclude strict families containing
+two or more pairs. Inserting a second pair in
+Lemma~\ref{three:shortpair} then uses only this special case.
+For \(28\le n\le51\), Lemma~\ref{three:reserved} with \(k=3\)
+does not require two omitters per pair. We use it to prove
+the bound in Case~U. Only then do we apply
+Lemma~\ref{lem:replace} to obtain two omitters per pair in
+Lemma~\ref{three:center}. For \(n\ge52\) the latter lemma
+is independent of Case~U.
+
+\begin{samepage}
+At orders 20--27 we also use the three-triple assertion of
+Lemma~\ref{teen:centre} and selected estimates from Section~\ref{sec:repeat}.
+The proof for triples uses local counts for four-element rows that
+do not depend on Proposition~\ref{four:bound}. Conversely, Lemma~\ref{four:lower}
+and the part of Proposition~\ref{five:bound} through order 36 need
+no triple bound. For larger minima we use the auxiliary counts of
+Section~\ref{sec:large} independently of its conclusion, then the
+prefix estimates of Section~\ref{sec:six} before treating minima
+five and four.
+\end{samepage}
+
+Section~\ref{sec:charts} develops the certificate method.
+The example in Section~\ref{sec:audit} shows how a weighted sum
+of inequalities excludes a strict family on thirteen sites for
+one choice of the parameters. Table~\ref{tab:notation} lists
+notation used across sections. Other symbols are local unless
+stated otherwise.
+
+\begin{table}[ht]
+\caption{Notation used throughout the proof.}
+\label{tab:notation}
+\centering
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.65\linewidth}r@{}}
+\toprule
+Notation & Meaning & Section\\
+\midrule
+\(I_n,\ N\) & The board \(\{0,\ldots,n-1\}\) and \(N=n-1\) & \ref{sec:intro}\\
+\(G,\ C,\ P\) & Numbers of AP rows, non-AP rows and ordinary intervals & \ref{sec:intro}\\
+\(m\) & Minimum row size & \ref{sec:intro}\\
+\(S(L,k)\) & Maximum number of intervals of length at least \(k\) through one site on a line of \(L\) sites & \ref{sec:basic}\\
+\(\langle A\rangle\) & Smallest AP containing the nonempty set \(A\) & \ref{sec:basic}\\
+\(R(A,D;k)\) & Number of integer pairs \(0\le i<A,\ 0\le j<D\) with \(1+i+j\ge k\) & \ref{sec:basic}\\
+\(D_3(j)\) & Number of non-AP triples among \(j\) consecutive sites & \ref{sec:basic}\\
+\(B,\ M\) & Target bound \(B(n)\) and \(M=B(n)+1\) & \ref{sec:join}\\
+\(H_j\) & Intersection of all rows of size at most \(j\) & \ref{sec:join}\\
+\(r,\ s\) & First \(j\) with \(\card{H_j}\le1\) and first \(j\) with \(H_j=\varnothing\), respectively & \ref{sec:join}\\
+\(\delta(R)\) & Fewest sites to delete from \(R\) to obtain an AP & \ref{sec:grids}\\
+\(W_q(\mathcal C)\) & Sum of \(\min(q,\delta(R))\) over the rows \(R\in\mathcal C\) & \ref{sec:grids}\\
+\bottomrule
+\end{tabular}
+\end{table}

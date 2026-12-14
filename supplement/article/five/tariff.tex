@@ -1,0 +1,148 @@
+\subsection{Pairs at a fixed site}
+
+Fix a site of an integer row \(X\) as root and translate it to
+zero. Two nonzero sites of \(X\) form a good pair if an AP in
+\(X\) contains both sites and the root. Otherwise the pair is
+deficient and the sites \emph{fail} with each other. No other
+row through the root can contain a deficient pair, since the
+intersection would witness that the pair is good. We use this
+privacy to count crooked rows through the root.
+
+\begin{lemma}\label{five:tariff}
+Give every deficient pair one unit. If it is a nonzero signed
+multiple of an unordered pair in the table, add the indicated
+premium.
+\[
+\begin{array}{@{}cccccc@{}}
+\toprule
+ &(-2,3)&(-1,4)&(1,4)&(1,6)&(3,4)\\\midrule
+ T_5&1&1&1&2&1\\
+\bottomrule
+\end{array}
+\]
+A crooked row of size at least five receives at least
+\(2+\min(2,\delta(X))\) units.
+Optionally give a deficient pair one more unit if it is one of
+\[
+ (-2,3),\quad (1,6),\quad (3,8),\quad (3,10),\quad (7,12)
+\]
+or a nonzero signed multiple of one of them. The resulting
+charge on a crooked row of size at least five is at least
+four, except for a row of size exactly five containing a
+four-term AP through the root, which still receives at least
+three.
+\end{lemma}
+
+\begin{proof}
+Divide by the signed coordinate of a nearest nonzero site.
+Then \(1\in X\) and witnessing APs have pitch at least one.
+Although the new coordinates may be rational, the displayed
+pairs are primitive, so matching ratios give signed integer
+multiples before scaling. For a good integral pair, restricting
+a witness to the hull gives one of pitch equal to the gcd.
+
+Let \([-A,B]\cap\Z\) be the maximal consecutive run through \(0,1\).
+Each outlier (site outside the run) fails with \(1\) and, if
+present, \(-1\), since a witness would have pitch one. Four
+failures suffice for both bounds. Thus we can assume at most
+three failures, leaving one to three outliers by crookedness.
+
+We use two observations. First, for an integer \(t\ge7\)
+the interval \([3,t-3]\) contains two distinct integers coprime
+to \(t\), namely \(i,t-i\) with \(i=(t-1)/2\) for odd \(t\),
+\(i=t/2-1\) for \(4\mid t\), and \(i=t/2-2\) otherwise.
+Thus an outlier of absolute value \(t\) on an arm filled
+through \(t-3\) has at least two further failures.
+
+Second, a rooted rational set with all nonzero pairs good is
+an AP. Scale to integers and take successive gcds of the
+absolute values. Each gcd occurs up to sign by the gcd
+witness. Pairing the final gcd with the extremes fills its grid.
+
+\paragraph{One outlier \(z\)}
+Deleting \(z\) leaves an AP, so three units suffice for the
+first bound. Assume at most two failures. If both unit sites
+occur, reflect if necessary to include \(2\). Since both units
+fail with \(z\), the site \(2\) is good with it, forcing pitch
+two. Thus \(t=|z|\) is even and its arm extends to \(t-2\).
+Hence \(t\ge4\), while \(t\ge8\) contradicts the coprime
+pair observation. At four or six the unit of the same sign
+gives a premium.
+
+If \(A=0\), then \(B\ge3\) and at least one of \(2,3\) is good
+with \(z\). A nonintegral outlier requires pitch \(3/2\), so
+the intermediate site \(3/2\) is \(z\). Its failure with \(2\)
+earns the \((3,4)\) premium. For integral \(z\), pitch two or
+three gives \(z=-2,-3\) or a positive multiple of two or three
+from \(B+2\) to \(B+3\). The negative cases earn premiums with
+\(3,2\), respectively. In the positive case the coprime pair
+observation forces \(z=6\), and the failure with \(1\) pays
+three units.
+
+\paragraph{Two or three outliers}
+Now \(A=0\), since otherwise the unit sites alone give four
+failures. Suppose \(B\le2\). If all failures involve \(1\),
+deleting \(1\) leaves an AP by the second observation. Indeed
+every pair away from \(0,1\) involves an outlier, so its
+witness avoids \(1\). This proves the first bound with three
+outliers.
+
+With two outliers, \(B=2\) by size and one outlier is good
+with \(2\), forcing pitch two. Thus \(4\) or \(-2\) occurs.
+In the latter case the other outlier is good with one of
+\(2,-2\), forcing \(4\) or \(-4\). Either way the premium with
+\(1\) proves the first bound. With three failures this
+premium gives four units. With fewer, both failures involve
+the site \(1\), whose deletion leaves a four-term AP.
+Thus for the optional bound only three outliers with \(B=2\) remain.
+All are good with \(2\), so \(4\) or \(-4\) occurs and the
+premium with \(1\) supplies the fourth unit.
+
+For \(B\ge3\) at most one failure avoids \(1\), so some
+outlier \(z\) is good with both \(2,3\), forcing \(6\mid z\).
+With three outliers all would be multiples of six. A negative
+one would require \(-2\), while three positive ones would
+include consecutive even numbers. Thus there are two outliers.
+Negative \(z\) would require both \(-2\) and \(-3\).
+Positive \(z\) requires \(z-2\) and \(z-3\), so the absence
+of \(B+1\) forces \(z=B+2\). The coprime pair observation
+forces \(z=6\), giving four units in total.
+
+\paragraph{Extra unit with one outlier}
+For the optional bound only runs of size at least five remain.
+Suppose both unit sites occur. If a site of absolute value two
+is good with \(z\), the pitch-two argument gives \(t=4\) or
+\(6\), with total premium at least two. Otherwise at most
+one such site occurs. Reflect to \(A=1,\ B\ge3\), with \(2\)
+failing and \(3\) good. Pitch \(3/2\) or three gives
+\(z=3/2,-3,6\) as before, each earning a premium.
+
+Finally suppose \(A=0,\ B\ge4\).
+If \(2\) is good with \(z\), then either \(z=-2\) or
+\(z=B+2\) is even. At \(-2\) the failure with \(3\) has
+premium two, and at \(6\) the failure with \(1\) pays four
+units. For \(z\ge8\) all sites coprime to \(z\) from \(1\)
+through \(z-2\) fail, so \(\varphi(z)\le4\). The product
+formula for \(\varphi\) leaves \(8,10,12\), all with three
+failures and an extra premium at \(3,3,7\) respectively.
+
+If \(2\) fails but \(3\) is good, only \(z=3/2,-3,6\)
+remain by the coprime pair observation. At \(3/2\), site \(4\)
+also fails and \(2\) brings a premium. At \(-3\) the failure
+with \(2\) brings two. The payment at six was noted above.
+If \(2,3\) both fail, \(4\) is good. Pitch two would make \(2\)
+good and pitch \(4/3\) would need two outliers. Thus the pitch
+is four and \(z=-4\) or a positive multiple of four in
+\([B+2,B+4]\). At \(-4\) or \(8\) use the premium with \(1\)
+or \(3\) respectively. For \(z\ge12\) the coprime site \(z/2-1\)
+is between \(5\) and \(B\), giving a fourth failure.
+\end{proof}
+
+On \(I_n\) a pattern of largest absolute coordinate \(b\) has at
+most \(\floor{(n-1)/b}\) copies, counting both arms of the root.
+Since a deficient pair is charged in only one row, \(T_5\)
+adds at most
+\[
+ \floor{(n-1)/3}+3\floor{(n-1)/4}+2\floor{(n-1)/6}
+\]
+to the base budget \(\binom{n-1}2\) per root.

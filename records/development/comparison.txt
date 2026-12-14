@@ -1,0 +1,11 @@
+common 45 99
+bridge 73 orders 25
+receipts 56 79 {'records': 433, 'bins': 6108, 'screens': 4397} 2158
+manual 46
+anchor 37 114 50713 114 paired joined
+anchor 38 114 35446 114 paired joined
+anchor 39 120 41208 120 paired joined
+anchor 40 120 26632 120 paired joined
+anchor 41 126 39075 126 paired joined
+anchor 42 126 9010 126 paired joined
+domain 2220 paired pending 0 registry pending 0

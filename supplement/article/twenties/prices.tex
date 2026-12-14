@@ -1,0 +1,30 @@
+\subsection{Rows of positive gain}\label{twenties:prices}
+
+In applying Section~\ref{sec:charts}, let \(f(R)\) count intrinsic
+triples in \(R\) without weights. Take the greatest row minimum
+as pivot. For lower-half tests choose the orientation with
+the smaller pivot. The two pivots sum to at most \(n-1\) since
+the greatest minimum never exceeds the least maximum.
+
+Complete partial lists of incompatible rows greedily, either
+by decreasing gain with ties broken by increasing binary index
+or by increasing index within a prescribed set. Each addition
+must be incompatible with all rows already listed and have
+nonempty crooked trace on any specified hull. Verify these lists
+as for lists given in full.
+
+To find the positive gains in~\eqref{eq:activation}, start with
+zero at every subset. Add one at each triple and subtract one
+at its hull. For each site, add to the value of every set
+containing it the value of that set without the site. This sums
+over all ways to delete sites considered so far, giving \(f(R)\)
+after the last site. With positive integer weights, only counts
+below the maximum price can give positive gain.
+
+For weights depending on marked sites, let \(f_i(R)\) count
+intrinsic triples through mark \(i\). Restrict the sum to triples
+through that mark, keeping \(i\) present. For two marks, test
+their pair with each further site. Subtract the number of
+intrinsic triples through both from each \(f_i\) to count triples
+through just one mark. If every non-AP triple through \(i\) has
+weight at least \(c>0\), positive gain requires \(cf_i(R)<p_R\).

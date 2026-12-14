@@ -1,0 +1,24 @@
+\subsection{An example on thirteen sites}\label{sec:audit}
+
+Consider the case \(m\ge4\) in Section~\ref{teen:four} with
+\(n=13\) and pivot \(6\). The candidate rows have at least four
+sites and span \(6\). Give each row value seven and each non-AP
+triple weight one. There are 250 such triples with 77 distinct
+hulls, so \(D=250\) in \eqref{eq:activation}. A row with at least
+seven intrinsic triples has \(g_R\le0\).
+Exactly 914 candidates have positive gain.
+
+For this pivot combine 419 inequalities in \eqref{eq:dual}
+with \(d=32\). For example, the first term gives weight \(143\)
+to \(x_K-y_K\le0\) for \(K=\{0,2,4,6\}\). The weighted right
+sides sum to \(10\,500\). Of the positive residual coefficients,
+76 equal one and one equals two. Each corresponding variable
+is bounded by one. Thus
+\[
+  32\cdot7\card\F\le32\cdot250+10\,500+76+2=18\,578
+    <18\,592=32\cdot7\cdot83.
+\]
+This gives \(\card\F\le82=B(13)\) at this pivot.
+Direct enumeration of all \(2^{13}\) subsets independently
+recovers the gains. The full calculation also treats the six
+other pivots up to reflection.

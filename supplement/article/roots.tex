@@ -1,0 +1,181 @@
+\section{Private triples through a fixed site}\label{sec:roots}
+
+Fix a site, the \emph{root}, and call rows through it \emph{rooted}.
+Translate the root to zero, leaving arms of lengths \(L\) and \(R\)
+with \(L+R=N\). An \emph{exterior pair} is an unordered pair of
+nonzero sites. It is \emph{deficient} in a rooted row if,
+together with zero, it forms an intrinsic triple of that row.
+No other rooted row contains the pair. In particular, exterior
+pairs in genuine rooted rows are unavailable as deficiencies.
+
+The classification in the first part of the following lemma
+also appears in Albayrak \cite[Theorem~5.2(1)]{AEndpoint}.
+
+\begin{lemma}\label{lem:double}
+Up to signed dilation, the only crooked rooted rows of size at
+least four with exactly one deficient pair are
+\[
+ \{0,1,2,4\},\qquad \{0,1,2,3,4,6\},\qquad \{-2,0,1,2\}.
+\]
+If a collection of \(c\) crooked rooted rows of size at least four
+has only \(Z\) exterior pairs available for deficiencies, then
+\[
+ 2c\le Z+\beta,\qquad
+ \beta=\floor{L/4}+\floor{R/4}+2\floor{\min(L,R)/2}
+ \le\floor{3N/4}.
+\]
+\end{lemma}
+\begin{proof}
+By signed dilation send a site of least nonzero absolute value
+to 1. As in Lemma~\ref{lem:private}, each site off the maximal
+integer run through \(0,1\) gives a deficiency with 1 and with
+\(-1\) if present. A single deficiency therefore requires a run
+\([0,A]\) with \(A\ge2\) and just one further site \(z\).
+The pair of \(z\) with 2 is not deficient. Its hull with zero has
+pitch dividing two and at least one by minimality. Pitch one
+would put \(z\) on the run. Pitch two gives \(z=-2\) or \(z=A+2\)
+even. In the first case \(A=2\), since 3 would give another
+deficiency. In the second every index from 2 to \(z-2\) shares
+a prime factor with \(z\), since a coprime index would force
+the missing predecessor into the hull. For \(z>6\) an index coprime
+to \(z\) is \(z/2-1\) if \(4\mid z\), and \(z/2-2\) otherwise.
+This leaves just the first two shapes.
+
+The first two shapes cannot coexist at the same signed scale,
+since the shorter is crooked and contained in the other.
+Each requires at least four times the absolute scale on one arm.
+The last shape requires twice that scale on both arms, with two
+choices of sign. Thus at most \(\beta\) rows contribute only one
+deficiency. All others contribute at least two, and the deficient
+pairs are distinct across rows.
+\end{proof}
+
+For larger minimum sizes we give extra weight to the few types
+of pairs responsible for low deficiency counts.
+
+\begin{lemma}\label{lem:rates}
+Set \(d_k=\max(3,k-3)\) for \(5\le k\le9\). Give each exterior
+pair unit weight. For each entry \((u,v,j)\) in the table
+for \(k\), give every nonzero signed multiple of \((u,v)\)
+additional weight \(j\). The order of the two coordinates in
+the pair is immaterial.
+\[
+\begin{array}{@{}cl@{}}
+\toprule
+ k & (u,v,j)\\\midrule
+ 5&(-2,3,1),(-1,4,1),(1,4,1),(1,6,2),(3,4,1)\\
+ 6&(-2,3,1),(-1,4,1),(1,6,2)\\
+ 7&(-1,4,1),(-2,5,1),(1,6,2),(1,8,1),(1,10,1),(1,12,1)\\
+ 8&(-1,4,2),(-2,5,1),(-2,3,1),(1,6,3),\\
+  &(1,8,2),(1,9,1),(1,10,2),(1,12,2)\\
+ 9&(-3,4,2),(-2,7,2),(1,6,4),(1,8,2),(1,9,1),\\
+  &(1,10,3),(1,12,3),(1,14,1),(1,18,1)\\
+\bottomrule
+\end{array}
+\]
+In each crooked rooted row of size at least \(k\) the deficient
+pairs have total weight at least \(d_k\). In particular, if \(c\)
+such rows have \(Z\) exterior pairs available for deficiencies, then
+\begin{equation}\label{eq:rates}
+ d_k c\le Z+E_k,\qquad E_k=\sum_{(u,v,j)} j\floor{N/v},
+ \qquad E_9\le 5N/2 .
+\end{equation}
+One may also sum the weights over just the available pairs.
+\end{lemma}
+\begin{proof}
+Normalize an exterior pair \(a,b\) by dividing by \(\gcd(a,b)\) and
+making the coordinate of larger absolute value positive. Equal
+absolute values give an AP with zero. Each table entry is primitive
+with \(0<|u|<v\), hence admits at most \(\floor{L/v}+\floor{R/v}\)
+signed scales. This gives the allowance for extra weight in
+\eqref{eq:rates}. For \(k=9\) the fractions \(j/v\) sum to less than \(5/2\).
+
+Fix \(k\) and suppose a crooked rooted row has insufficient weight.
+Take a smallest such row. Join two nonzero sites when their pair
+is \emph{not} deficient. The graph is connected, since a cut
+between components gives at least \(k-2\ge d_k\) deficiencies.
+
+At size \(k\) connectivity leaves finitely many shapes up to dilation.
+Start with zero and one other site. Until the row is complete,
+follow an edge to a new site and include its hull with zero and
+the old endpoint. For old endpoint \(a\) write the new one as
+\((u/v)a\) with the ratio in lowest terms and \(v>0\). Multiply the
+old shape by \(v\) and adjoin
+\[
+ \{ja:\min(0,u)\le j\le\max(u,v)\}.
+\]
+Normalize by the gcd and identify reflections at every step.
+With at most nine sites the hull has at most eight gaps, so
+\(1\le v\le8,\ v-8\le u\le8\). The numbers of shapes obtained
+for sizes two through nine are \(1,2,4,13,45,172,673,2759\).
+
+In a larger counterexample deleting a nonzero extreme creates
+no deficiency, since the deleted site lies outside every remaining
+triple's span. By minimality each such deletion leaves an AP.
+If both extremes were nonzero, these APs would agree at consecutive
+sites, making the whole row an AP. Thus the root is an extreme
+and we can rescale the row to
+\[
+ [0,A]\cup\{z\},\qquad A\ge k-1,\qquad z>A .
+\]
+By connectivity some pair \(a,z\) is not deficient. The term
+preceding \(z\) in its hull with zero lies in \([0,A]\). Since two
+consecutive hull terms below \(z\) are integers, the pitch is
+integral. Hence \(z\) is integral and \(z\le2A\). Also \(z\ge A+2\)
+since the row is crooked. Every \(1\le i\le z/2\) coprime to \(z\)
+gives a deficiency with \(z\) since \(z-1\) is missing.
+Thus \(\varphi(z)/2<d_k\). The product
+formula gives \(\varphi(z)^2\ge z/2\) since \(p^{e-2}(p-1)^2\ge1\)
+for each prime power \(p^e\) except \(2^1\), where it is \(1/2\).
+Hence \(z\le8(d_k-1)^2\).
+
+We enumerate the connected shapes of size \(k\) and the larger
+shapes passing the coprime-index test. For each we compute the
+hull of every exterior pair with zero. This leaves \(9,3,8,10,18\)
+crooked shapes with fewer than \(d_k\) deficiencies for \(k=5,\ldots,9\),
+respectively. The extra weights suffice in each case. Together
+with privacy this proves \eqref{eq:rates}.
+\end{proof}
+
+\subsection{An interval or two private pairs}\label{sec:enclosure}
+
+An ordinary row missing the root can also restrict the supply
+of deficient pairs on one side of the root.
+
+\begin{lemma}[Enclosure]\label{lem:enclosure}
+Let \(\mathcal A\) be a collection of actual ordinary intervals
+strictly to the right of the root 0. Let \(\mathcal D\) be
+any set of pairs \(u<v\) of positive sites for which the
+open gap \((u,v)\) contains a member of \(\mathcal A\).
+For each crooked rooted row with a deficient pair in \(\mathcal D\)
+one can either exhibit two deficiencies outside \(\mathcal D\)
+or assign to the row an absent interval \([u,v]\) with
+\(\{u,v\}\in\mathcal D\). All assigned intervals are distinct.
+
+Suppose \(\mathcal D\) consists of all such pairs in an interval
+\(U\) containing \(\bigcup\mathcal A\) and lying to the right
+of zero. If \(\mathcal A\ne\varnothing\) and
+\(K=\bigcap\mathcal A\), then the total of the actual intervals
+of \(\mathcal A\) and the assigned ones is at most
+\[
+             \card{\mathcal D}+1+\card U-\card K .
+\]
+\end{lemma}
+\begin{proof}
+Choose a deficient pair \(u,v\) in \(\mathcal D\).
+The trace on \([u,v]\) has an interior site since the row
+meets the enclosed interval. If the trace is an AP of pitch \(e\),
+each consecutive pair is deficient. Otherwise its hull with zero
+would have pitch dividing \(e\), hence exactly \(e\) by adjacency.
+Together with the trace this would complete the grid from zero
+to \(v\), contradicting the deficiency of the chosen pair.
+There are at least two consecutive pairs, none in \(\mathcal D\)
+since the row misses each open gap. For a crooked trace, legality
+excludes \([u,v]\) and privacy makes the assignments distinct.
+
+Each actual or assigned interval contains \(K\). Its two immediate
+exterior neighbors in \(U\), if present, form a pair in
+\(\mathcal D\). A sole neighbor lies in \(U\setminus K\), and its
+side of \(K\) determines which end of \(U\) the interval reaches.
+These codes recover every interval except \(U\) itself.
+\end{proof}

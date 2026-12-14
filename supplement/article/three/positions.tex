@@ -1,0 +1,464 @@
+\subsection{Contact assignments below 106 sites}\label{three:positions}
+
+After Lemma~\ref{three:range} it remains to treat
+\(28\le n\le105\). We refine the bounds in both cases of
+Section~\ref{three:broad} by fixing the root and the pivot.
+In (ii) use \(Z=C+y-\lambda\) with allowance \(B(n)-N\). Here \(y\)
+counts crooked rows meeting \(K\) but missing \(h\). Include the
+extra ordinary slot when bounding \(y-\lambda\).
+
+For example, in (ii) at \(n=41\), \(r=4\), \(s=6\) and \(P=245\)
+the two contact lists give \(V=219\), \(U=111\) and, with the
+extra slot, ten slots in all. Hence
+\[
+ Z\le219+111-D_{10}(245)=301.
+\]
+Pitches 2 through 13 contribute at most
+\(115,50,30,19,10,6,6,3,3,1,1,1\), totaling 245. Thus
+\(P+G+Z\le791=B(41)-40\).
+
+First refine the lengths of the contact lists. In (i) with
+\(r\ge5\), if a row of \(\mathcal H\) below size \(r\) misses a site
+of \(T\), the other two sites \(h,x\) of \(T\) must be common below
+\(r\). Choose \(h\) common below \(s\), order the sites \(h,x,y_0\) and
+take
+\[
+ j=r-1+[r=s],\qquad a=r-3.
+\]
+Deleting \(h,x\) from this shorter row leaves at most the stated
+length for the last list. Otherwise all shorter rows contain
+\(T\). Keep \(j=a=r-1\). Any such row forces \(T\) to be an AP, so
+the short nonunit allowance reduces to
+\[
+ \max_{1\le d\le\floor{N/2}}\sum_{i=4}^{r-1}\sum_{b\mid d}
+ (i-2b)_+ .
+\]
+Indeed for pitch \(d\) of \(T\), the positions of its three terms
+at indices spaced \(b\) apart determine the pitch \(d/b\) and the
+start of an \(i\)-term AP. In (ii) with \(r=s\), if a size-\(s\) row
+meets \(K\) once, take that site first.
+
+\paragraph{Reduction to minimum six}
+If \(37\le n\le53\) and
+\[
+ (r,s)\in\{(6,6),(6,7),(6,8),(7,7)\},
+\]
+apply Section~\ref{sec:six} through \eqref{six:iterate} to
+the rows of size at least six. Set \(k=6\) but retain \(r,s\) and
+the omitting witnesses of \(\F\). Rows below \(r\) share two sites
+and those below \(s\) share one. Bound the two-clipped sum \(W\)
+by three singleton blocks of Lemma~\ref{lem:blocks} with
+opposing lengths \(s,j,a\), exclusions \(0,1,2\) and minima \(6,s,s\).
+In (ii) take \(a=1\) for rows missing \(K\), since they contain the
+first two labels. Apply the simultaneous savings using the
+ordinary count among rows of size at least six.
+
+Let \(X\) bound the number of rows of size below six, taking
+\(n+6\) in (ii). In (i) take \(n+4\) if a row below \(r\) misses a
+site of \(T\), and \(n-1\) otherwise. For the first two bounds
+count the full rows of Lemma~\ref{three:short} at unit price.
+Each nonfull row uses a private site. Among compatible full
+rows maximize their number minus the size of their union off
+the common pair. Enumerating the normalized unions gives an
+excess of eight at sizes three through five and five at sizes
+four and five. In the latter case add the sole triple.
+For the last bound all quartets and five-sets contain \(T\).
+Two sharing a site off \(T\) intersect in a four-term AP
+extending \(T\), with only two possible extensions. If \(b\le2\)
+sites repeat, at most \(2^b-1\) rows use only them besides \(T\),
+and at most \(n-3-b\) use any other site. Add one for \(T\).
+
+Apply the preceding bounds to intervals of \(64\) consecutive
+ordinary counts, bisecting down to single counts if necessary.
+Use up to six iterations per interval and group the possible
+vacancy counts in fives. For unresolved cases allow up to nine
+iterations and separate the vacancy counts. We may then also
+apply Lemma~\ref{five:marks} at \(k=6\) for an ordinary lower
+bound \(L\) with \(8L>(n+1)^2\). The calculation excludes all
+cases. Only \((r,s)=(6,6)\) at orders \(38,39,41\) requires the
+finer estimates.
+
+\paragraph{Five slots for the omitters}
+In (i) let \(r=4\). We can sometimes replace the two lists for
+the omitters by five slots. For \(s>4\) all quartets contain \(h\).
+If one meets \(T\) in exactly \(h,x\), write \(T=\{h,x,y_0\}\).
+Each omitter of \(h\) using \(x\) must meet a quartet through \(h\)
+missing \(x\), which exists by the first threshold. This gives
+three slots. The other omitters use \(y_0\) and one of the first
+quartet's two sites outside \(T\).
+
+Alternatively, two quartets may share \(h\) and two sites \(i,j\)
+off \(T\). For omitters using \(i\) or \(j\) take first contacts
+with \(T\setminus\{h\}\) and \(\{i,j\}\). The remaining omitters
+must contain both fourth sites, giving one slot excluding
+\(h,i,j\). Both assignments have exclusion counts
+\[
+ (1,2,2,3,3).
+\]
+For \(r=s=4\) choose \(h\) to preserve maximal support.
+The first construction requires a quartet meeting the triple
+in a pair whose sites belong to different collections of
+quartets. Choose \(h\) in this pair with a quartet through it
+missing the other site. Then \(h\) has maximal support in \(T\).
+In the second construction this holds if one quartet meets
+\(T\) only at \(h\). Otherwise the fourth sites are the other
+two sites of \(T\), already giving unequal supports.
+
+The two constructions give the same bounds. Use \(5(n-2)-11\)
+for \(U\) and add five times the largest individual correction
+for \(U'\) when bounding \(y\). Use the reduced \(U\) also in
+\(Z\le V+U-d\), with five slots beyond those through \(h\) for
+the discount. For \(s=4\) only this last bound is needed.
+
+If neither construction applies, we can instead limit the
+number of quartets that pay only one unit. Charge
+\(\min(2,\delta_{xy})\) in each original slot with pair \(x,y\).
+A quartet hitting \(T\) once and paying one contains an AP
+triple through its assigned pair. Each slot admits at most
+three such triples. Repetition among these quartets would give
+the second construction. At \(s>4\) any quartet with at least
+two hits contains \(T\), giving at most \(n-3\) such quartets.
+At \(s=4\) each two-site hit has equal supports. Two distinct
+such pairs would give identical supports at all three sites,
+precluding a two-site hit. Thus quartets hitting \(T\) at least
+twice share a pair, giving at most \(n-2\) crooked ones.
+In the clipped bounds using \(V',U'\) or the separate omitting
+block bound, replace \(J_4\) by
+\[
+ J_5+
+ \begin{cases}
+   30+n-2,&s=4,\\
+   3s+n-3,&s>4 .
+ \end{cases}
+\]
+The first case uses ten slots. At \(s>4\) all quartets occur
+in the first list, since the omitting blocks already have
+minimum size five.
+
+\subsubsection{Fixing the root and pivot}
+
+First exclude large ordinary counts by Section~\ref{large:pivot}
+applied to \(\mathcal H\). If \(A\) bounds \(G\) plus the crooked
+count of \(\mathcal H\) for \(P\ge p\), we can exclude the range
+\[
+  p\le P\le B(n)-a_0-A,
+  \qquad a_0=\begin{cases}1&\text{in (i)},\\ N&\text{in (ii)}.\end{cases}
+\]
+This uses unrestricted quartets and \(p>n\). For each remaining
+interval \([p,q]\) we refine Section~\ref{three:mix} as follows.
+\begin{itemize}[leftmargin=*]
+\item
+Take \(0\le h\le c<n\), identifying reflections when \(h=c\).
+For \(w=c-h\) the respective ordinary counts through and missing
+\(h\) are at most
+\[
+ R(h+1,n-c,4-w),\qquad R(w,n-c,s).
+\]
+Subtract these bounds from the lower endpoint to update
+\(p_1,p_0\) respectively. On each line of pitch \(d\ge2\) count
+genuine candidates spanning \(c\), requiring those shorter than
+\(s\) to contain \(h\). Use \(R\) with a common phase modulo 12.
+In the same phase also count lengths at least \(r\) and add
+the short nonunit allowance.
+\item
+In \(X(m,w)\) for \(m>0\) the endpoint counts sum to \(t+2-w\) and
+the smaller is at most \(d=\min(h+1,n-c)\). Maximizing their
+product shows that for \(m>d^2\) the lower bound on \(t\) rises
+to \(w-2+d+\ceil{m/d}\). Replace the product subtracted in \(X\)
+by \(b(t+2-w-b)\) with \(b=\min(d,\floor{(t+2-w)/2})\). Increasing
+\(t\) by one raises the product by at most \(t\), so the lower
+bound on covered pairs remains valid. Apply the same rule at
+\(h=c\) to \(D\) in Lemma~\ref{three:radial}. Use the bound of
+Lemma~\ref{lem:double} for the given position. In
+Lemma~\ref{three:radial} the unpaid rows lie to the right of
+the root, so use \(N-h\) in the restrictions on \(d,u\) and test
+at \(i=h\).
+\item
+For first contacts take the larger of the finite divisor
+correction and \(R_2(g)-g+1\) at gap \(g\) to allow for an assigned
+ordinary interval. In \(2C\le V'-d_0+J_r+Q\) and the corresponding
+sum for \(2Z\), raise \(d_0\) to at least \(D_2(p_0)-1\) as in
+\eqref{three:contact}, using Lemma~\ref{lem:support} at clip two.
+\item
+For \(s\ge5\) also apply the singleton blocks of
+Lemma~\ref{lem:blocks} to omitters, with minimum \(s\), opposing
+lengths \(j,a\) and one and two exclusions respectively. Omit
+empty blocks and require \(s+\max(j+2,a+3)\le n\). In (i) use
+\eqref{eq:length-save} at \(p_1\) and minimum \(s\). This bounds
+the same two-clipped charge as \(Y\) in Section~\ref{three:mix}.
+\item
+Use level one for \(J_k\) given a lower bound \(g\) on \(G\).
+If \(p>0\) and \(4(k-2)\le N\), also use level four of
+Lemma~\ref{large:corners} from pitch four with step \(25\) per
+thousand and excess \(E(10)\). To sharpen these estimates, update
+\(g\) at most four times. A position with upper bound \(z\) on \(Z\)
+and \(p'\le P\le q'\) requires \(G\ge B(n)+1-a_0-q'-z\) by
+strictness. Over the remaining positions take the least such
+lower bound and the largest upper bound for nonunit genuine rows.
+\end{itemize}
+Bisect the remaining intervals down to exact ordinary counts. At each
+position retain \(h,c\), the ordinary count, both bounds on \(G\), upper
+bounds on \(Z\) and \(C\), the assignment type and \(n,r,s\).
+
+\subsubsection{Testing individual deletions}\label{three:eligible}
+
+We can now test whether an individual row is compatible with
+enough genuine members. List the APs of length at least four
+spanning \(c\), requiring them to contain \(h\) if shorter than
+\(s\). For a proposed row \(U\) consider only candidates meeting
+\(U\) in a nonempty AP. Count ordinary candidates and bound the
+nonunit count using a common phase modulo 12 and one line per
+pitch. Compare the results with \(P\) and the current lower
+bound \(g\) on \(G\). Call these the genuine tests for \(U\).
+
+Repeatedly remove genuine candidates failing these tests.
+No actual member can be the first removed, since all actual
+genuine members would still be available. If the list cannot
+meet both requirements, the proposed lower bound \(g\) is
+impossible. We may stop early or lower \(P\) or \(g\) for a
+group of positions. Group positions by \(n,h,c,s\) using the
+least \(P\) and least \(g\). Bound \(G\) by bisection at this
+ordinary minimum, then resume with the list obtained for
+the least \(g\).
+
+\paragraph{Weighted deletions}
+At a pair \(x,y\) with minimum size \(k\ge4\) form the set \(E\)
+of possible deletion sites. For every AP \(D\) through \(x,y\)
+of size at least \(k-1\) try all \(z\) making \(U=D\cup\{z\}\)
+crooked. Require \(U\) to span \(c\) and pass the genuine tests,
+with \(h\in D\) on the first list and \(h\notin U\) later.
+Include each successful \(z\) in \(E\). For each \(D\) we can test
+all \(z\) together. A genuine candidate disjoint from \(D\) must
+contain \(z\). A singleton trace imposes no condition. For a
+larger trace, if the candidate contains \(z\), that site must
+extend an end of the trace or bisect a two-point trace.
+
+Put \(L_{xy}=n-2+\card E+H(|x-y|)\), with \(H\) as in
+Lemma~\ref{three:marks}. With \(e\) prior exclusions and ordinary
+extension \(v\), the slot has budget
+\[
+ \min\{2(n-e-2),L_{xy}-e\}-v .
+\]
+Charge two per crooked member, reduced to one for members
+shorter than \(k\) with \(\delta_{xy}=1\). The proof of
+Lemma~\ref{three:marks} applies with this smaller set of labels,
+since every deletion to an AP retaining \(x,y\) still costs at
+least the stated charge.
+
+For a slot supporting ordinary intervals, repeat the proof of
+Lemma~\ref{lem:support} with these weights. The intervals have
+union length \(|x-y|+1+v\). The trace on the union is a run
+through the pair, so all selected deletions lie outside it.
+Each unavailable site saves at least one unit. For repeated
+selections take the full divisor ideal and double the count
+of grid positions as in Lemma~\ref{three:marks}. The
+\(|x-y|-1\) unavailable sites between the contacts account for
+the internal subtraction, giving the second bound with \(-v\).
+At clip one the support lemma even gives \(-2v\) in the first
+bound.
+
+Order each list by increasing \(L_{xy}\) and use the largest
+eligible values in that order. They dominate the actual
+values term by term. Charge any designated first contact
+separately at the list maximum. On later lists maximize also
+over centers other than \(h\). Apply \eqref{three:discount} to
+the first and later lists jointly and separately, keeping the
+better bound. For each part a lower bound on its ordinary
+count is obtained by subtracting the other part's remaining
+ordinary capacity from \(P\). In (ii) include the extra slot
+when discounting the total or the later lists.
+
+We use the following minima and allowances for shorter rows.
+\begin{itemize}[leftmargin=*]
+\item
+Take \(k=4\) on the first list and \(k=s\) later. For \(r>4\)
+we may use \(k=r\) on the first list with \(n-2\) exceptions.
+In the containment case of (i) an omitter of \(h\) hits \(T\).
+Take that contact first at \(k=4\). It covers all shorter rows,
+allowing \(k=r\) without exceptions in the remaining \(s-1\) slots.
+\item
+In (i) at \(r=4\) use the five-slot assignment if available.
+At \(k=s\) maximize over pairs excluding \(h\) for each exclusion
+count. If this assignment is unavailable and \(s=4\), take
+\(k=5\) throughout with \(30+n-2\) exceptions. For \(s>4\) in the
+absence of this assignment, take a contact in \(T\) first at
+\(k=4\), then \(k=5\) on the other \(s-1\) contacts of that list,
+allowing \(3(s-1)\) exceptions from quartets hitting \(T\) only
+at \(h\).
+\item
+In (ii) at \(r=s\), if witnesses of size \(s\) separate \(K\),
+orient the pair to give \(j=s-1\). Otherwise a size-\(s\) witness
+misses both sites, so \(t\le s\). The second list has length
+\(s\) and minimum \(s+1\). Bound \(c'\) by one slot on two labels
+with two exclusions at minimum \(s\). Use the resulting lower
+bound on \(\lambda\) separately without ordinary discounts.
+\end{itemize}
+Add the allowances for exceptions and halve to bound \(Z\).
+Update the lower bound on \(G\) and repeat at most four times.
+
+\subsubsection{At most three stars}\label{three:finish}
+
+Only \(r=4\) or \(5\) remains. Sections~\ref{four:charges}--\ref{four:restrictions}
+allow us to count without fixing all three sites of a triple.
+The table gives the four choices of contact lists. Count
+genuine members only from size \(k=r\) onward. In (i) count
+\(\mathcal H\) with target \(B(n)\). In (ii) count \(\F\) with target
+\(B(n)+1\). Strictness would require reaching the indicated
+target. Set aside the rows below \(k\) in the family counted.
+As in Section~\ref{four:lists}, \(Q\) bounds their number and
+\(A_0\) their genuine count.
+\[
+\begin{array}{@{}cccccc@{}}
+\toprule
+\text{list}&\text{case}&k&Q&A_0&\text{opposing lengths}\\\midrule
+\mathrm{L}&\text{(i)}&4&0&0&(s,3,3)\\
+\mathrm{M}&\text{(ii)}&4&n-2&3&(s,3+[s=4],1)\\
+\mathrm{T}&\text{(i)}&5&n-2&6&(s,4,4)\\
+\mathrm{Y}&\text{(ii)}&5&n+1&9&(s,4+[s=5],1)\\
+\bottomrule
+\end{array}
+\]
+Use three singleton blocks with zero, one and two exclusions
+respectively, at minimum \(k\) in the first and \(s\) in the other
+two.
+
+In (i) apply Lemma~\ref{lem:witness} to \(T\) with \(b=r\) as
+in Section~\ref{three:broad}. At \(r=5\) we may order the sites
+anew. Even if a quartet misses a site of \(T\), use lengths
+\(4,4\) without the refinements of Section~\ref{three:positions}.
+At \(r=4\) start at the chosen \(h\), of maximal support even
+in the five-slot assignment. In (ii) follow the two stars
+at \(K\) of Section~\ref{three:broad} by one slot on any two
+labels, which covers all rows missing \(K\).
+
+All rows set aside contain \(h\). To verify the allowances at
+\(k=5\), delete the common pair of the quartets to obtain
+distinct edges on \(n-2\) sites. Only sites completing the
+pair to an AP can repeat. With \(b\le3\) completions there
+are at most \(n-2-b+\binom b2\le n-2\) edges. In (ii) crooked
+triple labels are distinct sites outside the \(b\) completions
+and lie in no edge, since the intersection would be the
+crooked triple. They therefore cost nothing extra. Add at
+most three genuine triples. In either case the positions of
+the pair allow at most six genuine quartets.
+
+Apply \eqref{four:charges-eq}. At \(k=5\) take the offsets of
+\eqref{four:root}. At \(k=4\) take the weights of case \(\mathrm A\)
+there with \(d=3,a=1\). Use \((r_1,r_2)=(0,0)\) in list~L and
+\((Q+3,2Q+3)\) in list~M. Indeed each crooked triple set aside in
+list~M uses at least one unit at \(h\) and one on its assigned
+contact pair. The same holds for crooked rows set aside at
+\(k=5\). In a crooked quartet some triple through \(h\) is crooked,
+and its hull cannot lie in the quartet. To see this, color the
+three exterior sites \(v\) by \(\mathbf1_{v>h}+\nu_2(|v-h|)\)
+modulo two. Two have the same color and cannot form an AP
+with \(h\).
+
+Apply Section~\ref{four:restrictions}. In (i) the test for many
+ordinary rows allows unrestricted quartets at \(s=4\). At larger
+thresholds every quartet contains \(h\). Test \(\mathcal H\) against
+\(B(n)\). Omit this test in (ii). Use omitting witnesses from
+\(\F\) of size at most \(s\), relaxing this to nine in list~T
+at \(s=5\). At \(k=4\) the nonunit test uses the rows through
+size four in \(\F\). If the common segment meets every such row,
+use Lemma~\ref{lem:witness} at \(b=4\). This allows triples and
+requires no contact with later rows. A singleton segment
+cannot meet the whole prefix at \(s=4\). If the segment misses
+a prefix row, pad that witness to four sites. At \(k=5\) we
+have \(r=5\) on \(\F\), so the same witnesses apply in
+Lemma~\ref{five:native}. Use the site common through size
+\(s-1\) for ordinary coverage.
+
+As in Section~\ref{four:finite}, subdivide the ordinary counts
+into intervals of at most six integers and form the corresponding
+ranges of nonunit counts for each total. Let \(t'\) count retained
+genuine rows. For original counts \(P=p\) and \(g\le G\le u\) take
+\(a=6[k=5]\). It suffices to test
+\[
+ p+g-a\le t'\le p+u,\qquad
+ \max(g-a,t'-p)\le G'\le\min(u,t'-p+a),
+\]
+where \(G'\) counts retained nonunit genuine rows, since at most
+\(a\) genuine quartets were removed. Intersect these bounds with
+the ranges just obtained and group by \(k,c,s\) and list type,
+also fixing \(h\) if \(k=4,s>4\). At each \(t'\) enclose all remaining
+values of \(G'\) in one interval, discarding \(t'\) if none remain.
+Reflect to \(2c\le N\) before grouping.
+
+Apply the coloring of Sections~\ref{four:graph} and~\ref{four:finite}
+to each group. When \(h\) is fixed, allow only that choice of
+common site below \(s\). Use one residue per pitch, testing all
+six phases modulo six only if needed.
+
+A position specifies the order, \(r,s\), assignment, \(h,c\) and
+exact ordinary count. The first three columns of counts give
+the numbers of positions before and after the individual
+deletion tests and after imposing the count ranges just
+obtained. The last two count the resulting groups and those
+requiring all six phases.
+\[
+\begin{array}{@{}crrrrr@{}}
+\toprule
+ n&\text{initial}&\text{remaining}&\text{band}&\text{groups}&\text{split}\\\midrule
+28\text{--}34&2\,319\,582&837\,767&756\,462&3654&2\\
+35\text{--}39&1\,326\,386&138\,549&114\,786&311&0\\
+40\text{--}45&680\,871&1550&1072&22&0\\
+46\text{--}57&148\,438&0&0&0&0\\
+58\text{--}79&0&0&0&0&0\\
+80\text{--}105&0&0&0&0&0\\
+\bottomrule
+\end{array}
+\]
+No group reaches its target. This proves Proposition~\ref{three:bound}.
+
+\subsubsection{Several triples through one pair at small orders}
+
+\begin{lemma}\label{three:shortstar}
+Let \(20\le n\le27\) and let the minimum size be three.
+Suppose there are at least five triples and that all contain
+the same pair. For \(20\le n\le22\) suppose also that each site
+of this pair has an omitter of size at most five. Then
+\(\card{\F}\le B(n)\).
+\end{lemma}
+
+\begin{proof}
+Suppose the family is strict. Write \(K=ha\) for the pair.
+A row missing \(K\) contains all third sites and thus has size
+at least five. Each site outside \(K\) is absent from some
+triple. Both sites of \(K\) have omitters by Lemma~\ref{lem:common}.
+Removing triples preserves these omitters and costs at most
+\(n-2\) rows. Hence the \(B(n)-N\) column of Lemma~\ref{lem:bridge}
+gives \(s\le8\) at orders 23 and 24 and \(s\le9\) at orders 25
+through 27. At smaller orders \(s\le5\) by hypothesis. Thus
+\(4\le r\le s\). Choose \(h\) common through size \(s-1\).
+
+Use Section~\ref{three:finish} with two lists.
+\[
+\begin{array}{@{}ccrrc@{}}
+\toprule
+ &k&Q&A_0&\text{opposing lengths}\\\midrule
+ r=4 & 4&n-2&3&(s,3,1)\\
+ r\ge5 &5&n+1&9&(s,s,1)\\
+\bottomrule
+\end{array}
+\]
+These are the small-order variants of lists M and Y.
+In the first case a quartet misses \(a\). For \(s>4\) this follows
+from \(r=4\) and the choice of \(h\), and for \(s=4\) from the
+definition of \(s\). The quartet must contain \(h\), since it cannot
+miss the pair. This gives a second list of length three. In
+the second case use an omitter of \(a\) of size at most \(s\). In
+both cases the last slot takes two distinct third sites at
+minimum \(\max(5,s)\). The allowances and root payments of
+Section~\ref{three:finish} apply since in the second case every
+quartet contains \(K\).
+
+Keep the original omitting witnesses of size at most \(s\).
+Use the nonunit bound from the short prefix only at \(k=4\),
+since otherwise \(r\) may exceed \(k\). Start with all positions
+and genuine counts, again grouping up to six ordinary counts
+at a time. For each pivot up to reflection and each allowed
+\(s\), test the coloring without phases, then with all six if
+necessary. The resulting upper bounds are all below \(B(n)+1\),
+contrary to strictness.
+\end{proof}

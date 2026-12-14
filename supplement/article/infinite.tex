@@ -1,0 +1,449 @@
+\section{Minimum size at least four from order 1000}\label{sec:infinite}
+
+\begin{proposition}\label{prop:infinite}
+At every order \(n\ge1000\), a legal family of minimum
+size at least four has at most \(B(n)-N\) members.
+\end{proposition}
+
+We first complete the \(n\ge676\) row of Lemma~\ref{lem:bridge}
+and then treat \(s<27\sqrt n/20\). If there is a common site, we
+may adjoin its singleton and all incident pairs and apply
+Lemma~\ref{lem:common}. Otherwise each site in \(H_{s-1}\) has
+shortest omitter of size \(s\). In both ranges it suffices to bound
+the family size by \(n^2/2-5n/4\), which is no larger than the
+claimed bound.
+
+\subsection{Two continuous estimates}
+
+Keep \(D_3(j)\) from Section~\ref{sec:bridge}, but let \(Y\) count
+only nonarithmetic triples covered by ordinary intervals. For real \(u\ge0\),
+\begin{equation}\label{eq:continuous}
+              uP-Y\le (u+1)^3/12+un+n^2/4+n/6 .
+\end{equation}
+Take extreme arms \(a,b\) about a common pivot and put \(z=u+1\).
+In \eqref{eq:interval} the slots on the axes contribute at most
+\(un\). For \(i,j>0\) the reward is at most
+\((u+2-i-j)_+\). By convexity this value at the center of a unit
+square is at most the integral of \((z-x-y)_+\) over the square
+with upper right corner \((i,j)\).
+Subtract \((a^3+b^3)/6\) from the integral over the rectangle.
+At fixed \(a+b\), balancing the arms maximizes the difference,
+since the projection of each diagonal of sum \(r\) onto the first
+axis has length \(\min(r,a,b,a+b-r)\).
+At \(a=b=v\) the derivative is \(2v(z-2v)\) up to
+\(z/2\), then \(z(z-2v)\) up to \(z\), then \(-v^2\).
+The maximum is \(z^3/12\). Applying
+\(D_3(a+1)\ge(a^3-a)/6-a^2/4\) and its analogue at \(b\)
+gives the asserted error terms. The empty case is immediate.
+
+For the second area bound take \(0\le w\le b\), \(\sigma\ge0\), and put
+\begin{align*}
+ O(b,w)&=\tfrac12\big((b-\sigma)_+^2-(w-\sigma)_+^2
+                                      -(b-w-\sigma)_+^2\big),\\
+ \Phi(z,\sigma)&=\tfrac12(z-\sigma)_+^2-\tfrac14(z-2\sigma)_+^2 .
+\end{align*}
+The first expression gives the area where \(x+y\ge\sigma\)
+in a rectangle of sides \(w,b-w\). Hence
+\(R(i,j;s_0)\le n^2 O((i+j)/n,i/n)\) at \(\sigma=(s_0-1)/n\),
+by placing a unit square with lower left corner at each counted
+point before scaling. For \(a\ge0\),
+\begin{equation}\label{eq:phipivot}
+ \max_{0\le w\le b}\{O(b,w)-aw\}=\Phi(b-a,\sigma).
+\end{equation}
+The derivative \((b-w-\sigma)_+-(w-\sigma)_+-a\) gives maximizers
+\(0,b-a-\sigma,(b-a)/2\), respectively, in the three ranges of
+\(b-a\) separated by \(\sigma,2\sigma\). Integrating
+\(0\le\partial_z\Phi\le z/2\) for \(z\ge0\) gives
+\(\Phi(a+b,\sigma)\le ab+\Phi(|b-a|,\sigma)\).
+
+\subsection{A site with no small omitter at orders 676 and above}
+\label{infinite:root}
+
+For \(n\ge676\) fix a site with shortest omitter of size
+\(s_0\ge27\sqrt n/20\), so \(s_0\ge36\). Take \(C,y,G'\)
+and the rooted pair notation as in Lemma~\ref{lem:bridge}. Put
+\[
+ t=2s_0^2/5,\quad u=\min(t,n),\quad
+ \lambda=t/n,\quad \alpha=u/t,\quad \sigma=(s_0-1)/n .
+\]
+At this price the total shortfall on crooked omitters satisfies
+\begin{equation}\label{eq:omit}
+                     ty+Y\le D_3(n)+tn/4 .
+\end{equation}
+
+We need two sieve estimates. For the sieve \(U(k)\) in the proof of
+Proposition~\ref{four:tariff} we have \(U(k)\ge k^2/4\) for \(k\ge16\).
+For \(k\ge32\) we also have
+\[
+ \binom k2-\sum_{d\in E}\binom{\ceil{k/d}}2
+          \ge 2(k+1)^2/5,\qquad
+ E=\{6,8,9,10,15,25\}\cup\{p\ge7:p\text{ prime}\}.
+\]
+For \(k<256\) direct evaluation gives both bounds in their stated
+ranges. For larger \(k\) the sums of reciprocal squares over the
+primes and over \(E\) are below \(46/100,14/100\), respectively.
+Sum through 43 and add \(1/86\) for the odd tail. Using
+\(2\binom{\ceil{k/d}}2\le k^2/d^2+k/d\) for \(d<k\) and
+\(\sum_{d=2}^{k-1}1/d\le\log k\) gives the respective lower bounds
+\(27k^2/100,43k^2/100\), each diminished by \(k(1+\log k)/2\).
+Now use \(\log 256<6\) and monotonicity of \((1+\log k)/k\).
+
+For a crooked omitter of size \(a\) and deletion distance \(j\ge2\)
+put \(k=a-j\). If \(k\ge a/2\), the sieve bound \(j(a-j)^2/4\)
+takes its minimum at one of the endpoints \(2,a/2\).
+For \(k<a/2\) use the consecutive-pair bound \((a-1)j-(a-2)\).
+Both give at least \(2a^2/5\) intrinsic triples.
+
+For one deletion the off-grid bound \(\binom k2-\floor{k/2}\)
+suffices. On the grid at gaps of at least six steps, a nonintrinsic
+triple using the extra site requires two distances with gcd at
+least six. Each such gcd has a divisor in \(E\), by inspection
+of products of \(2,3,5\), so the second sieve applies.
+At gaps two through five \(U(k)\ge k^2/4\) gives at least \(7t/12\).
+A row of size \(a\) with the extra site on the grid has core span
+\((a-2)d\) and extra gap at least \(2d\), so \(N\ge ad\ge s_0d\).
+For each pitch \(d\le N/s_0\) and orientation, the grouping in
+\eqref{eq:aligned} gives at most two groups of at most five owners.
+The total shortfall is at most \(20(N/s_0)5t/12\le tn/4\),
+proving \eqref{eq:omit}.
+
+Combine \eqref{eq:omit} and \eqref{eq:continuous} to eliminate
+the count of covered triples. Since
+\(D_3(n)\le n^3/6-3n^2/4+5n/6\) and \(u\le n\),
+\(n^3/6+u^3/12+un\) bounds \(D_3(n)\) plus the right side of
+\eqref{eq:continuous}. Hence
+\begin{equation}\label{eq:combined}
+ \frac{\card\F}{n^2}\le
+ \frac{G'}{n^2}+(1-\alpha)\frac{P+C}{n^2}+
+ \alpha\frac C{n^2}
+ +\frac{1/6+\min(\lambda,1)^3/12}{\lambda}
+ +\frac{\alpha+1/4}{n}.
+\end{equation}
+
+\paragraph{Keeping the root position}
+Write \(nx\) for the shorter arm at the root, \(0\le x\le1/2\),
+and \(b=1-x\). At pitch \(d\) the endpoint counts on the two
+sides, including the root and normalized by the board size,
+are at most \(a'=x/d+1/n,\ b'=b/d+1/n\). On the root line
+choose a common site \(nw\) steps toward the second end.
+Counting rooted rows and omitters separately and dividing
+by \(n^2\) gives at most \(a'(b'-w)+O(b',w)\).
+Interchange arms for the other orientation. Off the root line
+all rows are omitters, with endpoint counts summing to at most
+\(\ceil{n/d}+1\). By \eqref{eq:phipivot} and the inequality
+following it, all cases give at most
+\(a'b'+\Phi((1-2x)/d,\sigma)\). Thus with \(\zeta=129/200\),
+\begin{align}
+ G'/n^2&\le g(x,\sigma)+\frac{11/2}{676},&
+ g(x,\sigma)&=\zeta xb+\sum_{d\ge2}\Phi((1-2x)/d,\sigma),
+ \label{eq:gstock}\\
+ P/n^2&\le xb+\Phi(1-2x,\sigma)+1/n .\notag
+\end{align}
+To verify \(\sum_{d\ge2}1/d^2<\zeta\), sum 100 terms and integrate
+the tail. For the error from rounding the two arms at pitches
+\(2\le d\le N/3\), integrate \(1/z\) on unit cells centered at \(d\).
+This gives an error of at most
+\((\log((2n+1)/9)+1/3)/n\le(11/2)/676\). The left side decreases
+and \(\exp(11/2-1/3)>1353/9\) settles the endpoint.
+
+For the sharper ordinary bound let \(i,j\) be the actual arms
+with pivot \(nw\) toward \(j\). There are \(i(j-nw)+n-nw\)
+rooted slots before imposing the length constraint. Increasing
+the height of the omitter rectangle from \(j-nw\) by one adds
+at most \(nw\) slots. Apply \eqref{eq:phipivot} to the remaining
+area. By the derivative bound on \(\Phi\), both \(g\) and
+\(xb+\Phi(1-2x,\sigma)\) are nondecreasing in \(x\) and
+nonincreasing in \(\sigma\).
+
+Put \(v=\min(1/4,\sigma-\sigma^2/2)\).
+Equation~\eqref{eq:sitepairs} gives \(C\le n^2 v+n\) and
+\(C\le ns_0-s_0^2/2\). When the coefficient of the joint count
+is positive, we also use
+\[
+ \frac{P+C}{n^2}\le j(x,\sigma)+2/n,\quad
+ j=\min\{v+xb+\Phi(1-2x,\sigma),\,K(b,\sigma,v)\},
+\]
+where, with \(p=1/4-v,\ A=b-\sigma-2p,\ D_1=1-2p\),
+\[
+ K=\tfrac14+\max_{w\ge0}
+       \left\{Aw-\tfrac12 D_1 w^2-\tfrac12(w-\sigma)_+^2\right\}.
+\]
+The first entry adds the ordinary bound in \eqref{eq:gstock}
+to the crooked count. For the second let \(0\le w\le1\) be
+the pivot displacement divided by the board size, and put
+\(\theta=(1-w)^2/2\). For maximum rooted arms \(a_0,b_0\)
+and \(F\) rooted ordinary intervals, the uncovered-pair argument
+of \eqref{eq:joint} gives
+\[
+ F-\theta X\le(a_0+1)(b_0-nw+1)
+              -\theta\binom{a_0+b_0}2
+         \le n-nw+\theta N/2 .
+\]
+Indeed \(a_0(b_0-nw)\le(a_0+b_0-nw)^2/4
+\le\theta(a_0+b_0)^2/2\). The final bound holds even for
+\(F=0\). To include the crooked rooted rows use both bounds
+from the pair count, adding \(\theta W+(1-2\theta)(n^2v+n)\).
+There are at most \(n^2 O(b,w)+nw\) omitting slots.
+Since \(W+N/2\le n^2/2\), the normalized bound less \(2/n\)
+is at most \(v+p(1-w)^2+O(b,w)\). For \(b\le\sigma\) the maximum
+occurs at \(w=0\). Otherwise both varying terms are nonincreasing
+for \(w\ge b-\sigma\) in the allowed range. Expand up to \(b-\sigma\)
+and relax the upper limit on \(w\) to obtain \(K\).
+The maximizers \(0,A/D_1,(A+\sigma)/(D_1+1)\) in the three
+ranges separated by \(A=0,\sigma D_1\) lie in \([0,1]\).
+With the other arguments fixed, \(K\) is nondecreasing in \(b,v\)
+and nonincreasing in \(\sigma\).
+
+\paragraph{Numerical margins}
+For \(t\le n\) put \(z=s_0/\sqrt n\in[27/20,\sqrt{5/2}]\).
+With \(u_0=1/\sqrt n\le1/26\), we have
+\(C/n^2\le zu_0-z^2u_0^2/2\), increasing in \(u_0\) since
+\(zu_0<1\). Evaluate at \(1/26\), use \(g\le\zeta/4\) and
+\(\alpha=1\) in \eqref{eq:combined}, and add \(5/(4n)\) to compare
+with the target. The result is at most
+\[
+ \frac5{12z^2}+\frac{z^4}{75}+\frac z{26}-\frac{z^2}{1352}
+       +\frac{\zeta}4+\frac{11/2+5/2}{676}.
+\]
+This is convex on the larger interval \([27/20,8/5]\)
+and below \(1/2\) at both endpoints.
+
+For \(t\ge n\) the corresponding bound is
+\[
+ g+j+\alpha(1/4+v-j)+\frac9{676}.
+\]
+We may increase \(\alpha\) to \(\min(1,5/(1352\sigma^2))\)
+since \(j\le v+1/4\). For \(\sigma\le1/16\) the bound
+before the final error is at most \(\zeta/4+1/4+v(1/16)\).
+Otherwise divide \([0,1/2]\times[1/16,1]\) into squares of side
+\(1/224\). On \([l,r]\times[c,d]\) evaluate \(g\) and the
+ordinary count bound at \(r,c\), \(v\) at \(d\), \(K\) at
+\(1-l,c,v(d)\), and \(\alpha\) at \(c\). Both bounds on \(j\)
+can be replaced by their upper estimates because the expression
+is nondecreasing in it at fixed \(\alpha\).
+Only pitches through 15 contribute to the \(\Phi\) sum.
+The largest bound before the error is
+\(1\,448\,485\,973\,897/2\,985\,900\,044\,400<329/676\).
+Adding the error still leaves the bound below one half.
+These scalar checks and the \(23\,520\) exact comparisons on squares
+prove the \(n\ge676\) row of Lemma~\ref{lem:bridge}.
+
+\subsection{Small omitters and the number of deletions}
+\label{infinite:short}
+
+Now take \(n\ge1000\) and \(r\le s<27\sqrt n/20\).
+Here \(C\) counts \emph{all} crooked rows, with \(P,G'\)
+as before. At most \(n-2\) crooked rows are short, meaning that
+their size is below \(r\), by
+Lemmas~\ref{lem:witness} and~\ref{lem:sparse}.
+Let \(T=D_3(n)-Y\) count the available nonarithmetic triples.
+Among crooked rows of size at least \(r\), let \(L_j\) bound
+the number with \(\delta\le j\), and let \(a_i\) be a nondecreasing
+lower bound on intrinsic triples for \(\delta\ge i\).
+The deletion and triple counts give, for \(1\le i\le5\),
+\begin{align}
+ i C&\le W_i+(i-1)n+\sum_{j=1}^{i-1}L_j,\label{eq:iw}\\
+ a_i(C-n)&\le T+\sum_{j=1}^{i-1}(a_{j+1}-a_j)L_j .\label{eq:it}
+\end{align}
+Each long crooked row contributes \(\min(i,\delta)\) to the
+clipped charge \(W_i\) and at least \(a_{\min(i,\delta)}\)
+private triples to \(T\). Sum shortfalls by deletion distance.
+Each short crooked row contributes at least one unit to \(W_i\).
+
+\paragraph{The intrinsic costs}
+For \(r\ge7\) adapt the proof of Proposition~\ref{four:tariff},
+using its notation for good triples. For size \(7\le a\le255\)
+and longest progression length \(2\le k\le a-i\), compare the
+sieve with the bound obtained by subtracting
+\(\floor{Af(k)/(k-2)}\) good triples from \(\binom a3\)
+(subtract zero at \(k=2\)). If \(a\le64\) and the stronger bound
+is below \(2a^2\), also take the weighted rank bounds for
+\(2\le h\le\min(a,9)\) with positive denominator.
+Minimize the resulting lower bound over \(k\). For \(a\ge30\)
+in this range direct evaluation gives at least \(9ia^2/50\).
+
+For \(a\ge256\) and \(1\le i\le5\) we claim at least
+\(19ia^2/100\) intrinsic triples.
+If \(k^2\ge5a\), the sieve gives \(2(a-k)k^2/9\),
+minimized on \([\sqrt{5a},a-i]\) at an endpoint. Dividing by
+\(a^2\) gives endpoint values \(10(1-\sqrt{5/a})/9\) and
+\(2i(1-i/a)^2/9\). At \(a=256\) the first exceeds \(95/100\)
+and the second is at least \(2i(251/256)^2/9>19i/100\).
+Both increase thereafter.
+If \(k^2<5a\), no triple counted by \(f(k)\) has all three indices
+of the same parity. Counting its two mixed pairs gives
+\(2f(k)\le\floor{k^2/4}(k-2)\).
+Thus at most \(a^2 k^2/32\) triples are good, leaving at least
+\(a^3/96-a^2/2>19ia^2/100\) intrinsic triples.
+For \(7\le r\le255\) take \(a_i\) to be the smaller of the
+minimum cost over \(r\le a\le255\) and
+\(\floor{19i\cdot256^2/100}\). For every \(r\ge30\) we may
+instead use \(9ir^2/50\).
+
+\subsection{Orders 1000--14,399}
+
+In this range we use Section~\ref{large:near} to count rows
+with few deletions at sizes at least \(r\).
+Group consecutive orders as specified in the verification
+supplement. For a group ending at \(n\) and starting at \(l\),
+embed each board in the largest one. By monotonicity it suffices
+to prove the bound \(J=B(l)-(l-1)\). The embedding preserves
+\(r,s\). Put \(s'=\floor{\sqrt{729n-1}/20}\), so \(4\le r\le s'\).
+With \(G_t=\sum_{d\ge2} S(\ceil{n/d},t)\) we have
+\[
+       P\le P_*=S(n,4),\qquad
+       G'\le G_*=\min\{G_4,G_r+\tbinom r3\}.
+\]
+Indeed, the rows shorter than \(r\) share a pair. Within each
+length the positions of the pair determine any genuine row,
+giving at most \(\sum_{j<r}\binom j2=\binom r3\) choices in total.
+
+To bound \(W_i\) take a shortest row as the first list in
+Lemma~\ref{lem:witness} with \(b=r,u=s'\), extending the sum
+to \(r\) terms. Use the first entry of \eqref{eq:first} with
+correction zero at \(i=1\) and \(H_i\) from \eqref{eq:rough}
+otherwise. Given \(P\ge p\),
+\[
+ T\le D_3(n)+\min(0,K(u)-up),\qquad
+ u=(\floor{2\sqrt p}-3)_+,\qquad
+ K(u)=\max_{a+b\le N}K_u(a,b;1)
+\]
+by \eqref{eq:interval}. At fixed \(h=a+b\) balancing maximizes
+each diagonal count with positive arms, preserves the axis count
+and minimizes \(D_3(a+1)+D_3(b+1)\) by convexity.
+Start with \(u\) at \(h=0\). For \(h\ge1\) extend a shorter
+arm to \(k=\ceil{h/2}\), adding
+\[
+ u-D_3(k+1)+D_3(k)+
+ \sum_{d=k+1}^{h}(u-d+1+[2\mid d])_+ .
+\]
+Stop at \(\min(N,2u+5)\), since later sums vanish and
+\(D_3(k+1)-D_3(k)=\binom k2-\floor{k/2}\ge u\).
+
+Use \(W_1\) to bound \(C\), refining the estimate for \(r\ge7\)
+by \eqref{eq:iw} and \eqref{eq:it}. Use \(W_1\) also for \(L_j\)
+when \(r<2j+2\). Otherwise apply Section~\ref{large:near} with
+\[
+   m=r,\quad u=j,\quad H=n,\quad
+   \text{ordinary count at least }(p-P_*+S(n,r))_+ .
+\]
+The last bound allows for ordinary intervals shorter than \(r\).
+
+For each \(r\) start at \(p=0\). The resulting upper bound \(c\)
+on \(C\) holds whenever \(P\ge p\). Check
+\(p\le p'=\min(P_*,J-G_*-c)\). Throughout the interval from
+\(p\) to \(p'\), the three counts then sum to at most the target.
+Resume at \(p'+1\) until all values through \(P_*\) are covered.
+This verifies the bound for all 167 groups.
+
+\subsection{A uniform bound from 14,400 onward}
+\label{infinite:uniform}
+
+For larger boards a uniform estimate on rows within four
+deletions of a progression replaces the analysis of Section~\ref{large:near}.
+
+\begin{lemma}\label{lem:coarse}
+Fix an integer \(h\ge25\). The number of crooked rows
+having a longest progression of length at least \(h+1\)
+and at most four sites outside it is at most
+\[
+ n^2\left(\frac1h+\frac{1}{2h-4}+\frac4{h(h-4)}\right)
+       +20n(1+\log n+5/h).
+\]
+\end{lemma}
+\begin{proof}
+Choose one such core per row and call its remaining sites labels.
+Fix a pitch \(d\le n/h\) and put \(T_d=\ceil{n/d}\), \(z=T_d+4\).
+Call a collection of cores sharing a block of six consecutive
+terms a clique. Label sets in a clique are pairwise disjoint.
+Indeed, an intersection containing the block has pitch \(d/q\)
+for some integer \(q\ge1\). At \(q\ge2\) at least five intervening
+sites lie off the core, and at \(q=1\) a shared label would extend
+both cores. Each core gives at least \(h-4\) block starts, disjoint
+for cores carrying the same label. Thus any site labels at most
+\(n/(h-4)\) rows at this pitch.
+
+The unions of cores in cliques with more than \(z\) rows meet
+pairwise. Otherwise each row in one clique needs a label in the
+other union or must meet more than \(z\) disjoint label sets,
+exceeding its size. Yet more than \(z\) distinct labels cannot fit
+on the other residue line. The unions are therefore intervals
+on one line and share a site. Remove rows whose cores contain that
+site, removing none if there is no such clique. Together with the
+common site, five further terms on either side give two blocks
+covering the removed cores. For \(d>n/(2h-4)\) we have \(T_d\le2h-4\),
+so all cores on one line share six terms and one clique suffices.
+Each clique contains at most \(n\) rows by disjointness of labels.
+
+Among the remaining \(M'\) rows each block occurs at most \(z\)
+times, so at most \(2z\) cores contain a given site. Order the cores
+by left endpoint. Earlier cores meeting a given core contain
+its left endpoint, giving at most \(2zM'\) intersecting core pairs.
+There are at most \(8zM'\) incidences of a label with another core
+and \(2M'(n/(h-4)-1)\) pairs of rows sharing a label. Every pair
+meets, so \(M'\le20z+4n/(h-4)\). Adding the removed rows and
+summing over pitches gives the result by
+\(\sum_{d\le n/h}z\le n(1+\log n)+5n/h\).
+\end{proof}
+
+Let \(A=120,\ B_0=A^2,\ n\ge B_0\). Use the following rectangles
+for integers \(0\le b<162,\ 0\le j\le256\).
+\[
+ \frac{b}{A}\le\frac r{\sqrt n}\le\frac{b+1}{A},\qquad
+ p=\frac j{1024}\le\frac{P}{n^2}\le
+ p_+=\min\left(p+\frac1{1024},\frac{(B_0+1)^2}{4B_0^2}\right).
+\]
+These cover the range by the bound on \(s\) and
+Lemma~\ref{lem:stock}. With \(a=\floor{\sqrt{4096j}}/1024\),
+\[
+ \frac{T}{n^3}\le T'=\min(1/6,1/6-ap+a^3/12+2/B_0),
+ \qquad \frac{G'}{n^2}\le129/800+11/B_0.
+\]
+For the first bound use \eqref{eq:continuous} with \(u=an\)
+and \(a\le1\). For the second, sum \((n/d+2)^2/4\)
+over \(2\le d\le N\), using \(\log B_0<10\).
+
+In the first-contact estimate of the finite test, omit the
+deductions for previous sites to get
+\[
+ W_1/n^2\le w=\frac{27}{20A}+\frac{(b+1)^2}{B_0},
+ \qquad W_5/n^2\le(1+7/576)w .
+\]
+Indeed \(H_5(g)/n\le7/576\) for \(g<n\). If \(g\) has
+\(t\ge1\) distinct prime factors, replace them in order by the first
+\(t\) primes. This preserves \(\rho,\eta\) in \eqref{eq:rough}
+without increasing any totient. Only divisors with
+\(\varphi<10t\) can contribute since \(\rho+\eta\le t\).
+For \(t\le10\) enumerate these exponent vectors and divide
+the resulting sum by the larger of \(B_0\) and one plus the product
+of the primes. For \(t\ge11\) use \(\varphi(d)\ge\sqrt{d/2}\),
+which follows by checking prime powers, with the factor two
+needed only at two. The numerator is then at most \(2(10t)^3\).
+Its ratio to the product of the first \(t\) primes decreases
+from \(t=11\).
+
+If \(b<30\) use \(C/n^2\le w\). Otherwise put \(h=b-5\),
+\(a_*=(9/50)(b/A)^2\) and
+\[
+ L=\frac1h+\frac1{2h-4}+\frac{20(11+5/h)}{B_0}
+       +\frac4{h(h-4)}.
+\]
+Since \(r\ge b\), Lemma~\ref{lem:coarse} gives \(L_4/n^2\le L\)
+for the actual count \(L_4\). Taking \(a_i=i n a_*\) in
+\eqref{eq:it} and combining with \eqref{eq:iw} at indices
+\(1,5\) gives
+\[
+ \frac C{n^2}\le
+ \min\left\{ w,\ \frac1{B_0}+\frac{T'}{a_*},\
+ \frac1{B_0}+\frac{4L+\min((1+7/576)w,T'/a_*)}{5}
+ \right\}.
+\]
+The maximum upper bound for \((P+G'+C)/n^2\) over the
+\(41\,634\) boxes is
+\[
+ \frac{1\,167\,158\,005\,813\,381}{2\,347\,820\,384\,256\,000}
+              <\frac12-\frac{5}{4B_0}.
+\]
+This is below the normalized target throughout the range.
+The finite comparisons of exponent vectors and rectangles
+complete the proof of Proposition~\ref{prop:infinite}.

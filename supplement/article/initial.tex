@@ -1,0 +1,124 @@
+\section{Orders 1--12}\label{sec:initial}
+
+\begin{proposition}\label{initial:bound}
+For \(1\le n\le12\) one has \(\card\F\le B(n)\).
+\end{proposition}
+
+\begin{proof}
+Suppose a strict family exists. It has no common point and minimum
+size at least two. Put \(q=\floor{N/4}\). First assume all rows
+have size at most eight. A rank argument will force the existence
+of several intervals with restricted traces.
+
+Call a seven-term AP \emph{usable} if its trace on each member
+is empty or an AP. Every seven-term AP here is an ordinary interval.
+Any such interval contained in a genuine row is usable by
+intersecting it with the traces on that row. One contained in
+two distinct rows is their exact intersection by the size bound.
+Its trace on a third row is therefore the intersection of two APs.
+
+Let \(A_i(X)\) count the \(i\)-term APs in \(X\) and \(J(X)\)
+the usable seven-term APs in \(X\). Put
+\[
+ D(X)=1-\card X+\binom{\card X}2-A_3(X)-A_4(X)-A_6(X)+J(X)-A_8(X).
+\]
+For an AP of length \(k\le8\) with \(J=A_7\), this vanishes by
+\(A_i=\sum_{e=1}^{\floor{(k-1)/(i-1)}}(k-(i-1)e)\) for \(i\ge3\).
+Hence \(D\) vanishes on genuine rows and on intersections of
+distinct rows. Setting \(J=0\) and enumerating subsets of
+\(I_{12}\) gives the following lower bounds for crooked rows.
+They remain valid on restoring \(J\) and on smaller boards.
+\[
+\begin{array}{@{}crrrrrr@{}}
+\toprule
+\card X&3&4&5&6&7&8\\\midrule
+\# X\text{ crooked}&190&477&780&915&786&490\\
+\min D\text{ with }J=0&1&1&1&1&2&1\\
+\bottomrule
+\end{array}
+\]
+
+For each \(X\) let \(v(X)\) be the vector recording which sets
+on two lists lie in \(X\). The positive list consists of the empty
+set, pairs and usable seven-term intervals. The negative list
+consists of singletons and APs of lengths \(3,4,6,8\).
+Let \(U,W\) be the corresponding incidence matrices on \(\F\).
+Then
+\[
+ UU^{\mathsf T}-WW^{\mathsf T}=(D(R\cap T))_{R,T\in\F}.
+\]
+The matrix on the right is diagonal and nonnegative, with positive
+entries on crooked rows. Evaluate its quadratic form at the
+coefficients of a real dependence among the rows of \(U\).
+The left side is nonpositive, forcing the same dependence in \(W\)
+and zero coefficients on all crooked rows.
+
+It remains to prove independence of the vectors \(v(R)\) for
+genuine rows. Their own columns eliminate rows of sizes eight,
+seven and six in order. For a five-term AP, which lacks such a
+column, center the AP at zero and use its pitch as unit. Then
+\begin{align*}
+ 0={}&v([-2,2])-v([-2,1])-v([-1,2])-v(\{-2,0,2\})\\
+     &+v([-1,1])+v(\{-2,0\})+v(\{0,2\})-v(\{0\}).
+\end{align*}
+Indeed, any column set in the five-term AP but in neither four-term
+subinterval contains both endpoints. Only their pair and the triple
+with the midpoint qualify, giving the identity by inclusion-exclusion.
+Use it to eliminate each contributing five-term AP, allowing
+vectors of sets absent from the family. The remaining vectors
+are independent by their own columns in decreasing order of size.
+Thus every relation is a combination of these identities for
+actual five-term APs.
+
+If several centers contribute, choose one pitch at each extreme
+center. Neither outward pair can cancel, since its only other
+possible center lies farther out. Both pairs would therefore be
+actual rows, yet they are disjoint. At a unique center \(h\),
+take the least contributing pitch \(d\). Both pairs from \(h\) to
+\(h\pm2d\) are actual, as is \(\{h-d,h,h+d\}\), whose cancellation
+would require pitch \(d/2\). A row missing \(h\) therefore contains
+\(h-2d,h+2d\) and at least one of \(h-d,h+d\).
+All three possible traces on the five-term AP are crooked,
+yet such an omitter exists by Lemma~\ref{lem:common}.
+
+Thus \(U\) has independent rows, forcing at least \(q+1\) usable
+intervals by the column count. We now test both cases for the
+maximum row size. In each graph join distinct sets meeting in
+a nonempty AP.
+\begin{enumerate}
+\item For each possible row \(R\) of size at least nine, list
+every other set of size at least two meeting \(R\) in a nonempty
+AP. A strict family containing that row would give a clique
+of size \(B\) on this list.
+\item For each choice of \(q+1\) seven-term intervals, list the
+sets of size two through eight whose traces on all chosen intervals
+are empty or APs. A strict family with these usable intervals and
+no row larger than eight would give a clique of size \(M\).
+\end{enumerate}
+To exclude a clique of size \(g\), color greedily and remove
+vertices of colors \(g\) and above in reverse color order.
+At each removal exclude a clique of size \(g-1\) among the
+remaining neighbors. Stop if the list is too short. A nonempty
+list contains a clique of size one. The test is exhaustive because
+in any sought clique the vertex of greatest color has color at
+least \(g\), and the others are still present when it is removed.
+
+For the sign and clique tests enumerate APs by start, length
+and positive pitch, and subsets by their indicator vectors.
+No graph tests arise below order eight. The table counts the
+candidate lists and recursive tests (calls), including each
+initial test.
+\[
+\begin{array}{@{}crrrr@{}}
+\toprule
+ n & \text{large rows}&\text{calls}&\text{interval lists}&\text{calls}\\\midrule
+8&0&0&1&1\\
+9&1&1&1&1\\
+10&11&19&4&36\\
+11&67&592&10&843\\
+12&299&35\,471&20&34\,292\\
+\bottomrule
+\end{array}
+\]
+Both tests succeed, excluding a strict family.
+\end{proof}

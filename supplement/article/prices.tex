@@ -1,0 +1,429 @@
+\section{Counting by first contacts}\label{sec:prices}
+
+We bound \(W_q\) for any selected subfamily of crooked rows.
+Lists of sites in short witnesses from the full family let us
+apply the grid bound without knowing their positions. Let
+\(m_0\ge2\) bound the selected row sizes from below.
+Each list has distinct sites.
+
+\subsection{The first contact}\label{sec:firstcontact}
+
+For fixed \(q\) choose a nonnegative correction \(H(g)\) such that
+on \(V\) available sites the charge through a pair of gap \(g\)
+is at most \(V-2+H(g)\). Take, for instance, the correction in
+\eqref{eq:rough} or in Lemma~\ref{lem:grid} without reservation,
+or zero for \(q=1\). Let \(E(j)\) sum the \(j\) largest corrections
+over the multiset
+\(\{1,\ldots,N\}\uplus\{1,\ldots,\floor{N/2}\}\) and put
+\[
+ D_q=\max_{x\in I_n}\sum_{y\in I_n\setminus\{x\}}
+         (n-2+H(|x-y|)).
+\]
+Suppose the rows through \(x\) must avoid \(i\) specified sites and
+meet a list of at most \(t\) further sites distinct from \(x\). Put
+\(v=\min(t,n-i-1)\) and define
+\begin{equation}\label{eq:first}
+ V_i^{(q)}(t)=\min\left\{v(n-i-2)-\binom v2+E(v),\
+ \left\lfloor\frac{D_q-i(n-2)}{m_0-1}\right\rfloor\right\},
+\end{equation}
+using zero if \(n-i<m_0\). This bounds the total charge through
+\(x\). Indeed, numbering from zero, a first contact at index \(j\)
+gives \(i+j\) exclusions. From \(x\) only gaps up to \(\floor{N/2}\)
+can repeat and none occurs more than twice. Padding to \(v\)
+adds nonnegative terms.
+
+Alternatively, sum over all available pairs through \(x\).
+Each row occurs at least \(m_0-1\) times and each exclusion
+saves at least \(n-2\). Before division the sum bounds the
+charge weighted by \(\card R-1\).
+
+\begin{lemma}[Ordering the witnesses]\label{lem:witness}
+Suppose \(r\le b\le u\), \(s\le u\). Let \(K\) consist of
+\(a\ge1\) sites meeting every row of size at most \(b\).
+The charge of the selected rows meeting \(K\) is at most
+\[
+       Y(a)=V_0^{(q)}(u)+\sum_{i=1}^{a-1}V_i^{(q)}(b-1).
+\]
+In particular this applies when \(K\) is a smallest member or any
+transversal. All rows of size below \(r\) can be charged at a
+single pair, and all rows of size below \(s\) at a single site.
+\end{lemma}
+
+\begin{proof}
+For \(x\in K\) let \(T_x\) consist of the rows of size at most
+\(b\) containing it. Order \(K\) starting with a site \(x\)
+with inclusion-maximal \(T_x\). Each \(y\) with \(T_y\ne T_x\)
+has an omitter of size at most \(b\) through \(x\).
+If \(T_y=T_x\) for some \(y\ne x\), a row of size at most \(b\)
+avoids \(x\) since \(\card{H_b}\le1\). It avoids every such \(y\)
+and hits some \(z\in K\). Put \(z\) second. Now every site after
+the first has an omitter of size at most \(b\) containing an
+earlier site. The first has an omitter of size at most \(u\).
+
+Each row meeting \(K\) must also meet the omitter of its first
+contact. Removing the earlier sites of \(K\) from that omitter
+leaves a list of length at most \(u\) in the first group and at
+most \(b-1\) thereafter. Summing \eqref{eq:first} gives \(Y(a)\).
+The last assertions follow from the definitions of the thresholds.
+\end{proof}
+
+Assign ordinary rows to the same contact pairs. Call the group
+assigned to a pair a \emph{slot}. In the first bound in
+\eqref{eq:first} choose \(H\) allowing the saving \(v\) of
+Lemma~\ref{lem:support}, for example \eqref{eq:rough} or zero
+at \(q=1\). Here \(v\) is the extension of the supporting intervals.
+If \(p\) intervals in total occupy at most \(J\) slots, where
+\(J\ge1\), subtract
+\begin{equation}\label{eq:cheap-save}
+ c_J(p)=\max(0,\ceil{\sqrt{4(p-J+1)_+}}-2)
+\end{equation}
+from that bound alone before minimizing. A slot with extension
+\(v\) admits at most \((v+2)^2/4\) intervals by the endpoint count.
+Concentrating all extensions in one slot maximizes the sum of
+these capacities, so \(p\le J-1+(2+\sum v)^2/4\).
+
+\subsection{The two-list bound}\label{sec:blocks}
+
+A \emph{block} consists of rows avoiding \(e\) sites and meeting
+both disjoint lists \(A,B'\) of sizes \(a,b'\) outside the
+exclusions. An empty list gives an empty block. Write \(b\)
+for \(b'\) locally. At any minimum size the charge is at most
+\begin{equation}\label{eq:basic-block}
+ ab(n-e-2)-a\binom b2-b\binom a2+
+ \min\{aE(b),bE(a)\}.
+\end{equation}
+Indeed, sum the pair bounds at the first contact on each list,
+grouping corrections by either endpoint.
+
+For long lists we can improve the estimate by charging several
+pairs per row. Call a pair with one site on each list a
+\emph{cross pair}. Marking both lists reduces the number of
+available sites for the additional charges below.
+
+\begin{lemma}[Two charges]\label{lem:twocharges}
+Fix a multiplier \(L\) with either \(L=3,\ m_0\ge5,\ q\ge1\),
+or \(L\in\{4,5\},\ m_0\ge8,\ q\ge2\).
+For each row \(R\) in the block use the full charge
+\(\min(q,\delta_{xy}(R))\) on every cross pair \(x,y\)
+present in \(R\), marking only that pair for this calculation.
+There exist additional integer charges on the same pairs, now
+with both lists marked, such that
+\begin{enumerate}
+\item the sum of the full charges plus \(L-1\) times the sum
+of additional charges is at least \(L\min(q,\delta(R))\)
+on each row,
+\item the additional charge at a pair is at most
+\(\min(q,\delta^0_{xy}(R))\),
+\item the full and additional charges at a fixed pair
+admit the bounds of Lemma~\ref{lem:grid} with reserves
+\[
+ S=(m_0-2-q)_+,\qquad T=(m_0-2-\max(q,L-1))_+,
+\]
+respectively. In the additional bound the internal layers
+cannot use any marked site strictly between the pair.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put \(t=\card R,\ d=\delta(R),\
+c=\min(q,d)\). Let \(j\) count cross pairs in \(R\) and \(h\)
+count marks, the sites of \(R\) on either list. Thus \(h\le j+1\).
+Assume \(c>0\). The full charges sum to \(D\ge jc\) with reserve
+\(S\), enough if \(j\ge L\).
+
+Otherwise choose consecutive marks from different lists and give
+this pair the additional charge \(u=\min(q,\delta^0_{xy}(R))\),
+capped at \(\max(q,L-1)+2-h\). If the cap binds, the first
+assertion follows from
+\[
+ (L-1)(\max(q,L-1)+2-h)\ge(L-j)q .
+\]
+Indeed \(h\le j+1\) gives this inequality for both \(q\le L-1\)
+and \(q\ge L-1\). The cap and the bound by the number of unmarked
+sites give reserve \(T\). For \(j=1\) there are just two marks
+and \(u\ge c\).
+
+It remains to treat a possible shortfall
+\begin{equation}\label{eq:exception}
+ 2\le j<L,\qquad D+(L-1)u<Lc .
+\end{equation}
+Here \(u<c\) and the cap cannot bind. Thus an inclusion-maximal AP
+\(P_0\) through the chosen pair omits exactly \(u\) unmarked sites.
+Let \(v\) count marks outside \(P_0\) and put \(e_0=h-v\),
+\(p=t-u-v=\card{P_0}\). Thus \(d\le u+v\) and \(v\le h-2\).
+Distinct inclusion-maximal APs in \(R\) share at most
+\(X=\ceil{(t-d)/2}\) sites. Intersecting APs of equal pitch have
+an AP union, while at unequal pitches at least every other term
+of the finer progression is missed.
+
+By \eqref{eq:exception}, \(L=3\) forces \(j=2,\ c=d=v=1,\ u=0\)
+since \(u\ge c-1\) and \(2u<c\). For \(L=4,5\) we have \(D+4u<5c\),
+which with \(u\ge c-(j-1)\) gives \(c\le3\). The possibilities
+are as follows.
+\begin{itemize}
+\item For \(j=2\), \(v=1,\ d=c=u+1\).
+\item For \(j=3\), \(u<c/2\). If \(c=2,3\), then
+\(v=2,\ d=c=u+2\). If \(c=1\), then \(d=1,\ u=0\).
+The overlap of \(P_0\) with a longest AP is at least
+\(t-3>X\), so \(P_0\) is longest and \(v=1\).
+\item For \(j=4\), \(u=0\). If \(c=1\), then \(D=4,\ d=1\).
+Since \(q\ge2\), every cross pair lies on the unique AP of
+length \(t-1\), say \(J\). Thus \(J\) contains every mark and
+\(P_0\) contains the sole, unmarked site outside \(J\). Their intersection
+has size \(p-1\) with \(p\ge5\), so it includes consecutive terms
+of \(P_0\). The pitch of \(J\) therefore divides that of \(P_0\),
+strictly by maximality. The first term of \(J\) after the left mark
+then lies strictly between the chosen marks and outside \(P_0\).
+It must be marked, contradicting adjacency.
+Thus \(2\le d\le v\le3\).
+\end{itemize}
+Since \(D\ge jc\), \(c-u\le j-1\) and \(2\le j<L\le5\), the
+shortfall satisfies
+\[
+ Lc-D-(L-1)u\le(L-j)(c-u)\le(L-j)(j-1)\le L-1.
+\]
+Also \(e_0=2\) or \(3\), and \(t-p\le3\).
+For \(e_0=2\) either \(d=1,\ p=t-1\ge4\) or \(d\ge2,\ p\ge t-3\ge5\).
+For \(e_0=3\) one list has a single contact, \(P_0\) is longest,
+\(p\ge6,\ u=0\) and every site off \(P_0\) is marked.
+
+One additional unit at a second pair thus suffices. If a list has
+a single contact \(x\), take the omitted mark \(z\) nearest \(x\).
+Otherwise each list has two contacts and only the chosen pair
+remains in \(P_0\). Take an omitted mark nearest that pair and let
+\(x\) be the retained mark on the opposite list. All intervening
+marks lie in \(P_0\). Any AP through \(x,z\) extends to a maximal
+AP distinct from \(P_0\). Their intersection contains the mark
+\(x\), so
+\[
+ \delta^0_{xz}(R)\ge p-e_0-X+1\ge1 .
+\]
+Here we used the size bounds above, including \(t\ge8\) for
+\(d\ge2\). The reserve is \(T\) since \(h\le L\).
+
+For the grid bound we must account for marks between \(x,z\).
+If any intervene, either a private unmarked site pays the unit
+or all intervening marks are private among rows through \(x,z\).
+To prove this, normalize \(P_0\) to the integer interval
+\([-a_0,b_0]\), reflecting if necessary so \(x=0,\ z>1,\ b_0\ge1\).
+A site \(w\in P_0\) is private among these rows if \(R\) lacks
+the hull of \(0,w,z\) on the rational grid, by undoing the
+normalization and applying Lemma~\ref{lem:private}.
+
+For \(e_0=3\) at least two nonzero sites of \(P_0\) are private.
+Indeed, for nonintegral \(z=k'/l\) in lowest terms and \(k'\nmid w\)
+the hull contains the noninteger \(\gcd(|w|,k')/l\) strictly between
+0 and \(z\). If present, this would be a nearer omitted mark, since
+every site off \(P_0\) is marked. There are at least two such \(w\)
+since \(p\ge6\) and \(k'\ge3\). For integral \(z\)
+maximality gives \(z\ge b_0+2\) with \(b_0+1\) absent. Hence \(1,-1\)
+are private when both present. Otherwise \(b_0\ge5\) and \(1\) is
+private. For \(z>2b_0\) the hull with \(w=2\) needs more than two
+sites beyond \(b_0\). For \(z\le2b_0\) take a second site coprime to
+\(z\), choosing \((z-1)/2\) for odd \(z\), \(z/2-1\) for \(4\mid z\)
+or \(z/2-2\) otherwise. Each lies between 2 and \(b_0\) since
+\(z\ge7\). Thus either a private site is unmarked or both other
+retained marks are private.
+
+For \(e_0=2\) there is just one intervening mark. If site 1 is
+private, it either pays the unit or is itself the intervening mark.
+Otherwise the hull of \(0,1,z\) lies in \(R\). Integral
+\(z\) would extend \(P_0\), so \(z=k'/l\) in lowest terms with
+\(k'>l\ge2\). The hull needs \(k'-\floor{k'/l}\le3\) nonintegers,
+leaving only \(3/2,5/2,4/3\). These require \(t-p\ge2\) and hence
+\(p\ge5\). Choose the unmarked site \(w\) as follows.
+\[
+\begin{array}{@{}cl@{}}
+\toprule
+ z & w\\\midrule
+ 5/2 & -1\text{ if }a_0\ge1,\quad 4\text{ otherwise}\\
+ 4/3 & -1\text{ if }a_0\ge1,\quad 3\text{ otherwise}\\
+ 3/2 & -2\text{ if }a_0\ge2,\quad 4\text{ if }b_0\ge4\\
+\bottomrule
+\end{array}
+\]
+In each case the hull of \(0,w,z\) would require at least four
+nonintegers at pitch \(1/l\), so \(w\) is private. Only
+\(z=3/2,\ a_0=1,\ b_0=3,\ p=5\) remains. Then \(t=8,\ d\ge2\)
+and \(-1\) is private, since otherwise the forced half-grid and
+\(P_0\) contain all seven sites at spacing \(1/2\) from \(-1\)
+to 2, contradicting the deletion distance.
+
+In each grid calculation keep only positively charged rows at
+the pair. For additional charges first pay the units covered by
+private unmarked sites and remove their rows. Those sites are
+distinct and unavailable thereafter. If no charged rows remain,
+reserve the last as in Lemma~\ref{lem:grid}. Otherwise the
+remaining intervening marks are private by the preceding
+argument, since the first assignments used consecutive marks.
+They can therefore be removed at no cost.
+\end{proof}
+
+\begin{lemma}[Block bounds and simultaneous savings]\label{lem:blocks}
+Assume \(e+a+b+m_0\le n\). With the parameters of
+Lemma~\ref{lem:twocharges} put
+\[
+ B_0=n-e-2-S+(L-1)(n-e-a-b-T).
+\]
+For each cross pair add the nonnegative correction in
+\eqref{eq:reserve} at \(S\), with no additional exclusions of
+layers, to \(L-1\) times the correction at \(T\), forbidding
+internal sites of both lists. If \(F\) bounds the sum of these
+numbers over all cross pairs, an upper bound for the block charge
+and its associated width are
+\begin{equation}\label{eq:block}
+ A_0=\left\lfloor\frac{abB_0+F}{L}\right\rfloor,\qquad
+ h=n-e-\floor{B_0/L}.
+\end{equation}
+One can minimize \((A_0,h)\) lexicographically over eligible
+multipliers. For any collection of such blocks, suppose
+at least \(p\) distinct ordinary members of the same legal
+family, each of length at least \(m_1\), can be assigned to
+the blocks. Each must avoid the exclusions of its block and
+meet both lists. In each
+block use \(h\) from the chosen bound. Let \(r_0,r_1\) be upper
+bounds for \(R_q(g),R_q(g)+1-g\), respectively, over the possible
+gaps. Set \(H=\max(m_1-1,\max h+r_0)\).
+For each block take one copy of \(h+r_1\) if both lists are
+singletons, two if only one is a singleton and three otherwise.
+Let \(w\) be the largest copy and \(D'\) the sum of the squares
+of all other copies. From the sum of the block
+bounds we may subtract the least integer \(v\ge0\)
+satisfying both
+\begin{align}
+ p&\le\sum_{j=m_1}^{H}j+
+       \sum_{j>H}\min(j,(H+v-j+1)_+),\label{eq:length-save}\\
+ 4p&\le D'+(w+v)^2.\label{eq:square-save}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:grid} with \(U=n-e-2\) and \(U=n-e-a-b\)
+respectively, then Lemma~\ref{lem:twocharges} to get \eqref{eq:block}.
+
+At a supported pair \(x,y\) let \(\ell\) be the union length of
+the assigned intervals through this pair in the block.
+Since the additional charge never exceeds the full one,
+Lemma~\ref{lem:support} bounds each sum before removing private
+sites by \(n-e-\ell+R_q(g)\). Thus if
+\[
+ v_{xy}=(\ell-h-R_q(g))_+
+\]
+is positive, both sums are at most \(\floor{B_0/L}-v_{xy}\).
+This saves \(v_{xy}\) in the block bound even if we keep
+the correction \(F\). Put \(v_{xy}=0\) at unsupported pairs
+and let \(v\) sum the savings over all pairs and blocks.
+
+First count by length. At most \(j\) intervals of length \(j\)
+contain the common pivot. For \(j>H\) each pair supports at most
+\((H+v_{xy}-j+1)_+\) such intervals. Summing these bounds gives
+at most \((H+v-j+1)_+\), proving
+\eqref{eq:length-save}. Adding \(\binom{m_1}2\) to its right side
+and summing gives \(H(H+1)/2+v(v+1)/2\) for \(v\le H\) and
+\(\floor{(H+v+1)^2/4}\) thereafter.
+
+For \eqref{eq:square-save}, counting endpoints gives at most
+\((\ell+1-g)^2/4\le(h+r_1+v_{xy})^2/4\) intervals per pair.
+It suffices to count at a few representative pairs. Pair a
+singleton with the nearest site of the other list on each side,
+where present. The same rule applies to the pivot if it belongs
+to a list. Otherwise on each side of the pivot take the nearest
+site of each list, if both exist. These pairs cover every interval
+meeting both lists on one side. All remaining intervals contain
+the nearest sites flanking the pivot in the union of the lists,
+adding at most one pair. Summing over the representatives and
+concentrating all increments at the largest width gives
+\eqref{eq:square-save} for the same saving.
+\end{proof}
+
+\paragraph{Bounding \(F\)}
+Fix one contact. For at most \(j\) contacts of the other list
+on one side let \(f(j)\) bound their total correction scaled
+as in Lemma~\ref{lem:blocks}.
+At gap \(g\) maximize the full correction independently. For the
+additional charge a nearer contact at distance \(t\) excludes
+any divisor-closed set containing layer \(g/\gcd(g,t)\). Thus each
+choice of layers forbids certain smaller gaps. Zero additional
+correction imposes no restriction. Among choices forbidding the
+same gaps retain only the largest correction, and omit it if a
+proper subset of those gaps allows as much.
+
+In decreasing order, omit each gap or choose an admissible
+correction and exclude the gaps it forbids. Compute this maximum
+on the 28 gaps with largest positive individual maxima (all if
+fewer), taking smaller gaps first in a tie.
+Elsewhere sum the largest individual maxima, optimizing
+the allocation of contacts between the groups. This suffices
+since omitting marks only relaxes restrictions.
+
+Compute these bounds through \(K=12\) for \(q\le3\) and \(K=7\)
+otherwise. For \(j>K\) use \(\min_{1\le i\le K}\floor{jf(i)/i}\).
+Indeed a uniform \(i\)-subset of \(j\) contacts retains an \(i/j\)
+fraction of the total correction in expectation. With fewer
+contacts use their actual number, or \(f(i)\) if fewer than \(i\).
+
+Put \(f_2(j)=\max_{0\le i\le j}(f(i)+f(j-i))\) and compute
+\[
+ D(a,b)=\max(f(b)+D(a-1,b),f(a)+D(a,b-1)),
+ \qquad D(0,b)=D(a,0)=0.
+\]
+Removing the leftmost contact leaves the other list on one side,
+giving this recurrence. Summing at the sites of either list with
+\(f_2\) accounting for both sides gives two further bounds, so
+\(F=\min(D(a,b),af_2(b),bf_2(a))\) suffices.
+
+\subsection{Choosing the two lists}\label{sec:choosing}
+
+Return to the threshold notation \(r\le b\le u,\ s\le u\).
+Take two witnesses of sizes at most \(t,t'\), meeting in \(X\)
+of size \(z\), each hitting every charged row. Assign rows
+meeting \(X\) to their first site there. The remaining rows
+hit both differences and avoid \(X\). When \(t+t'-z\le n\),
+pad the differences to disjoint lists of sizes \(t-z,t'-z\)
+outside \(X\). The added sites need not belong to either witness.
+
+Let \(C(a,d,e)\) bound a block with lists of sizes \(a,d\)
+avoiding \(e\) sites, taking zero for an empty list. With
+\(a=t-z,\ d=t'-z\), the first-contact bound at each site
+of \(X\) gives
+\[
+ W_q\le\sum_{i<z}V_i^{(q)}(u)+C(a,d,z).
+\]
+As an alternative to \(V_i^{(q)}(t_0)\) use the singleton list
+containing the site and the list from its omitter. Pad the lists
+to sizes \(1,t_0\) if possible, otherwise maximize over available
+lengths. For simultaneous savings use blocks \((e,a,d)=(i,1,u)\)
+for \(0\le i<z\), then \((z,t-z,t'-z)\). Assign ordinary members
+meeting both witnesses by the same rule. Check the hypotheses
+of Lemma~\ref{lem:blocks} in each
+block and deduct the joint saving before minimizing against other
+estimates.
+
+For \(1\le z<\min(t,t')\) distinguish two cases. If \(X\) meets
+every row of size at most \(b\), Lemma~\ref{lem:witness}
+gives \(Y(z)+C(a,d,z)\). Otherwise suppose a row of size at most
+\(b\) misses \(X\) and meets both witnesses. It hits both actual
+differences. Place one such contact before \(X\). This row then
+omits each site of \(X\) with one site already excluded, giving
+the list lengths in \(Y(z+1)\) directly. Either difference may
+go first, giving
+\[
+ Y(z+1)+\min\{C(a-1,d,z+1),C(a,d-1,z+1)\}.
+\]
+Take the larger of the bounds when the two cases exhaust the
+possibilities.
+
+For \(4\le m\le t\le b\) take a minimum row first and a row of
+size at most \(b\) second. We can arrange
+\(1\le z\le\min(t-1,b-2)\). If \(m<b\), some row of size at most
+\(b\) misses a site of the first by \(r\le b\). If \(m=b\) and
+the overlap bound fails, every other minimum row meets the first
+in an AP of size \(b-1\). A \(b\)-set contains at most two such
+APs. Deleting an internal site fixes both endpoints, hence the
+progression. If both endpoint deletions work, the two progressions
+share a consecutive gap, making the set an AP and ruling out an
+internal deletion. The minimum rows would therefore share at least
+\(b-2\) sites, contrary to \(r\le b\). For an external transversal
+of two or three sites the same overlap bound holds. Indeed, if
+\(b\ge4\) and \(r\le b\), some row of size at most \(b\) misses
+a site of the transversal.

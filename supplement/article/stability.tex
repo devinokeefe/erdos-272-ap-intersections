@@ -1,0 +1,237 @@
+\section{Stability and families without a common point}
+\label{sec:stability}
+
+A deficit of \(o(n^2)\) from the bound in Theorem~\ref{thm:main}
+forces almost all triples through one site to occur.
+Rows avoiding that site must then be so large that any two
+meet in an ordinary interval. We first bound the family under
+this intersection hypothesis alone. Put \(P_0=\binom N2\),
+where \(N=n-1\).
+
+\subsection{A rank bound on the omitters}
+
+\begin{proposition}\label{prop:ordinary}
+Suppose that in a legal family some site has at least one
+omitter and that any two distinct omitters of that site meet
+in an ordinary interval, possibly a single point. Then
+\(\card\F\le 1+\binom n2\).
+\end{proposition}
+\begin{proof}
+The claim is immediate for at most one row. Otherwise translate
+the site to zero. Its singleton is absent, and every omitter
+contains the other endpoints of the \(p\) pairs through zero.
+Call these endpoints the \emph{leaves}.
+
+Discard each interval omitter whose open interior contains
+another interval omitter, possibly a singleton. Let \(b\)
+count all remaining omitters. We claim
+\begin{equation}\label{eq:intervalrank}
+                           b+p\le N+1 .
+\end{equation}
+Let \(X\) be the incidence matrix of the remaining omitters
+on the \(N\) exterior sites. In a second matrix \(E\) record
+which pairs of consecutive integers each omitter contains.
+There is no edge across zero. If row \(i\) consists of
+\(r_i\) maximal runs, then
+\[
+ XX^{\mathsf T}-EE^{\mathsf T}
+       =\mathbf{1}\mathbf{1}^{\mathsf T}+\operatorname{diag}(r_i-1).
+\]
+The number of sites minus the number of edges counts runs,
+and every pairwise intersection has one run. On a linear
+relation among the rows of \(X\) the quadratic form on the
+left is nonpositive and that on the right is nonnegative. Thus
+every noninterval row has coefficient zero.
+
+Any remaining intervals share a point by pairwise intersection.
+Taking first differences after extending their indicators by
+zero gives the vectors \(e_u-e_{v+1}\) for \([u,v]\).
+The common point separates all left endpoints from all shifted
+right endpoints. In a nonzero relation take the lexicographically
+first \((u,v)\) with nonzero coefficient.
+Cancellation requires both \([u,v']\) with \(v'>v\) and
+\([u',v]\) with \(u'>u\). The latter interval lies in the open
+interior of the former, so the former would have been discarded.
+Thus \(X\) has rank \(b\). Since its \(p\) leaf columns are
+identical, \eqref{eq:intervalrank} follows.
+
+If ordinary omitters occur, the rows through zero and the
+discarded intervals together number at most \(P_0+p\).
+Indeed, use Section~\ref{star:root} with the original capacities
+at \(\theta=0\). In place of \eqref{star:interval} we need only
+pay for the discarded intervals and those assigned by
+Lemma~\ref{lem:enclosure}. Their endpoint pairs lie in
+\(\mathcal Q\), without repetition since assigned intervals are
+absent. Thus \(\card{\mathcal Q}\) suffices. The deduction
+\(g_1\) still covers the excess at the genuine pitches as in
+\eqref{star:free}. Add the retained omitters and apply
+\eqref{eq:intervalrank}.
+
+Suppose there are no ordinary omitters. At each pitch start
+with the excess from Lemma~\ref{lem:common}, namely the number
+of genuine rows of length at least four through zero minus the
+number of active bad pairs at this pitch. Subtract the number
+of absent AP triples through zero of the same pitch. If
+\(\ell\) pitches have positive adjusted excess, the rooted count
+is at most \(P_0+p+\ell\), since each contributes at most one.
+
+Positive adjusted excess at pitch \(d\) requires both arms
+to reach at least two. The cell \((2,2)\) must lie in the
+diagram, since its noncoprime coordinates would otherwise
+give a gain of one on completing the rectangle. Every long
+window in the diagram must occur, in particular \(d[-2,2]\),
+and all three AP triples through zero at this pitch must occur.
+To meet those triples an omitter must meet both sides of zero
+and at least one inner site of the window. No three exterior
+sites of the window form an AP. Thus the possible traces are
+\[
+            d\{-1,1\},\quad d\{-2,1\},\quad d\{-1,2\}.
+\]
+No trace can repeat, since an interval avoiding zero cannot
+contain sites of both signs.
+
+If \(\ell=0\), apply \eqref{eq:intervalrank}. Otherwise \(b\le3\).
+Each of the disjoint pairs \(\{-2d,2d\}\) contains a nonleaf,
+since no trace contains the pair. For \(b\ge2\), distinct
+traces share at most one site, so at least three of the four
+exterior sites at the least such pitch are nonleaves. The two
+additional nonleaves have smaller absolute value than the outer
+sites at any later pitch. Thus \(N-p\ge\ell+b-1\). Adding the
+omitters to the rooted count proves the proposition.
+\end{proof}
+
+\subsection{Concentration on the triples through one site}
+
+\begin{theorem}\label{thm:stability}
+Let \(n\ge14\,400\), \(N=n-1\), \(P_0=\binom N2\).
+For every legal family of size \(B-\Delta\) with
+\(\Delta\le N^2/4000\) there is a unique site \(h\) such that,
+writing \(m_0\) for the number of missing triples through \(h\),
+\[
+ m_0\le \frac{100}7(\Delta+5N),\qquad
+ \binom{N-\card W}2\le m_0\quad(h\notin W\in\F).
+\]
+Among legal families with no common point the maximum size is
+\[
+                         D=1+\binom n2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a site. Let \(p,T\) count the pairs and triples through
+it, respectively, and let \(y\) count its crooked omitters.
+Then \(m_0=P_0-T\).
+Whenever \(p+T>N\), \eqref{star:link} holds with \(m=m_0\),
+regardless of omitter size. For at most one omitter use
+\(p\le N,\ y\le1\). Otherwise use the leaf argument of
+Section~\ref{star:graph} if \(p\ge2\), and its degree argument
+if \(p\le1\), since then \(T\ge N\). Thus \(p+y\le3N\).
+
+We first prove the inequalities at a common site or at a site
+with \(p+T>N\) whose shortest omitter has size \(s_0>N/2+15\).
+In either case all genuine omitters are ordinary and \(p+y\le3N\).
+
+Translate the site to zero. Apply Section~\ref{star:root} with
+\(\theta=14/100\) and the first column of the table in
+Section~\ref{star:angleproof}. The total number of rooted rows
+of size at least four and ordinary omitters is at most
+\[
+ (1-\theta)(m_0-\card{\mathcal Q})
+      +\theta\beta+1.20N+\card{\mathcal Q}+1+N .
+\]
+If ordinary omitters occur, orient them positively. The two
+wings on the positive side outside their common interval
+\(K=[c,v]\) have lengths \(a=c-1,\ b=R-v\). Each pair in a
+single wing misses an omitter, and \(\card{\mathcal Q}\le ab\)
+since each pair counted crosses between wings.
+Thus \(m_0\ge\card{\mathcal Q}+\binom a2+\binom b2
+\ge2\card{\mathcal Q}-N/2\), also true without ordinary
+omitters. Add \(P_0-m_0+p+y\) and at most one singleton.
+Since \(\beta\le3N/4\),
+\begin{equation}\label{eq:stability}
+ \card\F\le P_0+5.34N+2-0.07m_0\le B+5N-0.07m_0 .
+\end{equation}
+This gives the first inequality on \(m_0\). For the second,
+each pair outside an omitter and disjoint from the site gives
+a missing triple through the site.
+
+\paragraph{Finding the site}
+We show that at most \(0.499n^2\) rows have size at least
+four. Restrict temporarily to these rows. If they have a
+common point, use \eqref{eq:stability} with \(m_0=P_0\),
+since this subfamily has no triples. Otherwise apply
+Section~\ref{sec:infinite}. For \(s<27\sqrt n/20\) the last
+fraction of Section~\ref{infinite:uniform} is below \(0.498\). This is
+where we use \(n\ge120^2\), which gives \(r\ge b\sqrt n/120
+\ge b\) on the strip indexed by \(b\).
+In Section~\ref{infinite:root} the convex bound for \(t\le n\)
+is less than \(0.497\) at both endpoints. For \(t\ge n\)
+both
+\[
+ 129/800+1/4+v(1/16)+9/676,\qquad
+ 1\,448\,485\,973\,897/2\,985\,900\,044\,400+9/676
+\]
+are less than \(0.499\), where \(v(1/16)=1/16-1/512\).
+These estimates use no lower bound on the family size.
+
+Return to the full family. At a common point the inequalities
+follow from \eqref{eq:stability}. Otherwise there is no singleton.
+Since \(B-N^2/4000>0.499n^2+N\), more than \(N\) rows are pairs
+or triples. Take \(h\in H_{s-1}\) in the original family, so
+\(s_0=s\). By \eqref{eq:harmonic} at most \(0.413n^2\) genuine
+rows have size at least three. The pairs form a star or lie
+in a triangle, so there are at most \(N\) of them. If \(s\le3\),
+choose a row of size at most three and, for each site in it,
+an omitter of size at most three. Every crooked row meets
+the chosen row and the omitter of its first contact, giving at most
+\(9(n-2)\) crooked rows by Lemma~\ref{lem:sparse}. Together
+these counts fall short of the assumed family size.
+Thus all pairs and triples pass through \(h\), and \(p+T>N\).
+If \(s<3N/40\), each crooked row through \(h\) meets a shortest
+omitter, giving at most \(s(n-2)\) such rows by the same lemma.
+With \(p+y\le3N\), the total again falls short.
+
+For \(3N/40\le s\le N/2+15\), the last range of
+Section~\ref{star:scale} also applies to a sole omitter.
+We retain the slack in its error estimates.
+In \eqref{star:first} replacing \(e=1/N\) by \(e_0=1/999\)
+increases the upper bound by at least \(9(e_0-e)/4\). In
+\eqref{star:second}, after substituting for the two terms
+involving the omissions, the explicit linear coefficient
+\[
+ K_1+3\theta/4-x-1/4+1+2(1-\sigma)^2+\theta/2
+\]
+is at least \(3/4\), and the other changes can only
+increase the bound. The nonpositive comparisons verified
+there therefore give \(\Delta/N^2\ge3(e_0-e)/4>1/4000\),
+a contradiction. Thus the shortest omitter is large enough
+to apply \eqref{eq:stability}, proving existence.
+
+\paragraph{Uniqueness and sharpness}
+At any site satisfying the two inequalities, every omitter
+has size greater than \(17N/20\), since
+\[
+ \binom{3N/20}2>
+ \frac{100}7(N^2/4000+5N)
+\]
+when the left side is evaluated as a quadratic polynomial.
+In particular all actual triples contain the site. Two such
+sites would leave at most \(N-1\) triples, whereas
+\(P_0-m_0>N-1\). For the family \(\mathcal T_h\) of
+\emph{all} triples through the unique site we therefore obtain
+\[
+  \card{\F\mathbin{\triangle}\mathcal T_h}
+    =N+1+\floor{N/4}-\Delta+2m_0=O(\Delta+n).
+\]
+
+If there is no common point, two distinct omitters intersect
+in more than \(7N/10>\ceil{n/2}\) sites. Only an ordinary
+progression can be this long, so Proposition~\ref{prop:ordinary}
+gives \(\card\F\le D\). Since \(B-D=\floor{N/4}\le N^2/4000\),
+this covers every family of size at least \(D\).
+For equality take all pairs and triples through a fixed site
+and add the complement of its singleton
+\cite[Proposition~2.1]{A13}. Every intersection of
+two distinct members is a point or a pair, and there is no
+common point.
+\end{proof}

@@ -1,0 +1,280 @@
+\subsection{Weighted intersections at orders 20--27}
+
+Here the family may have minimum size as low as four.
+Let \(q\) count the rows of size four (quartets) and \(g\) the
+genuine quartets. We first relate the size of the family to
+the number of quartets.
+
+\begin{lemma}\label{five:quartet}
+For orders \(20,21,22,23\) put \(Q=48,41,32,21\), respectively.
+Then
+\[
+ 3\card{\F}+2Q\le3B+2+2q .
+\]
+\end{lemma}
+\begin{proof}
+With unit weights give quartets price 3 and larger rows price 9.
+The integer bounds on \(\Phi\) from \eqref{five:residue} for pivots
+in the left half are
+\[
+\begin{array}{@{}crrrr@{}}
+\toprule
+ n&20&21&22&23\\\midrule
+ D &1050&1230&1430&1650\\
+ \Phi\text{ at most}&425&476&519&563\\
+\bottomrule
+\end{array}
+\]
+Thus \(9\card{\F}-6q\le D+\Phi<9(B+1)-6Q\). Divide by three and
+use integrality.
+\end{proof}
+
+\begin{lemma}\label{five:pair}
+For \(n=24,25,26\) put \(Q=22,19,19\), respectively.
+If \(q\le Q\) or all quartets contain a common pair, then
+\(\card{\F}\le B\). The common pair condition also suffices at
+\(20\le n\le23\). At all eight orders, including \(n=27\),
+the case \(q=0\) gives \(\card{\F}\le B-1\).
+\end{lemma}
+
+If the quartets share a pair, deleting it from each leaves a
+graph. Only sites completing the pair to an AP triple can
+have degree above one. Thus the edges use distinct
+noncompletions, except for at most \(\binom c2\le c\) edges on
+the \(c\le3\) completion sites. Hence \(q\le n-2\). The two
+positions of the pair in a four-term AP determine that AP,
+giving \(g\le6\). The claims through order 23 now follow from
+Lemma~\ref{five:quartet}. For the remaining orders we bound
+the cost of the shortest crooked rows by a second moment
+estimate.
+
+\paragraph{Weighted pair bound}
+For \(24\le n\le27\) put \(D_0=n-2\). Let \(\mathcal H\) consist
+of the crooked rows of sizes four and five. A crooked quintuple
+contains at most one four-term AP (a \emph{core}). Two would
+share a triple whose hull has the pitch of both, making their
+union a five-term AP. In \(\mathcal H\) give weight \(w_R=1\)
+to quartets and to quintuples with a core, and weight 2 to the
+other rows. Put \(h=\sum_{R\in\mathcal H}w_R\).
+
+We claim that every pair has weighted degree at most \(D_0\).
+Normalize the pair affinely to \(0,6\), allowing rational sites.
+Any shared exterior site belongs to a three- or four-term AP
+intersection through the pair. The single completions are
+\(-6,3,12\), and the exterior pairs are
+\[
+ (-12,-6),\ (-6,12),\ (12,18),\ (-3,3),\ (3,9),\ (2,4).
+\]
+To pay each row its weight, allocate every private exterior
+site to its row. Also allocate the indicated site to a row
+containing the corresponding subset, counting each site once.
+\[
+\begin{array}{@{}cccccc@{}}
+\toprule
+\text{subset}&\{-6,3\}&\{12,3\}&\{2,4,-6\}&\{2,4,12\}&\{2,4,3\}\\\midrule
+\text{site}&-6&12&2&4&3\\
+\bottomrule
+\end{array}
+\]
+No site goes to two rows. By the list of four-term APs the first
+two subsets cannot be shared, and the last three determine the
+row.
+
+A shared site other than a single completion forces a core
+through the pair. Two unallocated single completions in one
+row must be \(-6,12\), also forming such a core. Thus without
+a core through the pair at most one exterior site is unallocated.
+This pays at least the row's weight. In a quintuple with such
+a core, a zero allocation would force the remaining site to be
+a single completion by uniqueness of the core. Except for
+\((2,4)\) the core already uses a single completion. A second
+one either receives an allocation by the table or forces a
+second core. The table also covers the exception.
+
+\paragraph{Large triples}
+Suppose \(h>9D_0\). A site common to \(\mathcal H\) would give
+\(3h\le(n-1)D_0\) by summing pair degrees, impossible in this
+range of orders. Thus each site has an omitter in \(\mathcal H\).
+Summing pair degrees over that omitter bounds the site's weighted
+degree by \(5D_0\).
+
+Call a row of \(\mathcal H\) containing an AP triple \(T\) an
+external owner if no core in the row contains \(T\). External
+owners are disjoint outside \(T\), since a fourth shared site
+would give a core through \(T\). Call \(T\) large if the total
+weight of its external owners exceeds ten. There are then more
+owners than sites in any row of \(\mathcal H\), so every such
+row meets the triple. Two disjoint large triples would cover
+all rows by nine cross pairs. For two meeting only at \(x\),
+four cross pairs cover all rows omitting \(x\). The site and
+pair bounds give \(h\le9D_0\) in either case.
+
+Thus the large triples share a pair \(P_0\). This is immediate for at
+most one large triple. If the assertion failed, three large triples
+meeting pairwise in two sites but sharing no pair would lie on four
+sites, with only two possible middles and at most one symmetric pair
+per middle.
+
+\paragraph{Charging intersections}
+To control the contribution of intersections of size at least
+three, set
+\[
+ e_R=\sum_{X\in\mathcal H} w_X
+              \binom{\card{R\cap X}-1}{2},\qquad
+ E=\sum_{R\in\mathcal H}w_Re_R .
+\]
+Write \(t_R\) for the number of AP triples in \(R\). A five-set
+has at most four by the same middle-site argument. We claim
+\begin{equation}\label{five:loss}
+ E\le D_0(D_0-10)+\sum_R w_R a_R,\qquad
+ a_R=\begin{cases}
+ 3+9t_R &\text{quartet},\\
+ 3D_0+3 &\text{quintuple with core},\\
+ 12+8t_R &\text{other quintuple}.
+ \end{cases}
+\end{equation}
+For this estimate redistribute the summands of \(E\) as follows.
+If \(R\) has no core and \(X\) has one containing their three-site
+intersection, transfer the cost \(w_Rw_X\) from \(R\) to \(X\).
+This leaves \(E\) unchanged.
+
+After dividing by \(w_R\), a row without a core pays 3 or 12
+on the diagonal. Each AP triple in the row now pays only for
+other external owners, at most \(10-w_R\) unless large.
+All large triples in the row together cost at most \(D_0-w_R\)
+by the pair bound at \(P_0\). Only rows through \(P_0\) incur
+the extra allowance \(D_0-10\), and their total weight is at
+most \(D_0\).
+
+For a row with core \(K\), let \(A,B'\) be the AP triples in \(K\)
+and \(f_U\) the total weight of other rows meeting the given row in
+exactly \(U\). Put \(Q'=D_0-1-f_K\). Triple traces through any pair
+of \(K\) have total weight at most \(Q'\). Hence
+\[
+ 2(f_A+f_{B'})+\sum_{U\not\subset K,\ |U|=3} f_U\le3Q'.
+\]
+Indeed, \(A,B'\) share a pair, so their combined weight is at
+most \(Q'\). Each outside triple uses a pair of \(K\). This
+proves the bound if there is at most one outside AP triple.
+If there are two, each endpoint of \(K\) occurs in at most
+one. To see this, normalize \(K\) to \(0,1,2,3\) with that
+endpoint zero. For \(i=1,2,3\) the lists of possible third
+sites \(-i,i/2,2i\) are disjoint. Thus some outside triple
+uses a pair of \(A\) and some outside triple uses a pair of
+\(B'\). If these are distinct, add the corresponding pair
+bounds to \(f_A+f_{B'}\le Q'\). If the same triple serves
+both purposes, it uses the middle pair. Group it with \(A,B'\),
+count \(A,B'\) again and bound the remaining outside triple
+alone. Adding the diagonal and four-site traces gives
+\(6+3f_K+3Q'=3D_0+3\), proving \eqref{five:loss}.
+
+\paragraph{A second moment estimate}
+Write \(d_i,b_{ij}\) for weighted site and pair degrees, with
+\(b_{ii}=d_i\). Using ordered double sums, put
+\[
+\begin{aligned}
+ S&=\sum_i d_i^2,& T&=\sum_i d_i^3,& X&=\sum_{ij} b_{ij}d_i d_j,\\
+ Y&=\sum_{ij} b_{ij}d_i^2d_j^2,&
+ W&=\sum_{i\ne j}b_{ij}^2,& O&=\sum_{i\ne j}d_i^2d_j^2 .
+\end{aligned}
+\]
+Apply Cauchy's inequality to the row sums of degrees, to the
+row sums of squared degrees and to the off-diagonal entries.
+This gives
+\[
+ S^2\le hX,\qquad T^2\le hY,\qquad (X-T)^2\le WO .
+\]
+Expanding the pair count at intersection size \(j\ge1\) as
+\(j(j-1)=2(j-1)+2\binom{j-1}{2}\) gives
+\(W=2S-2h^2+2E\).
+
+Set \(A=5D_0\) and let \(c_{ij}\) be \(D_0\) off the diagonal and
+\(A\) on it. Under the alternatives in the lemma, the number of
+crooked quartets is at most \(k=D_0\), with \(k=0\) at \(n=27\)
+where we need only the case without quartets. Thus
+\(\sum_i d_i\ge5h-k\) and \(\sum_{ij}b_{ij}\ge25h-9k\).
+For \(z\ge0\), expanding \(\sum_{ij}(c_{ij}-b_{ij})(d_id_j-z)^2\ge0\)
+and using these lower bounds
+gives
+\[
+\begin{split}
+ Y+4D_0O+2zD_0(25h^2+4S)+25hz^2
+ \le{}&5D_0 S^2+2zX\\
+      &+z^2(n(n+4)D_0+9k)+20zD_0hk .
+\end{split}
+\]
+Take \(z=5h\). Completing squares in the last two Cauchy
+estimates gives
+\[
+ 2AhT\le Y+A^2 h^3,\qquad
+ 2Ah(X-T)\le 4D_0O+\frac{A^2h^2}{4D_0} W .
+\]
+Set \(L=2(A-5)-5D_0>0\) and \(K=A^2/(2D_0)\). Use \(X\ge S^2/h\) and
+the identity for \(W\), then maximize \(-L(S/h)^2+(Kh-40D_0)S/h\)
+over \(S/h\) to obtain
+\begin{equation}\label{five:moment}
+\begin{split}
+ K(h^2-E)\le{}& (Kh-40D_0)^2/(4L)+25(n(n+4)D_0+9k)\\
+ &+100D_0k+(A^2-250D_0-625)h .
+\end{split}
+\end{equation}
+
+\begin{proof}[Conclusion of Lemma~\ref{five:pair}]
+We combine this moment estimate with occupancy. Use unit
+triple weights and the following prices.
+\[
+\begin{array}{@{}lc@{}}
+\toprule
+\text{row}&p_R\\\midrule
+\text{quartet}&3\\
+\text{crooked quintuple with core}&12+u/16\\
+\text{crooked quintuple without core}&9+v(t_R-1)_+/16\\
+\text{all others}&15\\
+\bottomrule
+\end{array}
+\]
+On \(\mathcal H\) put \(c_R=48,48-u,96-v(t_R-1)_+\) in the
+first three cases respectively. The total discount from 15 is
+\(9q+3g+\sum_{\mathcal H} c_R/16\). The following choices give
+the indicated bounds on occupancy and on the discount.
+\[
+\begin{array}{@{}crrccrrr@{}}
+\toprule
+ n&u&v&\lambda&\mu&Z&D&\Phi\text{ below}\\\midrule
+24&17&5&19/50&2861/50&579&1892&1481\\
+25&17&5&19/56&388/7&604&2156&1611\\
+26&21&6&7/18&337/6&578&2444&1739\\
+27&8&0&4/17&992/17&841&2756&1765\\
+\bottomrule
+\end{array}
+\]
+The last column gives strict bounds from \eqref{five:residue},
+using one interval for the left half. For \(n=27\) omit quartets.
+
+For \(h>9D_0\) we claim \(\sum c_R/16\le Z\). For each row type
+we check \(c_R/w_R+\lambda a_R\le\mu\), using \(t_R\le2\) or
+4 as applicable. The site degree bound gives
+\(9D_0<h\le nA/4\). For each integer \(h\) in this range let
+\(e\) be \(h^2\) minus the right side of \eqref{five:moment}
+divided by \(K\), less \(D_0(D_0-10)\). By \eqref{five:loss},
+\(e\le\sum w_R a_R\). Since each row coefficient is at most
+\(3D_0+3\), we can exclude \(e>(3D_0+3)h\). Otherwise the
+weighted row inequalities give the claim on checking
+\(\mu h-\lambda e\le16 Z\).
+
+For \(h\le9D_0\) use \(\sum c_R/16\le3h\le27D_0\) except at 26, where
+removing quartets and taking \(u=v=0\) gives \(\Phi<1561\). Restoring
+the quartets at full discount gives
+\[
+ 15\card{\F}<2444+1561+15q+3(h-q+g)
+ \le2444+1561+648+12q+3g .
+\]
+In the other cases the upper bound on \(15\card{\F}\) is
+\(D+\Phi+9q+3g\) plus the applicable \(Z\) or \(27D_0\).
+Substitution of \(q\le Q\) and \(g\le q\), or \(q\le n-2\)
+and \(g\le6\), gives strict upper bounds at most \(15(B+1)\)
+for the first three orders. For example, at 26 with a common
+pair the two strict upper bounds are \(2444+1561+648+306=4959\)
+and \(2444+1739+578+234=4995=15(B+1)\). For \(q=0\) at all
+four orders the bounds are strictly below \(15B\).
+\end{proof}

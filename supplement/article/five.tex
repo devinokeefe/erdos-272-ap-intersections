@@ -1,0 +1,39 @@
+\section{Five-element rows at orders 20--79}\label{sec:five}
+
+\begin{proposition}\label{five:bound}
+A legal family has at most \(B(n)\) rows in the following cases.
+\begin{enumerate}
+\item \(20\le n\le36\) and \(m\ge5\).
+\item \(37\le n\le79\) and \(m=5\).
+\end{enumerate}
+In the first case the bound improves to \(B(n)-1\).
+\end{proposition}
+
+To bound the family we keep track of which triple hulls its
+rows contain. If a row contains a triple but omits part of
+its hull, Lemma~\ref{lem:private} excludes that hull from
+every row. We can therefore charge each such triple once
+and each hull contained in a retained row once.
+
+Through order 33 we also bound the shortest rows separately,
+sometimes allowing size four. At orders 34 through 37 a bound
+on the number of rows of size at least six forces more than
+\(n\) quintuples in a counterexample. Here and at higher orders
+we use quintuple intersections and the positions of genuine
+rows to count crooked rows one deletion from an AP.
+
+\input{five/occupancy}
+\input{five/moments}
+\input{five/quintuples}
+\input{five/tariff}
+
+\input{five/palette}
+\input{five/marks}
+\input{five/native}
+\input{five/chart}
+\input{five/seven}
+
+\input{five/retained}
+\input{five/distinguished}
+\input{five/local}
+\input{five/final}

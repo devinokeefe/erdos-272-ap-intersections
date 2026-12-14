@@ -1,0 +1,48 @@
+Matched 302 files to SHA256SUMS
+Input inventory SHA256 44d657866f6b616c1632cfa493dc5d2d070c68e558bc3d768572d38423faf4e8
+Certificate streams 92 bytes 70770288
+Manuscript 54 files, 265 labels, 848 references, 16 bibliography items
+Declared proof order 28 blocks, 154 direct inputs, no cycles
+Checked the printed case table, the final bound statements and the seven large intervals
+Omitter thresholds and reserve transfers checked.
+Verification index 84 locations, 134 source links, 44 routine names and 92 compressed inputs
+Checked 538 file references, 42 documented commands and 13 stage interfaces
+Consistency checks passed.
+teen {'files': 45, 'compressed': 13465156, 'records': 5804, 'terms': 2491294}
+twenties {'files': 14, 'compressed': 28431060, 'records': 4882, 'terms': 4068801}
+five {'files': 26, 'compressed': 26231100, 'records': 648, 'terms': 2366187}
+large {'files': 7, 'compressed': 2642972, 'records': 323, 'terms': 357168}
+Compressed file inventory verified.
+Python 3.12.10 win32
+Plan initial common with at most 1 concurrent stages
+START initial
+[initial] Rooted estimate, 1275 rectangles: [(2, 2, -1), (4, 4, -1), (6, 6, -1)]
+[initial] Crooked sets, minima by size: [(190, 1), (477, 1), (780, 1), (915, 1), (786, 2), (490, 1)]
+[initial] n, large rows, calls, window lists, calls
+[initial] 1 0 0 0 0
+[initial] 2 0 0 0 0
+[initial] 3 0 0 0 0
+[initial] 4 0 0 0 0
+[initial] 5 0 0 0 0
+[initial] 6 0 0 0 0
+[initial] 7 0 0 0 0
+[initial] 8 0 0 1 1
+[initial] 9 1 1 1 1
+[initial] 10 11 19 4 36
+[initial] 11 67 592 10 843
+[initial] 12 299 35471 20 34292
+[initial] PASS initial
+PASS initial 19.1 seconds 0 certificate files
+START common
+[common] Small grid ideals: 80 exception: [(6, (1, 2, 3), 3)]
+[common] Retained progression tests: 235
+[common] 5 connected 13 needing extra weights 9
+[common] 6 connected 45 needing extra weights 3
+[common] 7 connected 172 needing extra weights 8
+[common] 8 connected 673 needing extra weights 10
+[common] 9 connected 2759 needing extra weights 18
+[common] PASS common
+PASS common 0.8 seconds 0 certificate files
+Matched 302 files to SHA256SUMS
+Elapsed 20.1 seconds
+Selected checks passed. initial common

@@ -1,0 +1,138 @@
+\section{Introduction}\label{sec:intro}
+
+How many subsets of \(n\) consecutive integers can one choose if the
+intersection of any two distinct sets must be a nonempty arithmetic
+progression? The sets themselves need not be progressions.
+
+Translation preserves the intersection condition, so we take the
+ground set to be \(I_n=\{0,\ldots,n-1\}\). An arithmetic progression
+(AP) is a set \(\{x+id:0\le i<k\}\) with integer parameters
+\(x\in\Z,\ k,d\ge1\), where \(i\) ranges over integers.
+Singletons and pairs are APs. For \(k\ge2\) the common difference
+\(d\), which we call the \emph{pitch}, is unique.
+
+A family \(\F\subseteq 2^{I_n}\) is \emph{legal} if \(R\cap T\) is
+an AP whenever \(R,T\in\F\) and \(R\ne T\). Let \(t(n)\) denote
+the maximum cardinality of a legal family.
+
+\begin{theorem}\label{thm:main}
+For every integer \(n\ge1\),
+\[
+ t(n)=B(n),\qquad
+ B(n)=1+\binom n2+\left\lfloor\frac{n-1}{4}\right\rfloor .
+\]
+\end{theorem}
+
+This answers Erd\H{o}s Problem~272 \cite{Bloom,EG} and proves
+Yang's conjecture \cite[Conjecture~1.3]{Yang}. The requirement that
+the two members be distinct agrees with Szab\'o's formulation
+\cite[Definition~1]{Szabo} and the formal statement in Lean
+\cite{FC}.\footnote{In \cite{FC} the length is the cardinality
+of the intersection. Allowing common difference zero adds only
+singletons. The supremum is a maximum because the ground set is finite.}
+
+\paragraph{Earlier results}
+Simonovits and S\'os \cite[Theorem~3]{SS} proved a quadratic upper
+bound and conjectured that \(t(n)=1+\binom n2\).
+Szab\'o \cite[Theorem~2.1 and Section~5]{Szabo} constructed a family
+of size \(B(n)\) and proved that
+\(t(n)=n^2/2+O(n^{5/3}\log^3 n)\).
+Kohlmeyer and Kruer \cite[Theorem~1.1]{KK} obtained the linear
+error term \(O(n)\) asked for by Szab\'o. Theorem~\ref{thm:main}
+gives \(t(n)=n^2/2-n/4+O(1)\).
+
+Yang \cite[Theorems~1.1 and~1.4]{Yang} determined \(t(n)\) for
+\(3\le n\le12\) and proved the sharp bound at every order for
+families with a common point. Albayrak \cite[Theorem~1.2]{A13}
+reported \(t(13)=82\). Bie \cite[Theorem~1.2]{Bie} gave the
+values for orders 13 and 14, and Albayrak \cite[Theorem~1]{A15}
+for orders 13--15. Li Xiang \cite{Li} and
+Peihan Wu \cite{Wu} report matching upper bounds for
+\(n\ge736\) and \(n\ge4000\), respectively.
+A research note from Davis's project \cite{Davis} reports the
+bound when two points together meet every member.
+Jain \cite[Theorem~1.1]{Jain} also proposes a computer-assisted
+proof for all \(n\). We developed our argument independently.\footnote{We arrived at a candidate proof on 13 December 2026.
+On 14 December we checked the computations and revised the exposition.}
+
+Our proof uses Yang's count at a common point, Li's sieve and
+Wu's estimates for sets containing a prescribed AP. We give
+proofs of the results we use.
+
+\paragraph{Stability}
+Szab\'o \cite[Section~6]{Szabo} also asked whether the members of
+every extremal family have a common point. For \(n\ge14\,400\)
+the answer is affirmative. In fact, Theorem~\ref{thm:stability}
+shows that the maximum without a common point is exactly
+\(1+\binom n2\) in this range, the same value Albayrak
+\cite[Theorem~1.3]{A13} reports for \(3\le n\le13\).
+For \(n\ge14\,400\) we also prove that a legal family of size
+\(B(n)-\Delta\) with \(0\le\Delta\le(n-1)^2/4000\) differs in
+\(O(\Delta+n)\) members from the family of all triples through
+some point.
+
+\paragraph{Idea of the proof}
+We call \(I_n\) the \emph{board} of order \(n\), its elements
+\emph{sites} and the members of \(\F\) \emph{rows}. For the upper
+bound we may assume that the family is nonempty and has no empty
+row, since the empty row can occur only by itself. A row is
+\emph{genuine} if it is an AP and \emph{crooked} otherwise. Write
+\(G,C,P\) for the numbers of genuine rows, crooked rows and ordinary
+intervals (APs of pitch one), respectively. Put \(N=n-1\) and let
+\(m\) be the minimum row size.
+
+Genuine rows of a fixed pitch share a site. Counting by pitch
+gives \(G\le(\pi^2/24+o(1))n^2\) for \(m\ge2\)
+(Lemma~\ref{lem:stock}). A singleton can add at most one row.
+Since \(\pi^2/24<1/2\), a positive proportion of the rows in a
+nearly extremal family must be crooked.
+
+A triple in a row is \emph{private} if no other row contains it.
+It is \emph{intrinsic} if its smallest enclosing AP extends
+outside the row. Every intrinsic triple is private, since any
+intersection containing it would have to contain that AP.
+For instance, in \(\{0,2,4,7\}\) all three triples containing
+\(7\) are intrinsic. Every site of a crooked row lies in such
+a triple (Lemma~\ref{lem:private}). Each triple in a genuine row
+is therefore unavailable to this count. Sections~\ref{sec:roots}
+and~\ref{sec:tariff} relate the number of intrinsic triples to
+the number of deletions needed to obtain an AP.
+Section~\ref{sec:labels} treats rows just one deletion away.
+
+Short rows give a second count. Suppose that the row
+\(W=\{w_0,\ldots,w_{\ell-1}\}\) avoids \(h\). Each row through
+\(h\) meets \(W\). If the first contact is \(w_i\), then the
+row contains \(h,w_i\) and avoids the preceding \(i\) sites.
+Lemma~\ref{lem:sparse} allows at most \(n-2-i\) such crooked rows.
+Summing over \(i\) gives
+\[
+ \#\{\text{crooked rows through }h\}
+ \le \ell(n-2)-\binom{\ell}2 .
+\]
+Section~\ref{sec:prices} extends this count to two short rows.
+When only large rows avoid \(h\), we reverse the argument.
+Each three-element row through \(h\) specifies a pair that every
+row avoiding \(h\) must meet. Section~\ref{sec:star} uses the
+graph of these pairs to bound the number of rows avoiding \(h\).
+
+Section~\ref{sec:join} assembles the proof of
+Theorem~\ref{thm:main}. The cases depend on the minimum size
+of a row and on whether some pair meets every row. Table~\ref{tab:notation}
+summarizes the notation.
+
+\paragraph{Methodology and data availability}
+The finite bounds use exhaustive enumeration and exact arithmetic.
+Numerical optimization helps find certificates, which we verify
+over the integers or rationals (Section~\ref{sec:charts}).
+The accompanying computational supplement (version~1) contains
+the code, data and reproduction instructions, indexed by section
+and result.
+
+I directed the research and used OpenAI Codex (GPT-6), Anthropic's
+Claude Fable 5.2 and Google's Gemini 4 Neon extensively to develop
+and check the proof. Codex proposed arguments for the extremal
+and stability results, surveyed the literature, wrote verification
+code, generated certificates and drafted the manuscript. Fable
+and Neon also reviewed earlier drafts. The proof is independent
+of a separate, partial formalization in Lean~4.
+I take responsibility for the conclusions.

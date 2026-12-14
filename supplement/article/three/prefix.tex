@@ -1,0 +1,74 @@
+\subsection{An allowance for short rows on a pair}\label{three:prefix}
+
+For small orders we combine the unit-weight intrinsic count \(f(R)\)
+and \(D=\binom n3-\floor{N^2/4}\) of Lemma~\ref{five:occupancy}
+with a separate estimate for rows of size below six.
+
+\begin{lemma}\label{three:short}
+The two cases of Section~\ref{three:broad} with \(r\ge6\) are
+impossible at \(28\le n\le36\). This also holds in case (i) at \(n=37\).
+\end{lemma}
+\begin{proof}
+All rows of size below six contain a common pair \(K\). To include
+these rows in the occupancy bound it suffices to estimate
+\[
+ \sum_{\card R<6}\bigl(q-f(R)\bigr),
+\]
+with \(q=14\) through order 34 and \(q=15\) thereafter. In (i) set
+aside the sole triple at cost \(q\). In (ii) retain all triples.
+Their labels lie in an AP \(L\) of length at least two disjoint
+from \(K\), obtained by intersecting two rows missing the pair.
+
+For each remaining short row \(R\) let \(U_R\) be the union of its
+APs through \(K\), including \(K\) itself. Sites of \(R\setminus U_R\)
+are private to \(R\) among rows through \(K\), since a shared site
+lies in the intersection AP and hence in \(U_R\). Call \(R\) full if
+\(R=U_R\). In (i) give each site off \(K\) value \(q-2\). By
+Proposition~\ref{four:tariff} one private site suffices to pay
+for each nonfull row.
+
+In (ii) give value \(q-1\) to sites on \(L\) and \(q-3\) elsewhere,
+raising the value to \(q-2\) off \(L\) for sites completing an AP
+triple with two points of an AP triple through \(K\). A nonfull
+triple uses one site of \(L\) and has \(f(R)=1\). For larger rows
+two private sites suffice, and a crooked five-set needs only one
+since \(f(R)\ge4\). In a nonfull quartet with just one site \(z\)
+outside the union, the other three sites form an AP through \(K\).
+If \(f(R)=2\), there is another AP triple, since all non-AP triples
+in the quartet are intrinsic. Thus \(z\) has at least the required
+value in every case.
+
+To the total value of the sites add the gains \(q-f(R)\) of full
+rows and deduct once the value of their union outside \(K\).
+Normalize \(K\) to \(\{0,12\}\) by a positive affine map. Each full
+row has at most three extra sites. They form a union of the sets obtained from
+APs of lengths \(3,4,5\) through \(K\) by deleting \(K\), so all
+coordinates are integral. Enumerate these
+unions and maximize over subcollections with AP intersections
+after restoring \(K\). In (i) it suffices to consider quartets and
+five-sets, even without requiring that they fit the board.
+In (ii) try each \(K\) up to reflection and each maximal string
+of any pitch disjoint from \(K\) as \(L\). Require full rows to fit
+the board and triple labels to lie in \(L\). Enlarging \(L\) only
+raises the bound.
+
+Embedding the short rows in the largest order of each group gives
+the following bounds, including the triple set aside in (i).
+\[
+\begin{array}{@{}crrrrr@{}}
+\toprule
+ n&28\text{--}31&32\text{--}34&35&36&37\\\midrule
+ \text{(i)}&444&480&531&544&557\\
+ \text{(ii)}&450&485&537&549&-\\
+\bottomrule
+\end{array}
+\]
+The maximization considers both omission and inclusion of each
+possible full row. Inclusion deducts only the value of newly
+covered sites and rules out subsequent incompatible rows.
+Each entry plus \(D\) and the corresponding \(U\) of Lemma~\ref{five:six}
+is below \(q(B(n)+1)\) at every indicated order. By applying
+Lemma~\ref{five:occupancy} to the rows of size at least six
+and adding back the short rows, we obtain a contradiction to
+strictness.
+\end{proof}

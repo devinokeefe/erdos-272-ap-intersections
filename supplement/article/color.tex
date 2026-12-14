@@ -1,0 +1,99 @@
+\subsection{Coloring at a fixed position}\label{four:graph}
+
+Two proposed rows cannot coexist if they leave too few compatible
+genuine members. This gives a graph coloring bound.
+In a legal family of retained rows of size at least \(k\), where
+\(k\ge3\), let \(P\) count ordinary intervals and \(G'\) nonunit
+progressions, with \(G=P+G'\). Let \(C\) count crooked rows.
+
+Choose an integer \(c\) in all spans and, unless the orientation is
+fixed, reflect so \(2c\le N\). Choose \(z\) modulo six so each
+genuine member of pitch \(d\) lies in the class of \(z\) modulo
+\(\gcd(6,d)\). This is possible because intersection forces agreement
+modulo two among even pitches and modulo three among multiples of
+three. Either unprescribed residue may be chosen freely.
+
+For fixed \(c,z\), let \(\mathcal A\) list the APs of length at
+least \(k\) satisfying both conditions. If a set \(H\) contains a
+common site \(h\) of the rows shorter than \(s\), we may require
+all such rows to meet \(H\), both in \(\mathcal A\) and in the
+candidate lists. For \(\mathcal D\subseteq\mathcal A\) put
+\[
+ \rho_d(\mathcal D)=
+    \max_{0\le i<d}
+      \#\{R\in\mathcal D:R\text{ has pitch }d,\ R\subseteq i+d\Z\},
+ \qquad \rho=\sum_d\rho_d,\qquad \rho'=\sum_{d>1}\rho_d .
+\]
+If \(\mathcal D\) contains all retained genuine rows, then
+\(\rho_1,\rho',\rho\) bound \(P,G',G\), respectively, since each
+pitch uses one residue. Let \(\mathcal A_R\) be the sublist of
+progressions meeting \(R\) in a nonempty AP. For any actual row
+\(R\), even a genuine one, \(\mathcal A_R\) contains all retained
+genuine rows.
+
+\begin{lemma}\label{four:colors}
+Take lower bounds \(p,g,t\) on \(P,G',G\). Keep candidates
+\(R\) for which \(\rho_1,\rho',\rho\) on \(\mathcal A_R\) are
+at least \(p,g,t\), respectively. Join distinct candidates \(R,S\)
+if \(R\cap S\) is a nonempty AP and the same three tests hold
+on \(\mathcal A_R\cap\mathcal A_S\). In any proper coloring,
+even after adding edges, the number of colors bounds the number
+of actual members on the candidate list. If the lower bound \(t\)
+increases to \(t'\), count only colors containing a candidate
+\(R\) with \(\rho(\mathcal A_R)\ge t'\).
+\end{lemma}
+\begin{proof}
+All actual members on the list pass both the individual and the
+pairwise tests, so they form a clique. Under the increased lower
+bound each color they use contains a candidate meeting that bound.
+\end{proof}
+
+\paragraph{Candidate lists}
+To list rows of deletion distance one and size at least \(i\ge k\),
+adjoin one outside site in every possible way to each AP of length
+at least \(i-1\). Discard genuine rows and duplicates. Test the
+span after extension, since the core may lie on one side of \(c\).
+If we include \(\mathcal A\) in the list, the number of colors
+minus \(t\) bounds the number of one-deletion rows, since genuine
+members occupy at least \(t\) colors.
+
+To enumerate all rows, decide membership in order of increasing
+distance from \(c\), breaking ties by site. The sites considered
+form an interval, so each partial trace on a genuine member is a
+consecutive part of the final AP intersection. For the current
+choice of sites discard a proposed genuine member if its trace
+is nonempty and crooked, or empty with none of its sites left to
+consider. If the remaining list fails any of the three bounds,
+no completion is possible. For a complete row check size, span,
+any restriction from \(H\) and, for genuine rows, residue.
+We may require vertices to meet a specified transversal. Retaining
+excluded APs when estimating the genuine counts only weakens the
+test. Coloring the complete list bounds \(G+C\). An enumeration
+stopped before completion gives no bound.
+
+\paragraph{Coloring the lists}
+Order the subsets by comparing membership from the largest site
+down to site 0, absence preceding presence. To test a set of size at
+least two for being an AP, let \(a\) be the gap between its two least
+sites. Intersecting the set with its translate by \(a\) removes only
+the least site precisely for APs, since every higher site must have
+a predecessor at that distance.
+
+For one-site extensions of an AP core, compute \(\mathcal A_R\)
+jointly for all added sites. A candidate progression disjoint from
+the core is compatible precisely when it contains the added
+site. If it meets the core, its trace there is an AP. We need
+only test progressions containing the added site and at least
+two core sites.
+
+Color in decreasing order of \(\rho(\mathcal A_R)\), breaking ties
+by increasing size and then by the subset order above. Use the
+first color absent from earlier neighbors. The first vertex of
+each color then has the largest value in that class.
+
+The residue restriction leaves one class each at pitches two
+and three. For higher pitches we may replace the joint bound
+on their total by the smaller of the two individual bounds.
+This can only add edges. Without the residue restriction, maximize
+over residues separately and apply this relaxation to all pitches
+from two onward.

@@ -1,0 +1,560 @@
+\subsection{Quintuples on up to 36 sites}
+
+For rows through a common pair, the size restriction saves
+one site beyond Lemma~\ref{lem:sparse}, even on a board with
+sites removed.
+
+\begin{lemma}\label{five:nminus}
+A nonempty family of crooked rows of size at least five through
+a fixed pair, with pairwise AP intersections, has at most
+\(v-3\) rows on a union of \(v\) sites.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{lem:sparse}, successively remove rows with
+a private site, charging one such site per row. If none remain,
+the last row alone had at least five sites, as required.
+Otherwise apply Lemma~\ref{lem:orders} with \(k=1\) to the
+terminal family.
+Let \(p_0\) be the least prime in the set \(D\) of occupied orders.
+For \(b>1\) in \(D\) let \(\rho(b)\) count primes in \(D\) below the
+least prime factor of \(b\), and \(\eta(b)\) count prime divisors of
+\(b\) other than \(p_0\).
+
+With \(\pi=p_0\) in \eqref{eq:prime-price}, the proof of
+Lemma~\ref{lem:sparse} charges internal layer \(b>1\) at most
+\(\rho(b)+2\eta(b)\) units, using distinct exterior sites for
+the remaining charges. To save one site it suffices to show
+that the sum over these layers of the following differences
+is positive.
+\[
+ \varphi(b)-\rho(b)-2\eta(b).
+\]
+Among primes \(p\) the least contributes \(p_0-1\). The others
+contribute at least \(-1,0\) at 3 and 5 respectively and at
+least one for \(p\ge7\), since at most \((p-1)/2\) smaller primes
+occur. Higher prime powers contribute positively. If \(b\)
+has least prime factor \(p\) and \(j\ge1\) other distinct prime
+factors, then \(\varphi(b)\ge(p-1)2^j\). For \(p\ge3\) each
+other factor contributes at least 4 to the totient product and
+\((p-1)4^j>(p-1)/2+2(j+1)\). At \(p=2\) the saving is strict
+unless \(b=6\), since two other primes already give a product
+of at least eight.
+
+If 6 occurs but 4 does not, no missing divisor charges layer 3.
+Such a charge would require a missing \(3\cdot2^a\) with all
+proper divisors present. Thus we save one site unless
+\(D=\{1,2,3\}\) or \(D=\{1,2,3,5\}\).
+
+In these two cases the \(j=5,9\) internal sites include the
+pair. The minimal missing divisors allow at most \(1,3\)
+nonprincipal rows, respectively. Principal orders are prime,
+since sharing each site would make an order-one row an AP.
+In units of the pair gap, sharing a noninteger site of a
+principal row connects it to the row's run. A principal
+selection is therefore an exterior integer. At each prime at
+most one row selects on each side. Indeed, sharing the farther
+selection forces all nearer integers into that row, putting
+the nearer selection in both rows and hence on both runs.
+This gives at most \(4,6\) principal rows, respectively.
+
+Thus there are at most \(j\) rows. A total of \(j-2\) requires
+a principal selection, and \(j-1\) requires selections on both
+sides. Only \(j\) rows with exactly two exterior sites could
+violate the bound. Two rows of order two would then select on
+opposite sides. With contacts \(0,1\), sharing forces the two
+exterior sites to be \(-1,2\). Neither row can contain the
+other's selection by the run argument, leaving each only four
+sites.
+\end{proof}
+
+Call a collection of quintuples \emph{simple} if no two contain
+a common four-term AP.
+
+\begin{lemma}\label{five:105}
+On \(I_n\) with \(n\le36\), if a simple subcollection has at least
+105 quintuples, those quintuples have a common site.
+\end{lemma}
+
+\begin{proof}
+Pad the board to 36 sites. In the simple subcollection any two
+distinct rows share at most three sites, and repeated triples are
+APs. A pair with \(c\le3\) AP completions on \(v\) sites has degree
+at most
+\[
+ d(v,c)=
+ \begin{cases}
+ \floor{(v-2)/3},& c=0,\\
+ \floor{(v-2-c+\binom c2)/2},&c>0.
+ \end{cases}
+\]
+Each noncompletion and each pair of completions occurs at most
+once with the fixed pair. Each owner uses at least two of these
+sites or pairs, three for \(c=0\). Thus pair degrees are at most
+17. Triple degrees are at most 16 by disjointness of the
+remaining pairs.
+
+Suppose no site is common. Retain \(h=105\) rows including
+one fixed row and an omitter of each of its sites. These
+rows still have no common site. Each site \(x\) has degree
+\(d_x\) at most \(5\cdot17=85\), by summing pair degrees
+over an omitter.
+
+\paragraph{Frequent triples}
+Call a triple frequent if it occurs at least six times among
+the retained rows. Its owners have disjoint remainders, so
+it meets every row. For the same reason any two frequent
+triples meet. We show that all share a pair.
+
+Fix a site \(x\). Join \(u,v\ne x\) if \(x,u,v\) form an AP.
+For distinct rows \(A,B\) omitting \(x\) put \(j=\card{A\cap B}\)
+and let \(t\) count edges between their differences. For fixed
+\(A\) and \(y\in A\) the last column bounds the number of
+partners \(B\) containing \(y\) with the indicated \(j\) and
+with \(t\) at least the threshold.
+\[
+\begin{array}{@{}crrr@{}}
+\toprule
+ j&\max t&\text{threshold}&\text{partners}\\\midrule
+ 1&10&9&3\\
+ 2&7&7&2\\
+ 3&4&4&3\\
+\bottomrule
+\end{array}
+\]
+By reflection take \(0\le x\le17\). For each four-set
+\(X=A\setminus\{y\}\) off \(x\), record the other sites'
+nonempty neighborhoods in \(X\), giving 1653 distinct
+multisets. For each \(A\setminus B\subseteq X\) of size
+\(5-j\), count its sites in each recorded neighborhood.
+The largest \(5-j\) counts bound the number of crossing edges,
+and one fewer never reaches the threshold. Thus to bound the
+number of partners \(B\) we need only choose \(5-j\) entries
+of the multiset for the sites in the opposite difference,
+even allowing \(y\).
+
+We also need a restriction on two disjoint edges. Enumerate
+the 5379 choices of disjoint edges \(aa',bb'\) with \(x\)
+reflected as above. None admits simultaneous completions
+\(u\) of \(ab,a'b'\) and \(v\) of \(ab',a'b\) to AP triples,
+even allowing \(u=v\). To check this, intersect the two sets
+of possible completions on each diagonal.
+
+Now restrict the graph to edges \(ij\) with \(xij\) frequent.
+Every omitter of \(x\) covers this graph. Put \(b_0=105-d_x\)
+and suppose there are disjoint edges \(aa',bb'\). Call two
+omitters eligible if no edge of the restricted graph joins
+their differences. Counting rows through \(x\) by sites of
+\(A\cap B\) and pairs across the differences gives
+\[
+ d_x\le 17j+(5-j)^2+4t
+\]
+for eligible pairs. Indeed a crossing pair together with \(x\)
+occurs at most once unless it forms an AP triple, in which
+case eligibility allows at most five occurrences.
+
+Suppose \(b_0\le32\). Two omitters containing the same minimal
+vertex cover would be eligible with \(j\ge2\), giving
+\(d_x\le71<73\). Thus each minimal cover occurs in at most one
+omitter. If \(d_x>79\), no omitter contains both ends of an
+edge, since double counting would cost at least six of the
+\(5\cdot17\) available incidences. Choosing exactly one end per
+edge gives at most two choices per nontrivial component. There
+are at most five such components. With five, the choices exhaust
+the row, excluding complementary choices. Thus \(b_0\le16\),
+contrary to the initial site degree bound.
+
+Otherwise \(b_0\ge26\). There are at most \(2^j\) minimal vertex
+covers of size at most \(j\). Branch on an edge and delete a
+chosen endpoint. Each remaining chosen vertex still has an
+unchosen neighbor. At a vertex of degree at least two, choosing
+it or all its neighbors improves the bound at \(j=5\) to
+\(2^4+2^3=24\). A matching allows at most 16 choices as above.
+This rules out \(b_0\le32\).
+
+Since \(b_0\ge33\), some pair across \(aa'\) and \(bb'\)
+occurs in at least nine omitters. Call it \(P\). Every row
+through \(x\) avoiding \(P\) meets all nine. If a further
+site occurs in six of the nine, it must lie in every such
+row by frequency. Otherwise each such row needs at least two
+completions of \(P\), since one and three noncompletions hit
+at most eight omitters. If all three completions exist, they
+form an AP. At most one pair of them forms an AP triple with
+\(x\), since four sites support at most two AP triples.
+Thus the rows avoiding the pair contribute at most one pair
+degree in the first case, or one triple degree and two single
+occurrences in the second. Hence
+\(d_x\le2\cdot17+\max(17,16+2)=52\).
+
+Now \(b_0\ge53\). For each cross pair at least \(b_0-3\cdot17\ge2\)
+omitters contain just that pair among the four sites. Opposite
+pairs give at least \(b_0-2\cdot17\ge19\) such omitters together,
+so one group has at least eight. A site accompanying the larger
+group's pair at least six times occurs in every opposite row.
+If no such site exists, each opposite row needs two of at most
+three completions, since \(5+2<8\). Either way two opposite
+rows share a completion of the larger group's pair, which
+must also complete their own pair. Applying this to both
+diagonals contradicts the finite check. Thus frequent triples
+meet in at least two sites and share a pair, since four sites
+cannot support three AP triples.
+
+\paragraph{Site degrees}
+If no frequent triple contains \(x\), all pairs of omitters are
+eligible. Otherwise the frequent triples through \(x\) share a
+second site \(u\). Split the omitters according to whether they
+contain \(u\). Within each class all pairs are eligible and the
+rows share either \(u\) or a fixed neighbor of \(u\) in the
+restricted graph. In either case an eligible pair exists, so
+the table gives \(d_x\le73\), leaving at least 32 omitters.
+
+If \(d_x\ge68\), every eligible pair must reach its threshold.
+In the larger common-site class a row has at most \(3+2+3=8\)
+partners. If all pairs are eligible, summing over the five
+possible common sites counts a partner once per site of
+intersection, giving at most \(5(3+2/2+3/3)=25\) partners.
+Both bounds contradict the number of omitters, so \(d_x\le67\).
+
+\paragraph{A degree inequality}
+To finish the contradiction we use both site and pair degrees.
+With \(p_{ij}\) the pair degrees, put \(S_R=\sum_{i\in R}d_i\)
+and \(E_R=\sum_{U\subset R}(\deg U-1)\) over triples \(U\).
+Only AP triples contribute to \(E_R\). Counting by intersection
+size, including the row itself, gives
+\[
+ \sum_{i<j\text{ in }R}p_{ij}=S_R-h+6+E_R .
+\]
+Moreover,
+\begin{equation}\label{five:degree}
+ \sum_R\left(\sum_{i\in R}d_i^3+
+ 2\sum_{i<j\text{ in }R}\frac{d_i^2d_j^2}{p_{ij}}-h S_R^2\right)\le0 .
+\end{equation}
+Indeed the positive terms sum to at most \((\sum_i d_i^2)^2\)
+and \(\sum_R S_R=\sum_i d_i^2\), so \eqref{five:degree} follows
+from Cauchy's inequality. We will bound the left side from
+below, allowing for the term \(E_R\) in the pair count.
+
+Five sites support at most four AP triples. At most 17 rows
+have four. Among the owners of any triple, at most eight have
+three or four.
+
+To check these counts, translate all five-sets of minimum zero
+to all positions within the board. Among the 234 rows with
+four AP triples, call a pair compatible if
+its intersection is an AP of one to three sites. To exclude 18
+mutually compatible rows, take the first candidate and consider both
+including and excluding it. In the former case reduce the required
+number by one and discard incompatible rows. Continue until too few
+remain, verifying that the required number never reaches zero.
+For each AP triple repeat the test with target nine, considering only
+owners that contain at least three AP triples. Here compatibility
+requires only disjoint remaining pairs. There are 280 nonempty lists.
+In a simple subcollection a non-AP triple cannot repeat.
+
+Allow four per AP triple in \(E_R\) plus the excess of its
+degree over five, if positive. The frequent triples share a
+pair, so there are at most three, with at most 17 owners in
+all. Total excess is at most eleven. For a single frequent
+triple use the degree bound 16. For \(j=2,3\) their degrees
+sum to at most \(17+\binom j2\), since two share at most one
+owner.
+
+Order the degrees in a row as \(a\ge b\ge c\ge y\ge z\).
+For \(l=2,3,4\) and at most \(l\) AP triples, assign to each
+triple a distinct pair it contains and pad to \(l\) assignments
+with unused pairs. Take \(l\) equal to the AP triple count
+with a minimum of two in one test and three in the other. In
+either test we can choose and order the pairs so that their
+degree products are bounded termwise by one of the lists below.
+\[
+\begin{array}{@{}cll@{}}
+\toprule
+ l&\text{first}&\text{second}\\\midrule
+ 2& bc,by&bc,by\\
+ 3& zc,yb,cb&yc,zb,cb\\
+ 4& zc,yc,zb,yb&zy,zb,yb,cb\\
+\bottomrule
+\end{array}
+\]
+Permuting the 54 patterns of AP triples on a normalized five-set
+into degree order gives 171 patterns. For each pattern test the
+assignment by trying unused pairs whose indices in increasing
+degree order are bounded by the respective indices in the listed
+product.
+
+Put \(s_{ij}=5\) at assigned pairs and 1 otherwise. Write \(S=S_R\).
+If the sum of the frequent excesses in this row is at most \(e\),
+then
+\[
+ \sum_{i<j\text{ in }R}\max(p_{ij},s_{ij})
+ \le S-h+6+4l+e .
+\]
+Indeed each assigned AP triple contributes at most
+\(\min(5,p_{ij})-1\) plus its excess to \(E_R\). This leaves
+enough of the four units per assignment to raise its pair
+degree to five if necessary. A dummy assignment contributes
+zero and allows the same increase.
+For \(w=d_i d_j\), \(p=p_{ij}\), \(s=s_{ij}\), and any \(t\ge0\),
+completing the square at \(\max(p,s)\in[s,17]\) gives
+\[
+ \frac{2w^2}{p}+2t^2 S^2\max(p,s)
+ \ge 4tSw+\tfrac{2}{17}(w-17tS)_+^2+\tfrac2s(stS-w)_+^2 .
+\]
+The gain on the right on passing from \(s=1\) to \(s=5\)
+is nonnegative and nonincreasing in \(w\). Thus we may use
+the listed products in place of the actual ones to bound
+this gain below, taking the smaller total gain from the two
+lists. Summing over all ten pairs, subtracting
+\(2t^2S^2(S-h+6+4l+e)\) and adding \(\sum_{i\in R}d_i^3-h S^2\)
+gives a lower bound on the row's contribution to
+\eqref{five:degree}.
+
+Maximize this lower bound over \(8t^2=4,5,6,7,8,10,12\).
+In terms linear in \(t\) and in \((stS-w)_+^2\) round \(t\)
+down to a multiple of \(1/1000\), and in \((w-17tS)_+^2\)
+round up. The \(12\,588\,931\) nonincreasing positive degree lists
+with \(a\le67\) and \(h+4-27\le S\le h-6+170\) cover the range
+allowed by the pair degrees. The resulting lower bounds,
+rounded down, are
+\[
+\begin{array}{@{}crrr@{}}
+\toprule
+  &l=2&l=3&l=4\\\midrule
+ e=0&&62\,240&-33\,007\\
+ e=7&&-151\,931&-229\,616\\
+ e=11&-216\,943&-252\,223&-327\,744\\
+\bottomrule
+\end{array}
+\]
+
+Using the first line with \(l=4\) for at most 17 rows and
+the middle column for the rest gives a total of at least
+\(4\,916\,001\) before allowing for excesses. A single frequent
+triple has at most 16 owners, each reducing this by at most
+\(314\,463\). At most eight of these owners have three or four
+AP triples, so at most eight need more than \(62\,240+216\,943\).
+With two or three frequent triples, each has degree at most
+12 by the pair bound and the presence of another triple of
+degree at least six. At most three rows contain several
+frequent triples and need the full reduction. The other
+owners need at most \(62\,240+151\,931\) each. Allowing 17 owners
+in all gives
+\[
+ 4\,916\,001-\max\{8(314\,463+279\,183),\,3\cdot314\,463+14\cdot214\,171\}
+ =166\,833>0 ,
+\]
+contradicting \eqref{five:degree}. Thus the subcollection
+has a common site \(x\).
+\end{proof}
+
+\subsubsection{Prices for the quintuples}
+
+For Proposition~\ref{five:bound} at \(28\le n\le33\), suppose
+the minimum is at least five and \(\card{\F}\ge B\). We show
+that two quintuples share a four-term AP. For a simple collection of
+quintuples through \(x\) put
+\[
+ C_x=\floor{\tfrac14\sum_{y\ne x}d(n,c_{xy})},
+ \qquad C_*=\max_x C_x ,
+\]
+where \(c_{xy}\) counts AP completions of the pair. In the
+sum of pair degrees each quintuple through \(x\) contributes
+four times, giving the bounds
+\[
+\begin{array}{@{}crrrrrr@{}}
+\toprule
+ n&28&29&30&31&32&33\\\midrule
+ C_*&82&91&95&105&110&120\\
+\bottomrule
+\end{array}
+\]
+In this range of orders the pair degrees of a simple subcollection
+are at most 16. If it has at least 105 rows, every quintuple
+in the family contains the common site from Lemma~\ref{five:105},
+since an omitter of size five meets at most \(5\cdot16\) of
+the rows. Above \(7\cdot16\) even an omitter of size seven
+is impossible, so every row through size seven contains that site.
+
+In each test we bound the difference between charging all rows
+at \(p\) and the occupancy estimate by an allowance \(A\).
+With \(\Phi\) as in Lemma~\ref{five:occupancy}, we check
+\(pB-D-\floor{\Phi}>A\) by \eqref{five:residue}, contradicting
+the assumed family size. Unless specified, weights are one.
+For any four-term AP with at most one quintuple owner,
+quintuple candidates containing it conflict and their indicators
+sum to at most its activation indicator.
+
+First suppose the quintuples are simple. At order 28 use
+price 14 from size six up. The preceding bounds allow at
+most 104 quintuples. At most
+\(\sum_{u=1}^6\min(5,\floor{27/u}-3)=21\) are genuine. At each pitch
+they share a site, whose possible ranks give the summand. A crooked
+quintuple has at most four AP triples and at most one four-term
+AP, which covers only two more triples. Two four-term APs
+would share a consecutive triple, making the quintuple genuine.
+Thus at least four triples are intrinsic to each crooked
+quintuple, so by Lemma~\ref{five:occupancy} we may take
+\(A=10\cdot104+4\cdot21\).
+
+At the other orders use price \(p\) except on quintuples,
+which have price \(q\). Allow \((p-q)h\) for at most \(h\)
+quintuples.
+\[
+\begin{array}{@{}crrrrr@{}}
+\toprule
+ n&29&30&31&32&33\\\midrule
+ p&14&14&14&14&14\\
+ q&7&8&8&8&8\\
+ h&104&104&105&110&117\\
+\bottomrule
+\end{array}
+\]
+Lemma~\ref{five:105} and \(C_*\) suffice except at the last
+order. Exceeding \(h\) at 33 forces a common site \(x\)
+through size seven, with \(15\le x\le17\) by \(C_x\). In
+this case keep the prices, take \(h=C_*\) and require all
+retained rows through size seven to contain \(x\). Reflect
+\(x\) to the left half and test all pivots. Without a
+prescribed \(x\) test only the left half. These tests
+exclude simplicity, forcing a four-term AP with at least
+two quintuple owners.
+
+\paragraph{A fixed four-term AP}
+Write \(F\) for such an AP and \(F\cup\{y\}\) for an owner
+with label \(y\). Intersecting first with an owner and then
+with \(F\) gives an AP trace for every row meeting \(F\).
+Rows missing \(F\) contain all its labels, so they share a
+fixed pair. By Lemma~\ref{five:nminus} on the board outside
+\(F\), at most \(n-7\) crooked rows miss \(F\).
+
+Retain all owners of \(F\) regardless of gain and require at least
+two. Candidates missing \(F\) conflict if they share fewer than two
+sites. For each candidate \(R\), owners compatible with \(R\)
+(including \(R\) itself if an owner) have indicator sum at least
+\(2x_R\). If fewer than two exist, exclude \(R\) by \(x_R\le0\).
+
+First give unit weight to non-AP triples meeting \(F\) and
+zero to the rest. Price rows meeting \(F\) and genuine rows
+missing it at five, giving \(p=5,\ A=5(n-7)\). To enumerate
+positive gains among rows meeting \(F\), fix their first site
+\(x\) in \(F\). Adjoin sites below \(x\) in decreasing order,
+then those above in increasing order. A new extreme cannot
+fill a gap in an earlier triple's hull. Once triples through
+\(x\) alone cost five, no extension has positive gain. For
+the remaining candidates test the trace and full weight.
+
+Form a reflection-invariant list \(E\) of four-term APs.
+At \(28\le n\le31\) use consecutive starts from zero for
+pitches \(1,2,3\), with respective counts
+\[
+ (5,2,0),\quad(5,2,0),\quad(6,3,1),\quad(7,4,2)
+\]
+in order, and include the reflections. At 32 and 33 take the
+APs in the first or last 12 sites. The first test excludes
+every repeated \(F\) outside \(E\) and some pivot intervals
+within it, without assuming \(F\) has maximum multiplicity.
+
+\paragraph{A second test using maximality}
+Choose \(F\) maximizing the number \(k\) of owners. Then
+\(F\in E\). For any four-term AP the sum of the indicators
+of retained quintuples containing it is at most the sum for
+the owners of \(F\). Impose conflicts for four-term APs
+outside \(E\). Call a quintuple \emph{regular} if it contains
+no member of \(E\).
+
+Weight non-AP triples meeting \(F\) at three and the rest at one. Set
+\(p=23\), \(q\in\{18,19\}\) and \(b=p-q\). Use price \(p\) on rows
+meeting \(F\) except regular quintuples, priced at \(q\). Every owner
+of \(F\) has positive gain since its intrinsic weight is at most 18.
+Price rows missing \(F\) from size six up at \(p\) if genuine, 14 if
+crooked. Omit quintuples missing \(F\).
+
+Enumerate rows \(R\) with \(f_0<p\) intrinsic triples at unit
+weight. If \(R\) meets \(F\), its weighted cost is at least
+\(3f_0-2\binom{\card{R}-1}3\), since only triples avoiding
+\(F\) can cost less than three. Among these rows drop quintuples
+with \(f_0\ge9\), necessarily regular with weight at least 19.
+For larger rows meeting \(F\) with \(f_0\ge14\), compare
+\(3f_0-2\binom{\card{R}-1}3\) with \(p\). Apply the actual
+weights and prices to the remaining rows.
+
+Use the allowance
+\[
+  A=104b+(p-14)(n-7)+V.
+\]
+Take \(V\) to be the maximum of the bounds below. The second
+term in \(A\) pays the excess over 14 for every crooked row
+missing \(F\), including omitted quintuples. By
+Lemma~\ref{five:occupancy} an omitted crooked quintuple
+still needs \(14-f(R)\le10\) units, and a genuine one needs
+\(p\).
+
+If a simple subcollection has at least 105 quintuples, all
+quintuples share a site \(x\). It must lie in \(F\) since
+the labels differ. None is omitted, and the regular
+quintuples form a simple subcollection. Take \(V=b(C_*-104)_+\).
+Otherwise every simple subcollection has size at most 104.
+
+For \(k\le4\), represent each nonregular quintuple by an edge
+joining its two supports in \(E\), or its sole support to a
+new leaf. Two supports in one quintuple are consecutive
+windows of one AP. The graph thus consists of paths with
+possible extra leaves and has maximum degree at most \(k\).
+Color its edges greedily with \(k\) colors starting from a
+root in each tree. Each color class together with all regular
+quintuples is simple. Averaging over colors pays \(b\) per
+regular and \(b/k\) per nonregular quintuple within \(104b\),
+including omitted quintuples.
+
+At \(k=4\) at most four quintuples miss \(F\). Any two such
+quintuples intersect in exactly the four labels, which then
+form an AP, so maximality applies. At \(k=3\) with non-AP
+labels, any two such quintuples meet in an AP containing
+the labels' hull, of size at least four. Again maximality
+bounds their number. Take \(V=4p\) in both cases. At
+\(k\ge5\) this also suffices, since at most one quintuple
+contains all labels and the regular quintuples alone are
+simple.
+
+Otherwise for \(k=2,3\) let the labels form a pair or an AP triple
+\(P'\). The omitted quintuple counts are at most
+\[
+ H_2=\floor{(n+1)/2},\qquad H_3=\floor{(n-3)/2}.
+\]
+For the triple only its two extensions can occur more than
+once among the remaining sites, each at most three times.
+Exterior occurrences thus number at most \(n-7+4\).
+For a pair use the resources of Lemma~\ref{five:105} outside
+\(F\), numbering at most \(n-6\). A repeated noncompletion
+or repeated pair of completions forces a four-term AP with
+the labels, so each resource occurs at most twice. For label
+positions \(01,12,23,02,13,03\) in a four-term AP the remaining
+sites give \(1,1,1,1,1,2\) resources respectively. Each choice
+specifies the AP, so there are at most seven extra uses.
+
+Allow \(10-b/k\) per place among the \(H_k\). Only genuine
+quintuples can need more. For each \(P'\) list those containing
+it, missing the fixed AP and spanning a point of the pivot
+interval. After the preceding payments their premiums in
+units of \(1/k\) are
+\[
+  k(p-10)-(k-1)b\,\mathbf{1}_{\mathrm{regular}}.
+\]
+Maximize over subsets sharing no four-term AP outside \(E\).
+Consider separately subsets with and without the first candidate,
+excluding its conflicts in the former case. For the maximum \(J\)
+over \(P'\), take \(V=\floor{((10k-b)H_k+J)/k}\). The
+floor is valid by integrality of the tested left side and other
+allowances.
+
+\paragraph{Coverage of the tests}
+Represent each reflection class of four-term APs \(F\) by the
+lexicographically least incidence vector read from the largest
+site down. Verify that the pivot intervals cover every integer
+position, adding reflected intervals only for reflection-invariant
+\(F\). Apply the second test only on \(E\), keeping the
+exclusion outside \(E\) independent of maximality. At \(n=33\)
+the 85 representatives use 89 pivot intervals in the first
+test and 56 in the second. The minimum integer margin above
+the allowance is one in each test. This excludes families of
+minimum size at least five and size at least \(B\) at orders
+28 through 33.

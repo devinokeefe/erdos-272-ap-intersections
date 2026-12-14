@@ -1,0 +1,455 @@
+\section{Orders 13--19}\label{sec:teen}
+
+\begin{proposition}\label{teen:bound}
+For \(13\le n\le19\) every legal family has size at most \(B\).
+\end{proposition}
+
+In a strict family every pair has at least two omitters by
+Proposition~\ref{pairs:bound} and Lemma~\ref{lem:replace}.
+In particular every row has size at least three. We first show
+that the triples, if present, share a site. We can then count
+them as edges of a graph on the remaining sites.
+
+\subsection{Three triples without a common point}
+
+\begin{lemma}\label{teen:centre}
+For \(13\le n\le27\), a legal family of minimum size at least three
+has at most \(B\) members if it contains three triples with empty
+common intersection. For \(13\le n\le19\) the same bound holds
+under the same minimum size assumption if the family contains
+all four triples on a four-set.
+\end{lemma}
+
+\begin{proof}
+The pairwise intersections of the three witnesses are nonempty
+and disjoint. Any two have total size at most three, leaving
+the two forms below. Letters denote distinct sites, and
+juxtaposition denotes a set.
+\[
+\begin{array}{@{}clll@{}}
+\toprule
+ &\text{triples}&\text{order}&\text{pairs}\\\midrule
+ 1&abx,acy,bcz&a<b<c& ab,ac,bc,az,by,cx\\
+ 2&abx,aby,xyz&a<b,\ x<y&xy,ax,bx,ay,by,az,bz\\
+\bottomrule
+\end{array}
+\]
+Every further row hits each witness and contains no crooked
+witness. Its trace on the displayed sites contains a listed
+pair except possibly for the exact trace \(xyz\) in form 1, as
+inspection of at most \(64\) traces shows.
+
+For each placement and its reflection keep the lexicographically
+smaller representative after restoring the indicated order. Thus
+\((a,b,c,x,y,z)\) reflects in form 1 to
+\((N-c,N-b,N-a,N-z,N-y,N-x)\),
+and \((a,b,x,y,z)\) in form 2 to \((N-b,N-a,N-y,N-x,N-z)\).
+For each pivot in all three spans, we first bound the number
+of genuine members. Count APs of size at least three spanning
+the pivot and meeting the witnesses legally, including genuine
+witnesses themselves. For pitches \(d>1\) require agreement
+modulo \(\gcd(12,d)\) with one residue modulo 12, consistent
+with the genuine witnesses, as in Section~\ref{sec:charts}.
+For pitches \(5,7\) maximize separately over residues modulo
+the pitch. Maximizing over the
+simultaneous residue gives our upper bound \(G_0\).
+
+Count crooked witnesses separately. Order the listed pairs
+and assign each other crooked row to the first pair in its
+trace, if any. For each pair \(P\) let \(U\) be the union of
+its possible traces and all sites outside the display. Its class
+has size at most \(|U|-2\) by Lemma~\ref{lem:sparse},
+with bound zero if no trace is possible. To minimize the sum,
+retain the least cost for each subset of earlier pairs, since
+that subset determines the remaining traces.
+
+For the exceptional trace of form 1 put \(P=\langle xyz\rangle\)
+and \(U=I_n\setminus abc\). If two or more rows have this trace,
+their pairwise intersections contain \(P\). The same lemma thus
+gives a bound of \(\max(1,|U|-|P|)\) if \(P\subseteq U\) and one
+otherwise.
+
+We sharpen both class bounds using ordinary intervals. Let \(I\)
+be the union of known ordinary members containing \(P\). If \(I\)
+is nonempty, the class has size at most
+\[
+ \omega(g)|U\setminus I|,\qquad g=\text{pitch of }P ,
+\]
+where in the exceptional class we take the maximum of this
+bound and one. Here \(\omega(g)\) is the largest number of
+pairwise incomparable divisors of \(g\) under divisibility.
+For any row in the class containing \(P\), the interval traces
+agree on the span of \(P\) and share at least two sites. Thus
+the trace on \(I\) is an AP whose pitch divides \(g\). Extend the
+trace to a maximal run of that pitch in the row. By crookedness
+we can choose a site outside the run, hence outside \(I\). Rows
+choosing the same site have incomparable pitches. Otherwise
+their AP intersection, of the coarser pitch on the span of \(P\),
+would extend the coarser run to that site. For \(g\le26\)
+the width is two if \(g\) has two distinct prime factors and one
+otherwise. In the former case one prime occurs just once in \(g\),
+splitting the divisors into two chains.
+
+Consider ordinary intervals through the pivot in increasing
+order of left endpoint. At each start allow every possible new
+maximum right endpoint among actual intervals, or no increase.
+Deduct from \(G_0\) all candidate intervals at this start ending
+beyond the resulting maximum. For each class take the smaller
+of its original bound and the one obtained from the chosen
+intervals containing \(P\). Stop exploring a choice as soon as
+the total bound is at most \(B\).
+
+For each remaining placement and pivot, set aside the interval
+choices and count the three witnesses separately. We bound
+the remaining rows by a coloring. In form 1 add any one of
+\(xy,xz,yz\) to the pair list, so that every further row contains
+a listed pair. Reserve a color for each non-AP triple \(u\)
+containing a listed pair and distinct from the witnesses. A
+row containing that triple without its hull may claim the color.
+
+For any further row \(R\) unable to claim a reserved color and
+any listed pair \(P\subset R\), the hulls
+\(\langle P\cup\{i\}\rangle\) for \(i\in R\setminus P\) have union
+\(R\). Otherwise \(R\) contains a colored triple without its hull
+or a crooked witness. Thus we can generate these rows by
+starting with each pair and optionally adjoining each hull,
+removing duplicates. Keep sets of size at least three spanning
+the pivot, distinct from the witnesses, meeting them legally
+and containing no colored triple without its hull.
+
+Color these sets greedily, adding colors as needed. We check
+that each color class consists of pairwise incompatible sets
+and that sets given the color of \(u\) contain \(u\). By privacy,
+a row claiming this color because it lacks the hull cannot
+coexist with any other row of the same color. Thus the color
+count plus three bounds the family size. In form 1 any
+successful choice of the extra pair suffices.
+
+If necessary, repeat the coloring on all subsets of size at least
+three spanning the pivot, distinct from the witnesses and meeting
+them legally, without reserving colors. This is needed for
+450, 346, 174, 137, 53, 10 and 9 combinations of placement and
+pivot at orders 13 through 19 respectively and never thereafter.
+The table gives the numbers of placements, placements requiring
+coloring and corresponding pivot choices, and the largest bound
+from coloring.
+\[
+\begin{array}{@{}rrrrr@{}}
+\toprule
+ n&\text{placements}&\text{surviving}&
+    \text{with pivot}&\text{upper bound}\\\midrule
+13&122\,280&18\,710&31\,988&82\\
+14&210\,210&14\,523&21\,307&95\\
+15&345\,366&12\,375&17\,442&109\\
+16&546\,000&9280&12\,616&124\\
+17&835\,408&6452&8752&141\\
+18&1\,242\,360&3291&4083&158\\
+19&1\,802\,376&2812&3645&176\\
+20&2\,558\,160&1172&1317&194\\
+21&3\,561\,120&771&906&214\\
+22&4\,871\,790&443&494&234\\
+23&6\,561\,610&266&288&252\\
+24&8\,713\,320&68&70&272\\
+25&11\,423\,016&102&109&296\\
+26&14\,800\,500&26&26&315\\
+27&18\,971\,628&3&3&338\\
+\bottomrule
+\end{array}
+\]
+To check that all placements are included, write
+\((n)_k=n!/(n-k)!\). Form 1 contributes \((n)_6/12\) placements,
+since a placement fixed by reflection would require both
+\(b\) and \(y\) at the center. Form 2 contributes
+\(\big((n)_5/4+[n\text{ odd}]\floor{n/2}(\floor{n/2}-1)\big)/2\).
+A fixed placement requires central \(z\) and two distinct reflected
+pairs in specified roles.
+
+With all four triples on \(Q\), \(\card Q=4\), every further row
+meets \(Q\) at least twice. Use all six pairs in \(Q\) for coloring,
+counting the four witnesses separately. We first omit the pivot
+restriction and then, if needed, test each possible pivot.
+The table gives the number of four-sets up to reflection and
+the bounds obtained without full subset enumeration.
+\[
+\begin{array}{@{}crrrrrrr@{}}
+\toprule
+ n&13&14&15&16&17&18&19\\\midrule
+ \text{four-sets}&365&511&693&924&1204&1548&1956\\
+ \text{upper bound}&81&93&105&117&132&146&161\\
+\bottomrule
+\end{array}
+\]
+In both parts of the lemma the bounds are at most \(B\).
+\end{proof}
+
+In an inclusion-minimal collection of triples with empty
+intersection, each triple misses a distinct site common to all
+the others. Pairwise intersection requires at least three
+members, and each triple contains the sites missed by the
+others. Thus there are either three members or all four
+triples on four sites. In a strict family on \(13\) through \(19\)
+sites the triples, if present, therefore share a site.
+
+\subsection{Pricing a graph of triples}
+
+Suppose triples occur and fix a common site \(h\). Draw an edge
+\(uv\) on \(I_n\setminus\{h\}\) for each triple \(huv\). Let \(t\)
+count the edges. Every omitter of \(h\) covers the graph. We use
+charts as in Section~\ref{sec:charts} first to force short
+covers and then to deal with each possible graph.
+
+\paragraph{Two short vertex covers}
+Test D assigns value 15 to each row containing \(h\) or of size
+at least six. Crooked triples have weight five through \(h\) and
+one elsewhere. For each \(v\ne h\) let \(E_v\) be the intersection
+of all rows avoiding \(h,v\). At least two such rows exist.
+Intersecting the AP traces of the others on one fixed row
+shows that \(E_v\) is empty or an AP. The indicators for nonempty
+AP choices at \(v\) sum to at most one.
+\begin{enumerate}
+\item For distinct \(u,v\) off \(h\), \(u\in E_v\iff v\in E_u\).
+Both say every omitter of \(h\) hits \(uv\), as required by an
+actual triple \(huv\).
+\item A row missing \(h,v\) contains \(E_v\). Any other row has
+empty or AP trace on \(E_v\) by intersection. At a fixed \(v\) the row indicator
+and those of the incompatible AP choices sum to at most one.
+An AP choice activates every hull it contains.
+\item Reflect \(h\) into \([0,\floor{N/2}]\) and take the largest
+minimum as pivot. If the pivot is at least \(\alpha\) and
+\(h,v<\alpha\), some row starts at or above \(\alpha\), missing
+\(h,v\). Thus \(E_v\) contains no smaller site.
+\end{enumerate}
+
+To find the rows of positive gain for positive integral weights
+on crooked triples and row values at most 15, we first count the
+intrinsic triples in each subset \(R\). Their number is
+\[
+ \binom{\card R}3-\sum_{K\subseteq R}
+            \#\{t:\langle t\rangle=K\},
+\]
+where \(t\) here runs over all triples, even genuine ones.
+Positive gain requires fewer than 15 triples missing their hull
+in \(R\). To evaluate the sum, initialize each subset with its
+hull multiplicity. For each site add the value of every subset
+omitting it to the value of that subset enlarged by the site.
+Induction on the processed sites gives the sum.
+
+The D bound is below \(15B\). Thus in a strict family at least two
+rows have value zero, giving two distinct omitters of \(h\) of size
+four or five. Each is a vertex cover, so a matching has \(t\le5\).
+The remaining possibilities are stars with at least two edges
+and graphs with adjacent edges but no common endpoint.
+
+\paragraph{Matching, including a single edge}
+For the matching case give a triple \(T\) rank
+\[
+ \bigl(\max T-\min T,\ \min(\operatorname{mask}(T),
+                         \operatorname{mask}(N-T))\bigr),
+ \qquad \operatorname{mask}(T)=\sum_{i\in T}2^i .
+\]
+Choose an actual triple \(Q\) of least lexicographic rank and
+reflect to the smaller binary index, preserving ranks. Every other
+triple meets \(Q\) once and has at least its rank. In test M give
+each row value \(p\). Assign crooked triples weight \(w\) if they
+meet \(Q\) and zero otherwise, with \((p,w)=(12,4),(4,1)\) or
+\((5,1)\). Set the indicator of \(Q\) to one and include all eligible
+triples. For larger rows combine the three lists rooted at sites
+of \(Q\) from Lemma~\ref{lem:catalogue} and the paragraph following
+it. Positive gain permits at most \(\floor{(p-1)/w}\) triples
+through a given root missing their hull, since each meets \(Q\).
+
+Allow at most five triples and at most one through each site
+outside \(Q\). To record which site of \(Q\) the other triples
+share, use three center indicators summing to at most one.
+For \(i\in Q\), the other triples meeting \(Q\) at \(i\) number
+at most four times its indicator. Those also containing any
+given exterior site number at most the same indicator.
+
+\subsection{Crooked rows through a fixed progression}
+
+For graphs with adjacent edges we need to count crooked rows
+avoiding one or two specified sites. The following bound can
+also use an external witness.
+
+\begin{lemma}\label{teen:support}
+Let \(J\) be an AP of size at least two and \(V\) a forbidden
+set disjoint from \(J\). Consider the class of crooked rows of
+size at least four containing \(J\) and avoiding \(V\). Optionally
+specify an actual row \(F\) outside this class. The class has
+size at most \(b(J,V;F)\), defined below.
+
+List the unions of APs containing \(J\) and avoiding \(V\),
+including \(J\) itself. Partition the crooked unions into classes
+of mutually incompatible sets. For each \(W\) in the list let
+\(k(W)\) count the classes having a representative inside \(W\).
+Put \(L=I_n\setminus(W\cup V)\) and take \(e=2\) for \(\card W=2\),
+\(e=1\) otherwise. Define the bound as the maximum over \(W\) of
+\[
+ k(W)+\floor{\card L/e}.
+\]
+When \(F\) is specified and \(J\subseteq F\), remove the sites of
+\(F\) from \(L\) before evaluating the expression. When \(F\) is
+specified and \(W\cap F=\varnothing\), replace the whole expression
+by \(\min(\card{L\cap F},\floor{\card L/e})\).
+\end{lemma}
+\begin{proof}
+Take \(W\) to be the union of \(J\) and all APs through \(J\) lying
+in rows of the class. By intersection, each site outside \(W\)
+occurs in at most one such row. Every row contained in \(W\) is
+a listed union. Indeed, each of its sites lies in an AP through
+\(J\) in some class member. The intersection of that AP with the
+row is still an AP, since for distinct rows it is the intersection
+of two APs. Thus at most \(k(W)\) rows lie in \(W\). Each other row
+uses at least \(e\) private sites. If \(F\) contains \(J\), its
+intersection with any class member is an AP through \(J\), so
+these private sites lie outside \(F\). If \(F\) misses \(W\), each
+row needs a private site in \(F\).
+\end{proof}
+
+In order of size then binary index, assign crooked unions to
+the first available class, starting a new one if needed. Omit
+\(F\) from the notation in the absence of an external witness.
+
+\subsection{Adjacent edges}
+
+Test B treats stars with at least two edges. All triples then
+share a pair \(ha\) and \(t\ge2\). Either order of the pair works.
+For the remaining graphs, test G chooses \(a\) of maximum degree
+\(d\ge2\), breaking ties by least \(\card{a-h}\). Some edge misses \(a\).
+
+In both tests put \(A=\{h,a\}\). The intersection \(J\) of all
+rows avoiding \(A\) contains every neighbor of \(a\) because those
+rows meet each triple through \(A\). Thus \(\card J\ge2\), and \(J\)
+is an AP as in D. Choose exactly one such AP avoiding \(A\),
+using indicators \(b_J\), and activate each hull it contains.
+Each row avoiding \(A\) contains \(J\). All other rows have empty
+or AP trace on \(J\). Every triple through \(A\) forces its third
+site into \(J\).
+
+Give each priced row value 12. Assign crooked triples weight
+\(w\in\{3,4\}\) through \(h\), \(y\in\{0,4\}\) through \(a\) but
+avoiding \(h\), and zero elsewhere, taking \(y=4\) in B. Price the
+rows through \(h\), genuine rows and, if \(y>0\), rows through \(a\).
+Add genuine rows and eligible triples to the rooted lists of
+larger rows of positive gain.
+
+In G impose the degree restrictions, including the upper bound
+\(d-1\) for vertices nearer to \(h\) than \(a\). We also have
+\[
+ d\le n-3,\qquad 2t\le(n-1)d\le(n-1)\card J,\qquad
+ t\le5d,\qquad t\le4d+4 .
+\]
+Indeed, two distinct rows avoiding \(A\) share at most \(n-3\)
+sites, and the degree sum gives the second inequality. One short
+cover from D gives the third and reduces the last to \(d\ge5\).
+The two short covers meet in \(j\in\{1,2,3,4\}\) sites. Counting
+edges at the intersection and those between the differences
+gives \(t\le jd+(5-j)^2\), which proves the last bound.
+When \(\card J=2\) impose \(t\le n-1\) by the degree sum, using
+\(t\le\binom{n-1}2\) otherwise.
+
+Represent one short cover by indicators \(u_i\) at \(i\ne h\)
+summing to at most five. Every row meets the cover. If the
+cover misses \(a\) it contains \(J\), so \(u_i+u_a\ge1\) for \(i\in J\),
+and \(u_a=1\) when \(\card J\ge6\).
+
+\paragraph{The unpriced rows}
+Let \(Z\) count crooked rows missing \(A\). For \(z_J=b(J,A)\)
+from Lemma~\ref{teen:support}, the tests give \(z_J\le n-2\).
+With \(J_0\) the actual choice, put
+\(\sigma=(z_{J_0}-Z)/(n-2)\in[0,1]\). We account for these
+rows by adding \(12\bigl(\sum_J b_J z_J-(n-2)\sigma\bigr)\)
+to the objective.
+
+To bound \(\sigma\), let \(U\) be the largest union in the lemma
+and put \(x=\card{R\setminus A}\) for an actual priced row \(R\).
+If \(J\subseteq R\), then \(Z\le n-2-x+k(U)\) since \(R\) contains
+no private site of a row counted in \(Z\). If \(R\) misses \(U\),
+then \(Z\le x\) since all contacts are private. For any saving
+\(s_{R,J}\ge0\) from \(z_J\) conditional on \(R,J\) occurring, impose
+\[
+ k x_R+\sum_J s_{R,J} b_J\le k+(n-2)\sigma,\qquad
+ k\ge\max_J s_{R,J}.
+\]
+For \(x_R=0\) this follows from the choice of \(k\). Otherwise
+the actual choice of progression gives the asserted saving.
+
+Only G with \(y=0\) leaves another class unpriced. Add \(12Y\)
+for the \(Y\) crooked rows containing \(a\) but missing \(h\).
+Given an actual triple \(T=huv\) missing \(a\) and optionally
+another actual row \(F\) through \(h\), their number is at most
+\[
+ C(T;F)=\min_{(i,j)=(u,v),(v,u)}
+ \left[b(\{a,i\},\{h\};F)+b(\{a,j\},\{h,i\};F)\right].
+\]
+Indeed, assign each row to its first contact with \(uv\) in
+either order. Take a positive upper bound \(L_0\) on \(C(T)\)
+over all eligible \(T\), at least one of which occurs. With
+variable \(Y/L_0\) impose
+\[
+ Y+k x_T\le L_0,\qquad
+ Y+l(x_T+x_F)\le L_0+l,
+\]
+for \(0\le k\le L_0-C(T)\) and \(0\le l\le L_0-C(T;F)\),
+respectively. The second follows from the unconditional bound
+unless both rows occur.
+
+For each representative up to reflection test all pivots,
+using a site in D, an unordered pair in B and an ordered pair
+in G. In M use all pivots in the span of \(Q\). The table gives
+the number of charts for each test and the integer upper bound
+from D after division by 15.
+\[
+\begin{array}{@{}rrrrrr@{}}
+\toprule
+ n&\mathrm D&\mathrm M&\mathrm B&\mathrm G&
+       \text{D upper}\\\midrule
+13&7&146&42&84&75\\
+14&7&182&49&97&93\\
+15&8&231&56&117&108\\
+16&8&280&64&120&123\\
+17&9&344&72&140&140\\
+18&9&408&81&153&157\\
+19&10&493&90&173&175\\
+\bottomrule
+\end{array}
+\]
+The M, B and G bounds all fall below the price of \(M\) rows.
+Thus a strict family cannot contain a triple.
+
+\subsection{Rows of size at least four}\label{teen:four}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{teen:bound}]
+For \(n=13,14\) give each row value seven and each crooked
+triple unit weight. As in D, test all subsets of size at least
+four for positive gain at the seven pivots up to reflection.
+After division and rounding down, this test (L) gives 82 and
+95 respectively, as required.
+
+For \(15\le n\le19\) suppose a strict family has minimum size
+at least four. We verify the two hypotheses on counts in
+Proposition~\ref{repeat:bound}. Let \(q\) count quartets and
+\(o_h\) count omitters of \(h\) of size four or five. Test Q
+gives crooked triples unit weight, quartets value three and
+other rows value eight. Test W uses the weights and priced
+rows of D without its \(E_v\) indicators. Keep all positive
+gains. In Q take pivots up to reflection. In W take sites
+\(h\) up to reflection and all pivots. The table gives integer
+bounds from \eqref{eq:dual} and the resulting lower bounds for
+\(\card\F\ge M\).
+\[
+\begin{array}{@{}rrrrr@{}}
+\toprule
+ n& 8\card\F-5q\ \text{at most}&15(\card\F-o_h)\ \text{at most}
+ &q\ \text{at least}&o_h\ \text{at least}\\\midrule
+15&641&1253&48&27\\
+16&767&1482&47&27\\
+17&924&1760&43&25\\
+18&1065&2022&42&25\\
+19&1210&2234&42&29\\
+\bottomrule
+\end{array}
+\]
+Thus \(q\ge42\), \(o_h\ge n+7\) for every \(h\), and \(o_h\ge29\)
+at order 19. Proposition~\ref{repeat:bound} excludes this case.
+\end{proof}

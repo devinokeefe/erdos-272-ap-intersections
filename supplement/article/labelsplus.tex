@@ -1,0 +1,138 @@
+\subsection{A joint bound from missing ordinary intervals}\label{large:corner-section}
+
+A site counted by \(\alpha_d\) in \eqref{labels:count} comes from
+an owner at \(d\) or a transfer from touching owners at \(d/2\).
+To bound several pitches \(d\) together, count each ordinary interval
+forced to be absent only once, even if several labels exclude it.
+
+Suppose \(P\ge p>0\) and fix a set of destination pitches
+\(\mathcal D\). Choose a common site \(c\) of the ordinary members,
+with \(2c\le n-1\) by reflection. Put \(X=c+1\) and \(Y=n-c\).
+Each ordinary member occupies a cell
+\[
+ (i,j)\in [0,X)\times[0,Y),\qquad i+j\le n-m,
+ \qquad [i,n-1-j]\text{ in board coordinates}.
+\]
+A cell is \emph{valid} if it has integral coordinates satisfying
+these bounds, and vacant if unoccupied. All invalid cells are
+vacant. The cost of a set of cells is the number of valid cells
+in it. The vacant cells cost at most \(A\), the cost of the
+rectangle minus \(p\). Discard \(c\) if \(A<0\). Let \(t\) be the minimum
+of \(\max(i,j)\) over occupied cells. Then \(0\le t<Y\) and the part
+of \([0,t)^2\) inside the rectangle is vacant, of cost at most \(A\).
+
+Fix \(d\in\mathcal D\) and a candidate label \(x\le c\). For \(x>c\)
+reflect both \(x\) and \(c\), swap \(X,Y\) and transpose the result.
+To test the label, consider two types of AP blocks on the board.
+Maximality of the cores excludes \(x\) as a term or an immediate
+continuation of a block.
+\begin{enumerate}
+\item Take \(K\) consecutive terms of pitch \(d\). For a single owner
+select the two nearest core terms on each side of \(x\) (all if
+fewer). These are at most four consecutive terms, so extend to
+a block of \(K\) within the core.
+\item For even \(d\) also allow \(2K-1\) terms of pitch \(d/2\).
+A transfer supplies \(K\) terms from the touching point into
+each core.
+\end{enumerate}
+In each block write \(l_1,l_2\) for the two nearest terms to the
+left of \(x\) and \(r_1,r_2\) for those to the right, nearest first.
+Use \(-1,n\) respectively for missing terms.
+
+For an occupied cell put \(e=n-1-j\). If \(i\le x\), the interval
+contains the label, so it must satisfy one of
+\[
+ l_1<i\le x,\ e<r_2,
+ \qquad\text{or}\qquad
+ l_2<i\le l_1,\ e<r_1.
+\]
+In the second case replace \(r_1\) by \(r_2\) if both nearest terms
+exist and \(x\) is their midpoint, so \(l_1+r_1=2x\). Indeed, an
+interval containing \(x\) and a core edge can have an AP trace
+only if \(x\) bisects the sole visible edge. A continuation would
+extend the core, and refining two edges would require two extra
+sites. For transfers each edge belongs to an owner, so the same
+test applies.
+
+For \(i>x\) the interval omits the label. It must therefore meet
+both arms of a transfer block and contain the middle term.
+For a single owner the interval must meet the core on the right.
+If \(r_2=n\), require \(i\le r_1\le e\). Otherwise allow the whole
+ray \(r_1+d\N\) starting at \(r_1\). For \(r_1>c\) require \(e\ge r_1\).
+For \(r_1\le c\) take the last ray term \(v\) at most \(c\). The
+interval misses the ray precisely if \(i>v\) and \(e<v+d\).
+
+Let \(V(u)\) count the valid cells in \([0,u)^2\) satisfying these
+conditions for the chosen block. To compute it, use
+inclusion-exclusion. The number of cells in \([0,a)\times[0,b)\)
+with \(i+j\le q\) is
+\[
+ \tau(q+1)-\tau(q+1-a)-\tau(q+1-b)+\tau(q+1-a-b),
+ \qquad \tau(z)=z_+(z_++1)/2.
+\]
+A feasible block requires \(V(t+1)>V(t)\) and \(V(n)-V(t)\ge p\)
+by definition of \(t\). The conditions for cells containing the
+label force the rectangle \([0,x+1)\times[0,g)\) with
+\(g=\min(Y,n-r_2)\) to be vacant. For each \((x,d)\) minimize \(g\)
+over feasible blocks of either type, skipping the pair if none
+exist. For \(g=0\) allow one free unit. For \(g>0\) put one unit of
+profit at the far corner \((x,g-1)\) of the forced rectangle,
+transposing if needed. Count \(x=c\) only once per pitch.
+
+\begin{lemma}\label{large:corners}
+At fixed \(c,t\) let \(U\) be the number of free units. For each
+integer fee \(f\ge0\) put
+\[
+Z_f=\max_W\{1000\,\mathrm{profit}(W)-f\,\mathrm{cost}(W)\},
+\]
+where \(W\) ranges over arrays of initial row segments with
+nonincreasing widths \(Y\ge w_0\ge\cdots\ge w_{X-1}\ge0\),
+subject to
+\[
+ i<t\ \Longrightarrow\ w_i\ge t,\qquad
+ i\ge t\ \Longrightarrow\ w_i\le t,\qquad w_{X-1}\le t.
+\]
+Then \(\sum_{d\in\mathcal D}\alpha_d\) is at most the maximum over
+the retained \(c,t\) of \(U+\floor{\min_f (Z_f+fA)/1000}\), for any
+nonempty finite choice of fees at each \(c,t\).
+\end{lemma}
+
+\begin{proof}
+The largest set of vacant cells closed under decreasing either
+coordinate contains the clipped square \([0,t)^2\) and excludes
+\((\min(t,X-1),t)\), which dominates an occupied cell. Its widths
+therefore satisfy the restrictions and its cost is at most \(A\).
+It contains the forced rectangle of every actual label, so its
+profit counts every such label without a free unit. Applying the
+definition of \(Z_f\) to this set for every fee gives the bound.
+\end{proof}
+
+Compute the maximum by successive rows, starting at zero. For
+each allowed width add the contribution of the initial segment
+to the largest previous total at that width or greater. A single
+fee suffices if it gives the required upper bound. An optimal
+array at \(f\) also gives an affine lower bound on \(Z_{f'}+f'A\)
+of slope \(A-\mathrm{cost}(W)\), exact at \(f\). Thus the sign of
+the slope determines which fees could improve the bound.
+
+We use fees from 0 to 1500 in multiples of 100 at level 2 and
+of 25 at levels 3 and 4. Levels 2 and 3 take \(d\ge\max(5,K)\)
+and level 4 takes \(d\ge4\), always through \(D\). On the remaining
+pitches use the individual level zero bounds of
+Proposition~\ref{labels:bound}. Use divisor cutoff 10 for the
+excess and allow \(\floor{D/2}\) removals. For
+\(n=65\), \(m=5\), \(K=4\), \(p=733\), the level 3 bound for destinations
+\(5\) through \(21\) is \(208\).
+
+Suppose at least \(e\) additional valid cells represent vacant
+intervals through the pivot contained in ordinary members. Each
+such cell dominates an occupied cell, so lies outside the
+downward closed set. We can therefore replace \(A\) by \(A-e\) in
+the square test and the cost inequality. Keep \(p\) in the
+individual block tests. At lower pitches we may also bound
+\(\alpha_d\) by \(E_2,E_3\) of Section~\ref{labels:locations} with
+\(p+e\) in place of \(p\), retaining the midpoint allowance at \(E_2\).
+Each good extra interval sees enough core terms, and restricting
+the containing member's trace to that interval gives an AP
+when nonempty. The cut arguments still require \(p\), since a
+vacant interval can miss a row.

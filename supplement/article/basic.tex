@@ -1,0 +1,216 @@
+\section{Construction and common-point bound}\label{sec:basic}
+
+\subsection{Szab\'o's construction}
+Following Szab\'o \cite[Section~5]{Szabo}, translate a middle site
+to zero and put \(q=\floor{N/4}\). The singleton
+\(\{0\}\) and the pairs and triples containing zero give
+\[
+ 1+N+\binom N2=1+\binom n2 \quad\text{sets}.
+\]
+For each \(1\le d\le q\), exchange two triples for three APs
+as in the following diagram. A dot marks a site in the set.
+\[
+\begin{array}{@{}lccccc@{}}
+\toprule
+ &-2d&-d&0&d&2d\\\midrule
+\text{Remove}&\bullet&&\bullet&\bullet&\\
+ &&\bullet&\bullet&&\bullet\\\midrule
+\text{Insert}&\bullet&\bullet&\bullet&\bullet&\\
+ &&\bullet&\bullet&\bullet&\bullet\\
+ &\bullet&\bullet&\bullet&\bullet&\bullet\\
+\bottomrule
+\end{array}
+\]
+All five sites lie on the board since \(2d\le\floor{N/2}\).
+The two triples removed are precisely the crooked triples through
+zero on these sites. The gcd of the absolute values of their two
+nonzero sites recovers \(d\), so no triple is removed twice.
+
+The new APs are distinct. Any two meet in an AP, since they
+contain zero and each is an interval in a residue class. A
+surviving triple can meet a new AP in three sites only if it is
+an AP triple on the five indicated sites. All other intersections
+with surviving sets are singletons or pairs. The resulting
+family is therefore legal. Each exchange gains one row, giving
+\(B(n)\) rows in all.
+
+\subsection{Available progressions}
+A \emph{pivot} is an integer that belongs to the real interval
+\([\min R,\max R]\) for every row \(R\). We call this interval
+the \emph{span} of \(R\). A row may span a pivot without
+containing it. On a line of \(L\) sites put
+\[
+ S(L,k)=\sum_{j=k}^L\min(j,L+1-j).
+\]
+Empty sums are zero throughout. Write \(x_+=\max(x,0)\).
+
+\begin{lemma}[Interval counts]\label{lem:stock}
+Every nonempty legal family of nonempty rows has a pivot.
+For integers \(d\ge1\) and \(k\ge2\),
+the number of genuine rows of pitch \(d\) and length at least \(k\)
+is at most \(S(\ceil{n/d},k)\). In particular, if \(m\ge2\),
+\[
+ G\le \sum_{d=1}^{\floor{N/(m-1)}} S(\ceil{n/d},m),\qquad
+ P\le S(n,m).
+\]
+\end{lemma}
+\begin{proof}
+Since the spans meet pairwise, the greatest left endpoint lies
+in every span. The rows of pitch \(d\) lie in one residue class
+modulo \(d\), again by pairwise intersection. In units of \(d\)
+they are intervals on a line of at most \(\ceil{n/d}\) sites.
+The same endpoint argument gives a site common to all these intervals.
+
+On a line of \(L\) sites, an interval of length \(j\) through a
+fixed site has at most \(j\) positions relative to that site and at
+most \(L+1-j\) possible starts. Summing over \(j\ge k\) gives
+the stated bound. If \(m\ge2\), each pitch that occurs satisfies
+\((m-1)d\le N\). Summing over these pitches bounds \(G\), and
+taking \(d=1\) bounds \(P\).
+\end{proof}
+
+A middle site attains all the interval counts simultaneously on
+one line. In particular \(S(L,1)=\floor{(L+1)^2/4}\).
+For \(m\ge2\), the inequalities \(\ceil{n/d}+1\le n/d+2\)
+and \(\sum_{d=1}^N d^{-2}\le\pi^2/6\) give
+\(G\le(\pi^2/24)n^2+O(n\log n)\). The finite estimates below
+use the exact sum in Lemma~\ref{lem:stock}.
+
+We use two further counts. Write
+\(\tau(z)=\binom{z_++1}2\). For nonnegative integers \(A,D\)
+and an integer \(k\), let \(R(A,D;k)\) count pairs of integers
+\(0\le i<A,\ 0\le j<D\) with \(1+i+j\ge k\).
+Inclusion--exclusion on the complementary triangle gives
+\[
+ R(A,D;k)=AD-\tau(k-1)+\tau(k-1-A)+\tau(k-1-D)-\tau(k-1-A-D).
+\]
+The number of non-AP triples on \(j\ge0\) consecutive sites is
+\(D_3(j)=\binom j3-\floor{(j-1)^2/4}\), by summing \(j-2d\)
+over the possible pitches \(d\) of an AP triple.
+
+\subsection{Private subsets}
+The \emph{AP hull} \(\langle A\rangle\) of a finite set \(A\)
+of at least two integers fills the interval between its extremes
+at pitch \(\gcd\{x-\min A:x\in A\}\). Every AP containing \(A\)
+contains its hull, since its pitch divides this gcd. A singleton
+is its own hull. Nonempty intersections of APs are APs, as each
+AP is an interval in a residue class.
+
+A triple \(A\subseteq R\) is \emph{intrinsic} to \(R\) if
+\(\langle A\rangle\not\subseteq R\). This condition depends
+only on \(R\). Privacy depends on the whole family.
+The next lemma expresses Yang's private-pair argument
+\cite[Lemma~5.1 and Theorem~5.2]{Yang} in terms of AP hulls.
+See also Kohlmeyer and Kruer \cite[Lemmas~2.2 and~2.3]{KK}.
+
+\begin{lemma}[Private triples]\label{lem:private}
+If \(A\subseteq R\in\F\) is nonempty and
+\(\langle A\rangle\not\subseteq R\), then \(R\) is the only
+row containing \(A\). In particular all triples of this type in
+different rows are distinct. For any crooked row \(R\) and
+\(h\in R\) there exist distinct \(x,y\in R\setminus\{h\}\)
+for which \(A=\{h,x,y\}\) has this property.
+\end{lemma}
+\begin{proof}
+A second row containing \(A\) would intersect \(R\) in an AP
+containing \(\langle A\rangle\), contrary to the hypothesis.
+For the last assertion, translate \(h\) to zero and choose
+\(x\in R\setminus\{0\}\) of least absolute value. Reflect if
+necessary so that \(x>0\).
+Let \(J\) be the longest run of consecutive multiples of \(x\)
+in \(R\) containing \(0,x\). Since \(R\) is crooked, choose
+\(y\in R\setminus J\).
+If \(x\nmid y\), the hull of \(\{0,x,y\}\) contains
+\(\gcd(x,|y|)\), a positive integer smaller than \(x\) and
+hence absent from \(R\). If \(x\mid y\), the hull contains a
+missing multiple of \(x\) between \(J\) and \(y\), by the
+maximality of \(J\).
+\end{proof}
+
+\subsection{Families through one point}
+For \(h\in I_n\), call a pair
+\(\{x,y\}\subseteq I_n\setminus\{h\}\) \emph{active} at \(h\)
+if some row contains \(\langle\{h,x,y\}\rangle\). By
+Lemma~\ref{lem:private}, the triple \(\{h,x,y\}\) of an active
+pair is intrinsic to no row of \(\F\).
+
+We give the point-dependent bound from Yang's proof
+\cite[Proposition~3.1 and Theorem~5.3]{Yang}, also stated by
+Wu \cite[Proposition~2.1]{Wu}.
+
+\begin{lemma}[Common point]\label{lem:common}
+For each \(h\) the number of rows through \(h\) is at most
+\[
+  1+\binom n2+\left\lfloor\frac{\min(h,N-h)}{2}\right\rfloor
+  \le B(n).
+\]
+\end{lemma}
+\begin{proof}
+Restrict to the rows through \(h\) and translate \(h\) to zero.
+Call a pair of nonzero sites \(\{x,y\}\) \emph{bad} if
+\(\{0,x,y\}\) is crooked. There are \(1+\binom n2\) possible
+singletons, pairs and triples through zero, of which the bad
+pairs account for all the crooked triples.
+By Lemma~\ref{lem:private}, each crooked row, of whatever size,
+uses a distinct inactive bad pair. Thus, after counting all
+crooked rows and the genuine rows of size at most three, the
+shortfall from \(1+\binom n2\) is at least the number of active bad
+pairs. It remains to bound the excess of the longer genuine
+rows over the active bad pairs.
+
+At each pitch \(d\ge1\) take all cells \((i,j)\) with
+integers \(i,j\ge0\) for which the window
+\(d[-i,j]=\{td:-i\le t\le j,\ t\in\Z\}\) lies in some row. Include \((0,0)\) by convention. The set of
+cells is closed under decreasing either coordinate. Let
+\(a\) and \(b\) be the largest indices with \((a,0)\) and
+\((0,b)\) present, respectively. Put
+\[
+ T(v)=\sum_{1\le i\le j\le v}[\gcd(i,j)=1],\qquad
+ U(a,b)=\sum_{i=1}^a\sum_{j=1}^b[\gcd(i,j)=1].
+\]
+Brackets denote indicators. Count each active bad pair
+\(\{x,y\}\) at its unique pitch \(d=\gcd(|x|,|y|)\).
+Its hull with zero is then one of the windows. Every genuine row
+of size at least four is also a window at its own pitch.
+
+On an axis of length \(v\), the number of windows of length at
+least four minus the number of active bad pairs on that side
+is \(v-T(v)\). Indeed, for outer index \(j\ge3\) there is one
+long window and one bad pair for each coprime inner index.
+The terms for \(j=1,2\) cancel separately. In the interior,
+\((1,1)\) contributes neither a long window nor a bad pair.
+Every other cell contributes one long window and, if its indices
+are coprime, one active bad pair. Thus no interior cell makes
+a negative contribution. Filling out the rectangle gives an
+upper bound, with interior contribution \(ab-U(a,b)\).
+The excess at \(d\) is consequently at most \(-E(a,b)\), where
+\begin{equation}\label{eq:surplus}
+ E(a,b)=T(a)+T(b)+U(a,b)-a-b-ab .
+\end{equation}
+
+Bounding the excess by one is the key step in Yang's interval
+inequality \cite[Lemma~3.3]{Yang}. For a proof without computation
+and a characterization of equality, see Albayrak
+\cite[Theorem~1.1]{AStairs}. Here we use a short estimate.
+At most \(ab/p^2\) pairs have both coordinates divisible by a
+given prime \(p\), so
+\[
+ U(a,b)\ge \tfrac{54}{100}ab,\qquad
+ \sum_{p\ \text{prime}}\frac{1}{p^2}
+ \le\sum_{\substack{p\le120\\p\ \text{prime}}}\frac{1}{p^2}
+      +\int_{120}^\infty\frac{dx}{x^2}
+ <\tfrac{46}{100}.
+\]
+Since \(T(v)\ge U(v,v)/2\) and \(ab\le(a+b)^2/4\), we obtain
+\[
+ E(a,b)\ge \tfrac{27}{100}(a+b)^2-ab-(a+b)
+          \ge (a+b)^2/50-(a+b).
+\]
+We evaluate the finite prime sum and \eqref{eq:surplus} by exact
+arithmetic, testing all \(1275\) nonnegative integer pairs with
+\(a+b<50\). The only negative values are \(-1\) at
+\((2,2),(4,4),(6,6)\). A positive excess is
+therefore at most one. It requires both axes to have length at
+least two, so \(2d\le\min(h,N-h)\). Summing over these pitches
+gives the bound.
+\end{proof}

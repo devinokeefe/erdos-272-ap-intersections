@@ -1,0 +1,22 @@
+Version 1, 14 December 2026
+A sharp bound for families with arithmetic progression intersections
+Devin O’Keefe, Independent Researcher
+
+The author licenses the original text and data of this preprint and
+supplement under Creative Commons Attribution 4.0 International
+(CC BY 4.0). This includes the LaTeX sources and their typeset text,
+the written guides, the inventory, the table of bands and the compressed
+certificates, to the extent that rights apply.
+
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+When reusing these materials, credit the author, identify the work,
+give the source and licence link, retain the applicable notices and
+indicate any changes.
+
+The original Python and Rust software in this distribution, including
+the scripts in the root directory and the article builder, is distributed
+under the MIT License in check/LICENSE. Third-party works cited or
+linked in these files are outside these grants. Embedded fonts retain
+their own licences.

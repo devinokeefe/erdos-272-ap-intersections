@@ -1,0 +1,737 @@
+\section{Rows one deletion from a progression}\label{sec:labels}
+
+Take a legal family of minimum row size at least \(m\ge4\), with
+at least \(p\) ordinary rows and at least \(g\) genuine rows of
+nonunit pitch. Each site must have an omitter of size at most
+\(s\). The omitters may come from a single larger legal family on
+the same board, with no size restriction on the added rows.
+
+Select crooked rows with \(\delta=1\) and size at least
+\(k\ge\max(m,5)\). Write \(J_k\) for their number. Put \(K=k-1\) and
+\(D=\floor{(n-1)/(K-1)}\). In each selected row fix a longest AP,
+its \emph{core}. Call the remaining site the \emph{label}, the
+row its \emph{owner} and the residue class of the core modulo
+its pitch the \emph{source}. Each core has at least \(K\) sites
+and pitch at most \(D\). The ordinary and nonunit counts still
+refer to the whole original family.
+
+\paragraph{Counting labels and repetitions}
+We count distinct labels at each pitch, then bound the remaining
+multiplicity. Set aside at most one row per even pitch as specified
+below. At pitch \(d\) let \(M_d\) count the remaining rows and \(a_d\)
+their distinct labels. Two owners of a label on the same source
+\emph{touch} if their cores share exactly one site. Together the
+cores form a run long enough to test the label at twice the
+pitch. Transfer one unit per label with touching owners to
+pitch \(2d\) unless a remaining row there has that label.
+Let \(b_d\) count these transfers, possible only if \(2(K-1)d\le n-1\).
+Put
+\[
+  \alpha_d=a_d+[2\mid d]b_{d/2},\qquad \beta_d=M_d-a_d-b_d .
+\]
+Then \(\alpha_d\) counts distinct sites at the destination pitch,
+and \(\beta_d\) is the \emph{excess} left at the source pitch.
+The transfers cancel on summation, giving
+\begin{equation}\label{labels:count}
+  J_k\le\floor{D/2}+\sum_{d=1}^D\alpha_d+\sum_{d=1}^D\beta_d .
+\end{equation}
+We may maximize the sums separately and reuse witnesses from
+the full family in both estimates.
+
+\subsection{Where labels occur}\label{labels:locations}
+
+Take any common site \(c\) of the ordinary rows as pivot, choosing
+it arbitrarily if there are none. Put \(X=c+1\), \(Y=n-c\). At pitch
+\(d\) consider ordinary rows \([a,b]\) of length at least \(L=\max(m,2d)\).
+The count by length in Lemma~\ref{lem:stock} gives at least
+\(q=p-S(n,m)+S(n,L)\) such rows. Call \(x>c\) a \emph{cut} if some
+integer \(R\) makes every such row satisfy
+\[
+ b<x\ \Longrightarrow\ a\le R,\qquad
+ b\ge x\ \Longrightarrow\ a>R-d .
+\]
+Define left cuts by reflection. Let \(h\) be the first integer
+\(j\in[1,n]\) failing
+\[
+  q\le dj+\floor{(n+1-j)^2/4},
+\]
+taking \(n\) if none fails. We will bound \(\alpha_d\) by \(h\).
+At \(h=n\) we may ignore the cut condition.
+
+An ordinary row containing a label and at least two core terms
+must see just one edge (two consecutive terms), bisected by the
+label. Indeed, a continuation would extend the core, and refining
+the grid requires an extra site in each visible gap.
+
+Suppose \(x>c\) is a label other than such a midpoint, with core
+span \([A,R]\). For \(x\ge A+d\) the cut conditions hold with this
+\(R\). An interval with \(b<x\) must hit the core, while \(b\ge x\)
+and \(a\le R-d\) would force two core terms by length. For \(x<A+d\)
+every interval ends at or above \(\min(x,A)\) but below \(A+d\),
+since \(a\le c<x\) and \(R-d\ge A+d\). If \(x\le A\) all intervals
+contain \(x\), giving a cut. Otherwise there are at most \(d\)
+possible ends. Counting choices of the two endpoints gives
+\(q\le d(n+1-d)\), hence \(h=n\). Reflect for left labels.
+
+For a midpoint \(x\) write \(d=2w\). If the core contains \(x+3w\),
+no ordinary row contains \([x,x+3w]\). Its trace would include
+\(x,x+w,x+3w\) but miss \(x+2w\). Reflect for \(x-3w\). A midpoint
+\(x>c\) that is not a cut must bisect the first edge, since
+otherwise \(R=x-w\) works by the left exclusion and length \(4w\).
+Midpoint owners agree modulo \(w\) by intersection. For two right
+noncuts \(x<y\), every interval ends at or above \(y-w\ge x\),
+making \(x\) a cut. Two at the same site would share three core
+terms and the midpoint, violating legality. Reflect for left
+noncuts.
+
+For opposite noncuts \(x<c<y\), intersection gives \(y-x\le2w\).
+Intervals with \(a\le x\) have \(b<y+3w\le x+5w\), while \(a>x\)
+gives \(b\ge x+4w\), making \(x\) a left cut. Thus at most one
+midpoint owner per even pitch needs to be set aside.
+
+All sites counted by \(\alpha_d\) are therefore cuts or the pivot
+whenever \(h<n\). A cut at \(d/2\) remains a cut at \(d\) with the
+same pivot, since the interval conditions weaken. A trivial bound
+at \(d/2\) remains trivial at \(d\) by the test for \(h\). For
+nonmidpoints this bound was \(q\le d(n+1-d)\).
+
+\paragraph{Number and location of cuts}
+Delete any \(j\) cuts by identifying each with its neighbor toward
+the pivot. Each step loses at most \(d\) intervals. Indeed, group
+intervals by right endpoint into columns. Across a pending right
+cut, a start in an earlier column exceeds a start in a later one
+by at most \(d-1\). This persists under compression, which keeps
+the sides separate and maps starts monotonically with increments
+at most one. Thus the common starts of two merging columns, which
+alone cause losses, have span at most \(d-1\). Reflect for left cuts.
+The pivot survives, so the endpoint count on the shorter board
+gives the displayed test for \(j\). There are at most \(h-1\) cuts,
+whence \(a_d\le\alpha_d\le h\).
+
+Any \(a\) cuts lie in at most four segments of total width at
+most \(2(h-1)-a\), where width counts sites. For \(h=n\) this holds
+for any \(a\le n-1\) nonpivot sites. Otherwise let \(\ell,r\) count
+the chosen left and right cuts. Then \(q>d(n+1-d)\) and
+\(h-1<n+1-2d\). Delete the left cuts,
+leaving \(X'=X-\ell\). We have \(X'>d\), since otherwise
+\(d\ell+X'Y\le d(n+1-d)\). Split the \(Y\) columns at the right
+cuts, starting a block at each. Let \(B_0\) be the largest width.
+At each boundary record the largest preceding compressed start,
+using \(d-1\) as a minimum even for an empty prefix. Use \(d-1\) and
+\(X'-1\) at the ends. In a block with boundary values \(u,v\) all
+starts lie in \((u-d,v]\). Summing and telescoping the differences
+of successive boundary values gives, for \(0\le j\le Y-B_0\),
+\[
+ q\le d\ell+dY+B_0(X'-d)
+   \le d(\ell+j)+(Y-j)X'
+   \le d(\ell+j)+\floor{(n+1-\ell-j)^2/4}.
+\]
+Thus \(\ell+Y-B_0\le h-1\). Each right cut lies between \(c+1\) and
+the first column of the largest block inclusive, or beyond its
+last column. These two segments have total width \(Y-B_0\).
+Reflecting and adding the widths gives the claimed bound.
+
+\paragraph{Exterior bound}
+The trims of an interval are the numbers of board sites to its
+left and right. Set \(A(a,b,u)=\#\{0\le i<a,\ 0\le j<b,\ i+j\le u\}\).
+At threshold \(t=2\) or \(3\), call an ordinary row good if its length
+is at least \(\max(m,td)\) and neither trim exceeds \((K-t)d\).
+It sees at least \(t\) terms of every core of pitch \(d\), by length
+when inside the core span and by the trim bounds otherwise. Put
+\[
+ \begin{aligned}
+ a&=\min(X,1+(K-t)d), & b&=\min(Y,1+(K-t)d),\\
+ Q&=n-\max(m,td), & u&=p-A(X,Y,n-m)+A(a,b,Q).
+ \end{aligned}
+\]
+Of the \(A(X,Y,n-m)\) possible ordinary rows through the pivot,
+\(A(a,b,Q)\) are good. Thus at least \(u\) actual rows are good.
+For \(u\le0\) allow \(n\) exterior sites. Otherwise, if the union of
+the good rows has trims \(i,j\), then \(A(a-i,b-j,Q-i-j)\ge u\).
+Maximize \(i+j\) over feasible \(0\le i<a,0\le j<b\). The largest
+allowance over all pivots with \(X\le Y\) suffices by reflection.
+Call it \(E_t\). For a fixed trim sum balance the remaining sides
+as closely as possible. When they differ by at least two, moving
+one unit to the shorter gains at least as many cells as it loses.
+
+A transfer to \(d\) uses two touching cores of pitch \(d/2\) spanning
+at least \(2K-1\) consecutive terms. At threshold two a good interval
+sees at least three of these. It cannot contain the label, since
+it sees three terms on one arm or two distinct edges that the label
+would have to bisect. At the destination pitch only midpoints
+escape the threshold-two exclusion, and none escape threshold
+three. Midpoints lie in at most two classes modulo \(d\), at least
+half a pitch from either end, giving at most \(2\floor{(n-1)/d}\)
+sites. Hence
+\[
+ \alpha_d\le \min\{h,E_2+[2\mid d]\,2\floor{(n-1)/d}, E_3\}.
+\]
+
+For even \(d=2w\) refine the threshold-two count. A midpoint
+\(x\) in the union with \(w\le x<n-w\) must leave at least \(u\)
+possible good intervals within the trims. Exclude intervals
+containing \([x,x+3w]\) if \(x<(2K-3)w\), and those containing
+\([x-3w,x]\) if \(x\ge n-(2K-3)w\). The midpoint edge cannot be
+last in the first case or first in the second. Add to \(i+j\) the
+largest number of admissible midpoints in one residue modulo \(w\).
+Maximizing over trims and pivots also bounds \(\alpha_d\).
+
+For each left trim find the largest feasible right trim, first
+without a midpoint condition and then for each candidate. Increasing
+the left trim by one removes a row of cells. Restore columns until
+the count suffices, using that forbidden cells form an initial
+segment in each row and column. Within each residue the resulting
+bounds in decreasing order give the largest right trim allowing
+one candidate, two candidates, and so on.
+
+\paragraph{A forced nonunit residue}
+A high nonunit count can force many rows at a given pitch.
+At each \(e\in\{2,3,5\}\) put
+\[
+ H=\ceil{n/e},\quad
+ \Delta=\sum_{j=2}^{\floor{(n-1)/(m-1)}} S(\ceil{n/j},m)-g,
+ \qquad p_e=S(H,m)-\Delta .
+\]
+Here \(\Delta\) bounds the total deficit from the individual pitch
+bounds. All genuine rows of a pitch share a residue line. If
+\(p_e>0\), at least \(p_e\) intervals of pitch \(e\) must fit on a
+line of length \(H\) or \(\floor{n/e}\). For labels counted by
+\(\alpha_d\) on this line, consider \(f=d\) and, for even \(d\), also
+\(f=d/2\). Put \(j=e/\gcd(e,f)\) and \(v=f/\gcd(e,f)\).
+
+When the infinite lattices meet, exactly one in every block of
+\(j\) consecutive core terms lies on the line. The projection has
+pitch \(v\) in line coordinates and at least \(\floor{K/j}\) terms.
+If this is below two for any source pitch, take no restriction from \(e\).
+Otherwise, for each \(f\) evaluate \(E_2\) with
+\((n,p,K,d)\) replaced by \((L,p_e,\floor{K/j},v)\) and \(m\) unchanged.
+Maximize over the feasible line lengths \(L\) separately for each
+\(f\) and add the resulting bounds.
+For intersecting lattices, any label on the line outside this
+allowance occurs in a trace with consecutive projected terms.
+It lies on their lattice only if \(j>1\), since \(j=1\) would extend
+the core. Otherwise it bisects a gap, requiring even \(v\). Either
+way the row lies in one class modulo \(f/\gcd(f,2)\), hence modulo
+\(d/\gcd(d,4)\). By intersection the latter class is common to all
+such rows. If some source pitch gives \(j>1\) or even \(v\), allow
+one class modulo \(t=\operatorname{lcm}(e,d/\gcd(d,4))\) on the line.
+
+Disjoint lattices require \(j<e\). The label then belongs to all
+genuine rows of pitch \(e\). Whenever \(j<e\) is possible, contract
+their common interval to one site. This gives a single allowance
+over both source pitches of at most
+\[
+ 1+\max\{a:0\le a<H,\ S(H-a,\max(1,m-a))\ge p_e\}
+\]
+such sites. Let \(E\) be the sum of the exterior and common-site
+allowances.
+
+Cover \(a\) nonpivot labels by at most four disjoint segments of
+total width \(x\),
+with \(x\le2(h-1)-a\) as above. At least
+\(u=\max(0,\ceil{(x-4(e-1))/e})\) sites in the segments lie on the
+line. For exactly \(u\) such sites the exceptional class, when
+allowed, accounts for at most
+\[
+  v_0=4+\min\{\floor{(x-4)/t},\floor{(u-4)/(t/e)}\}
+\]
+of them, by summing ceilings over the four segments on the board
+and on the line. More hits give at least the same loss since
+\(u-v_0\) is nondecreasing in \(u\). Put \(v_0=0\) without an exceptional
+class. Thus
+\[
+   a\le x-(u-v_0-E)_+ .
+\]
+The right side is nondecreasing in \(x\), since \(u\) grows by at
+most one per step and \(v_0\) never decreases. Substitute
+\(x=2(h-1)-a\) and allow one pivot plus the largest \(a\le h-1\)
+passing the test. Minimize over the bounds on \(\alpha_d\).
+
+\subsection{Counting owners on a residue line}\label{labels:packing}
+
+At pitch \(d\) we bound multiplicities by packing cores on each
+source. Let \(T_i\) be the length of residue line \(i\) and put
+\[
+ T=\ceil{n/d},\quad \rho_i=\floor{(T_i-1)/(K-1)},\quad
+ \rho=\floor{(T-1)/(K-1)},\quad \pi=\floor{T/(K-1)} .
+\]
+On a fixed source use line indices starting at zero. An
+\emph{internal} label lies on the source, separated from its core
+by a missing site. An intersection containing a core edge cannot
+contain that label, since the hull would fill the gap. Thus its
+owners share no core edge, even with other cores on the line
+containing the label. For an \emph{external} label, off the source,
+owners can share only the edge it bisects. At most two share it,
+since extensions on the same side give three common terms.
+In either case, for fixed source and label the core starts and
+ends have the same strict order. At most two cores cover a site,
+as each extends at least two steps on some side.
+
+Let \(\epsilon\) indicate that \(d\) is even and some \(T_i\ge K\) is
+divisible by \(K-1\). Define
+\[
+ C_*=\epsilon+\sum_i\rho_i,\qquad
+ C=\min\{C_*,2s,s+\epsilon+\sum_i\floor{\rho_i/2}\}.
+\]
+Each label has at most \(C\) owners. Counting disjoint core edges
+gives at most \(\rho_i\) owners on line \(i\). Only the source of an edge the
+label bisects can repeat an edge, raising this bound only in the
+stated divisibility case. An omitter of the label with \(j_i\) sites
+on the line meets at most \(2j_i\) owners there. Sum over the lines
+for the second bound. For the third use
+\(\min(\rho_i,2j_i)\le j_i+\floor{\rho_i/2}\) and allow one repeated
+edge.
+
+\paragraph{Packing on one source}
+For \(a>0\) external labels on one source we claim at most
+\(2(a-1)+\floor{T_i/(K-1)}\) owners. Cores of different labels
+meet. If all cores meet pairwise they share a site, giving at
+most two owners per label. Otherwise two disjoint cores have
+the same label. The cores of every other label contain the
+bridge joining their facing ends. Another label can repeat only
+at the midpoint of a single-edge bridge. In either case the
+claim follows from the single-label bound, since no label
+repeats when the displayed floor is one.
+
+For \(b\) internal labels we claim at most \(2b+\rho_i\) owners.
+First count right labels, those above their cores. Let \(x\) be
+the largest right label with at least three such owners, if any,
+and let \(I_1,\ldots,I_j\) be its cores in order. Every smaller
+right label \(y\) satisfies \(y\ge\min I_j\ge\max I_{j-1}\) by
+intersection with the last owner. If \(y>\max I_2\), its cores all
+meet \(I_1,I_2\) and contain \(\max I_1\), so at most two occur.
+Thus a second label with three or more owners requires \(j=3\)
+and \(y=\max I_2=\min I_3\). Its core edges avoid those of
+\(I_2,I_3\), limiting it to \(\rho_i-2\) owners.
+
+Call the smaller label principal and the larger secondary.
+A sole label with at least three owners is principal. If a
+principal label exists, the excess over twice the number of right
+labels is at most \(\rho_i-2\). Reflect for left labels.
+
+Every right label is at least every left label, since otherwise
+the owners would be disjoint. Thus at most one label is counted
+twice. Without a principal label, duplication requires \(\rho_i\ge2\).
+With just one, the preceding bound leaves two units for duplication.
+Coincident principal labels have combined multiplicity at most
+\(\rho_i\), allowing both secondary excesses and duplication.
+
+Distinct principal labels preclude a secondary. Indeed, in the
+case \(I_1,I_2,I_3,y\) above, any left owner labeled below \(y\) must
+reach \(y\) to meet the last right owner. Its core cannot start above
+\(y\), for then all \(y\)-cores would contain the left label.
+Thus its core contains \(y\), excluding three owners of the same
+left label below \(y\).
+
+For the two distinct principal labels mark the cores containing
+the opposite label. These share no edge with any opposite core.
+Every unmarked core meets all opposite unmarked cores. If each
+group had at least three unmarked cores, a disjoint pair in one
+would force the others through its bridge, making them share an
+edge. Removing at most two cores therefore leaves disjoint edges.
+The principal counts total at most \(\rho_i+2\), proving the internal
+bound. The same argument bounds the sum, over labels and orientations,
+of the excess above three owners by \((\rho_i-3)_+\).
+
+With both kinds of labels the bound is \(2(a+b)+\rho_i\).
+The separate estimates suffice unless an external label \(z\) and
+an internal label \(x\) each have at least three owners. The bridge
+argument permits only one such \(z\). Every \(z\)-core missing \(x\)
+meets all \(x\)-cores, so it contains the bridge between the extreme
+\(x\)-cores, including the second core. At most one such \(z\)-core
+exists and at most two contain \(x\). Thus there are exactly three.
+The core missing \(x\) precludes \(x\)-cores on opposite sides of \(x\).
+For a right \(x\) it is the first \(z\)-core, so all such right labels
+lie in the last two \(z\)-cores. These share at most two consecutive
+sites, whereas two right labels with three owners each differ
+by at least \(K+1\). Reflect for left labels.
+
+If a right \(x\) and a left \(y\) each have at least three owners,
+then \(y<x\) and some \(z\)-core contains both. It shares no edge
+with either group, so all \(x\)-cores end at or before \(y\) and
+all \(y\)-cores start at or after \(x\). Choosing a core of each kind
+missing the opposite label gives disjoint rows. Thus only one
+internal label can have multiplicity at least three. Its cores
+pack edge-disjointly with a \(z\)-core through it, proving the bound.
+
+\paragraph{Combining residue classes}
+Each row uses one or two residues modulo \(d\), and these residue
+sets meet pairwise. They share a class (a star) or form a triangle.
+In a triangle all labels are external. Direct each row from its
+source to the class of its label. A target receiving from two
+sources has only one incoming label, since owners from different
+sources must meet. Such targets are fewer than the active sources
+unless all six directions occur, when the counts agree. Summing
+the external bounds gives
+\begin{equation}\label{labels:twice}
+ M_d\le 2a_d+C_* .
+\end{equation}
+Indeed, each target receiving from two sources duplicates one
+label in the separate counts, but each active source contributes
+a subtraction of two. A strict inequality between the counts thus
+saves at least two units, absorbing all but one of the three
+possible increases from \(\rho_i\) to \(\floor{T_i/(K-1)}\).
+With six directions each source has two outgoing labels, and each
+outgoing core contains its source's incoming site by intersection
+with the third source. No increase is then needed, since each
+label has at most two owners on that source. For \(\rho_i=1\)
+repetition forces two cores of length \(K\) spanning the line
+with only its middle edge in common, so only one label repeats.
+
+In a star call the common class the center. Rows from other
+sources are incoming, and rows from the center with external
+labels are outgoing. With at most one incoming label use the mixed
+bound at the center and the single-label bound elsewhere.
+Several incoming labels must come from one source. Every internal
+row contains them all. Only the extreme incoming labels can also
+be internal labels, with at most two internal owners each, or
+one each for more than two incoming labels. Other internal
+labels have at most one owner.
+
+The subtraction of two in the incoming bound pays for two
+internal owners of incoming labels. If at most two occur, remove
+them and use the mixed bound. Otherwise the central \(\rho_i\)
+is at least two and covers the rest unless there are outgoing
+rows. In that case the external bound on outgoing rows saves
+two units.
+
+With several incoming labels at most one external bound can need
+the increase by one. Two lines needing it would have lengths
+divisible by \(K-1\), hence equal since they differ by at most one.
+For \(\rho_i\ge2\) an increase requires a label with at least three
+owners. For \(\rho_i=1\) the middle-edge observation rules out an
+increase on the line with several incoming labels. Distinct
+external labels on different sources cannot both have at least
+three owners, since we could choose cores missing the opposite
+label. This proves \eqref{labels:twice}.
+
+\subsection{Multiplicities and doubling}\label{labels:excess}
+
+The ordinary count also limits the separation of cores with the
+same label. Put \(w=n+1-\ceil{2\sqrt p}\) for \(p>0\), and \(w=n\)
+otherwise. For \(j=0,1\) let \(r_j\) be the largest \(u\le\pi\)
+satisfying
+\[
+ u(K-1)-j<T,\qquad ((u-2)(K-1)-j)d\le w .
+\]
+Write \(r_*=r_0\) and \(q_*=r_{[2\mid d]}\). On one source each label
+has at most \(r_*\) owners without a repeated edge and at most
+\(q_*\) in general. The first constraint counts edges. For the
+second take \(u\ge3\) owners of a label \(x\), with \(j\) indicating a
+repeated edge. The first core ends at \(a\) and the last starts at
+\(b\) with \(b-a\ge l=((u-2)(K-1)-j)d>0\) in board units. Every
+ordinary interval missing \(x\) meets both cores, so covers \([a,b]\).
+
+For \(x\le a\) take \(y\) to be the second term of the second core,
+or its third when the first two cores share an edge. By the trace
+test every ordinary row containing \(x\) ends below \(y\). Packing
+the remaining cores gives \(y\le n-1-((u-1)(K-1)-2)d\le n+1-l\).
+Intervals missing \(x\) start above \(x\). Thus the two classes have
+disjoint sets of starts, all at most \(\min(c,a)\). Counting the
+possible ends for each start gives
+\[
+ p\le(\min(c,a)+1)\max(y-c,n-b)\le(n+1-l)^2/4.
+\]
+Reflect for \(x\ge b\). For \(a<x<b\) every ordinary interval contains
+\(x\), so by the endpoint count their union leaves at most \(w\)
+exterior sites. At most one distinct core edge lies wholly inside
+the union. An edge on one side would lie in an actual interval
+through \(x\), leaving only the edge straddling \(x\). Assign each
+remaining distinct edge its own exterior endpoint, the farther
+one on its side or either exterior endpoint for a straddling edge.
+The exterior strips have at most \((w+2d-2)/d\) sites on the line.
+Thus \(w\ge(u(K-1)-j-3)d+2\ge l\). Without ordinary intervals use
+the board length alone.
+
+\paragraph{Common sites and competitors}
+Cores of pitches \(d,2d\) with the same label share at most one
+site. A shared edge of the coarser core would force the label to
+extend that core or bisect the edge, whose midpoint already belongs
+to the finer core. Across both pitches at most two cores with
+one label contain a given site. Indeed, two \(d\)-cores there
+extend between them at least two steps in each direction, ruling
+out a \(2d\)-core. Two \(2d\)-cores extend to either side, while a
+\(d\)-core extends at least two steps on some side. An omitter of
+the label therefore bounds the combined multiplicity by \(2s\).
+
+Define
+\[
+ u_0=[2\mid d]\big([T\ge2K-2]+[T\ge2K-1]\big),\quad
+ U=\max\{u_0,2[\rho\ge2],3[2\mid d,\ T\ge4K-3]\}.
+\]
+For cores of pitch \(d\) sharing \(z\), the excess after counting
+distinct labels and transfers is at most \(U\), hence at most \(\pi\).
+Each repeated label has two owners touching at \(z\) or sharing an
+incident edge bisected by the label. At most \(u_0\) midpoints repeat,
+since at \(T=2K-2\) only the middle edge can repeat.
+
+A touching label \(x\) without a transfer has an owner at pitch \(2d\),
+its \emph{competitor}. The competitor's core contains every other
+repeated label \(y\) in the collection. Indeed neither \(y\)-core
+contains \(x\), trivially for external \(x\) and by edge exclusion for
+internal \(x\). A competitor missing \(y\) must therefore meet both
+\(y\)-cores through its core. In line coordinates this progression
+of step two must pass through \(z\) or \(z\pm1\). Through \(z\) a
+neighboring term gives a forbidden second common site with an
+\(x\)-core. Through \(z-1\) use \(z-3\) if present, otherwise \(z+1,z+3\).
+Reflect for \(z+1\).
+
+Three touching labels without transfers would thus lie on one
+line modulo \(2d\), the middle one in its own competitor's core.
+Two repeated midpoints differ by \(d\), excluding even one touching
+label without a transfer. With one repeated midpoint and two such
+touching labels, their competitors have cores on one line modulo
+\(2d\) containing each other's labels. These cores share no edge,
+requiring \(T\ge4K-3\). This proves the bound.
+
+If all retained rows at pitch \(d\) contain \(x\), their excess is
+at most \(U+(\mu_d(x)-1)_+\), where \(\mu_d(x)\) counts owners labeled
+\(x\). Every other label has its cores through \(x\). If all retained
+rows at \(2d\) also contain \(x\), replace \(U\) by \(u_0\). Indeed a
+competitor for any such touching label would have its core through
+\(x\), just ruled out.
+
+\paragraph{Charges for one source}
+For one source the external rows have excess at most
+\(E=\max(U,q_*-1)\le\pi\). Use the common-site bound if all cores
+meet. Otherwise two disjoint cores force a bridge. With three
+or more owners of their label the bridge between the extreme
+cores has at least three sites by the bound on \(l\), so no other
+label repeats. With two, at most one other label repeats and
+\(\rho\ge2\).
+
+For internal labels count groups of repeated labels by orientation,
+then correct for double counting. Put
+\[
+ \begin{split}
+ g_0&=\min(3,(\floor{(T-3)/(K-1)}-1)_+),\\
+ g_1&=\min(g_0,1+\floor{w/((K-2)d)}),\\
+ \eta_0&=\sum_{t\in\{K,2K-1\}}[T\ge2t+3],\\
+ \eta_1&=\sum_{t\in\{K,2K-1\}}[T\ge2t+3,\ w\ge(2t-4)d+2].
+ \end{split}
+\]
+The first bound on internal excess is \(4g_0+(\rho-3)_++\eta_0\). The
+second is
+\[
+ I_1=2g_1(1+[r_*\ge3\ \text{or}\ T\ge4K-4])
+       +\min((\rho-3)_+,2(r_*-3)_+)+\eta_1 .
+\]
+
+Group the right labels with exactly two touching owners by their
+point of contact. Each other repeated right label forms a singleton
+group. Choose one representative per group and take its last core.
+For representatives \(y<x\) the last \(x\)-core starts at or below
+\(y\). If it ends below \(y\), every \(y\)-core meets both extreme
+\(x\)-cores. Disjoint extremes would force the \(y\)-cores to share an
+edge. Thus the extremes touch, with exactly two \(x\)-cores and two
+\(y\)-cores touching at the same point, contrary to the choice of
+representatives.
+
+Thus the last \(x\)-core contains \(y\) and shares no edge with the
+last \(y\)-core. The last cores are ordered and edge-disjoint.
+All but the first contain the first representative, giving at
+most three groups. Each last core starts at index at least \(K-1\)
+to allow a preceding core and ends at or below \(T-3\)
+to allow a gap before the label. This gives \(g_0\).
+
+For the sharper bound let \(l_i,v_i\) be the first and penultimate
+sites of these last cores in board units. Ordinary rows missing
+the label start at or below \(l_i\) and end at or above \(l_i\),
+since they meet this core and an earlier one. Those containing
+the label start above \(v_i\). Thus the disjoint segments \((l_i,v_i]\)
+contain no starts.
+
+Among \(b\) groups the representatives in the ordinary union form
+a prefix of length \(a\), since the minimum start lies below every
+such label. Their forbidden start segments lie below the pivot.
+If \(a=b\), counting possible endpoints gives \(w\ge b(K-2)d\).
+Otherwise all starts are at most \(l_{a+1}\) and all ends at least
+\(l_b\), giving \(w\ge a(K-2)d+l_b-l_{a+1}\ge(b-1)(K-2)d\).
+Thus \(b\le g_1\), also for \(p=0\) by packing.
+
+Each group contributes at most two units of excess, plus any
+multiplicity above three for a singleton. In a touching group three
+labels without transfers would contradict the competitor argument.
+The base contribution drops to one for \(r_*\le2\) and \(T<4K-4\).
+Indeed two right labels touching at \(z\) without transfers have
+competitors reaching each other's labels beyond \(z+K-1\) in line
+indices. To avoid sharing two sites with the right arm, each
+competitor starts at or above \(z+K-2\) and ends at or above \(z+3K-4\),
+with \(z\ge K-1\). This contradicts the size condition on \(T\).
+The principal-label argument bounds the excess above three owners,
+with at most one multiplicity above three per orientation.
+
+Combining orientations can double-count one label. Counting its
+transfer twice requires at least two owners per orientation.
+These duplications require at least \(2t+3\) sites for
+\(t=K,2K-1\), respectively. All ordinary intervals contain the
+label, so the \(2(t-1)\) distinct owner edges need as many exterior
+sites on the line, giving \(w\ge(2t-4)d+2\). This accounts for the
+last term in each bound.
+
+For an additional cap put
+\[
+ b_0=\begin{cases}
+ 0&\rho=1,\\
+ \min\{h,T,1+2(\min(h-1,2)+\floor{(h-3)_+/d}),2(T-K-1)_+\}
+       &\rho\ge2 .
+ \end{cases}
+\]
+For \(\rho\ge2\) this bounds the internal label count. On each
+side of the pivot the labels lie in two segments of total width
+at most \(h-1\). Allowing one site per nonempty segment and summing
+ceilings gives at most \(2+\floor{(h-3)/d}\) sites per side for
+\(h\ge3\). The last entry uses the gap between label and core.
+For \(\rho=1\) no internal label repeats. Thus we may also use
+\[
+ I_0=\min\{b_0+\rho[b_0>0],4g_0+(\rho-3)_++\eta_0\}
+\]
+by the internal \(2b+\rho_i\) bound. At \(d=1\) replace \((\rho-3)_+\)
+in the second entry by \(\min((\rho-3)_+,2(r_*-3)_+)\). Equivalently,
+consider \(u\) owners of one orientation with the same label. Each
+ordinary interval contains \([a,b]\) between their extreme cores or
+avoids it, so contracting this segment preserves distinct intervals.
+The first failure of the interval count on the contracted board
+gives the same bound on excess over three.
+
+\paragraph{Combining sources}
+At each pitch the excess is at most
+\[
+ z-\max\{0,\ceil{(z-C_*)/2},\ceil{z/C}\},
+ \qquad z=\min\{Ch,2h+C_*\}.
+\]
+Indeed \(M_d\le z\) by \eqref{labels:twice} and the one-label bound.
+The two ceilings bound the number of distinct labels from below
+when the row count is \(z\), and the expression is nondecreasing
+in \(z\). Take the minimum with the following independent estimate.
+At \(d=1\) use the improved \(I_0\) above. At \(d>1\) put
+\(v=1+[\rho\ge2]\) and take the maximum of
+\[
+ \pi+I_0,\quad \pi+\min(b_0,2)+C-1,\quad
+ 2\pi+4,\quad 3\pi+2v,\quad \min(9,3\pi+3v).
+\]
+The first three entries treat stars with zero, one or several
+incoming labels. For one incoming label bound all its owners by
+\(C\). Other internal owners contain this label in their cores, so
+repetitions touch there and at most two lack transfers. For
+several labels charge incoming and outgoing external rows
+separately. At most four internal rows need payment by the star
+argument.
+
+The last two entries treat triangles. Call a target \emph{double}
+if it receives from both other sources. Each such target costs
+one extra unit for label duplication and at most \([\rho\ge2]\)
+for transfer duplication. If all targets are double, each of
+the six directed groups has at most two owners, leaving at most
+nine units after deducting three labels.
+
+When the rows at a pitch have no common site, a second estimate
+uses \(I_1\) at \(d=1\). At \(d>1\) take the maximum over the following
+three star bounds and, when applicable, the triangle bounds below.
+\[
+ \begin{gathered}
+ E+I_1,\quad
+ E+2[T\ge2K+1]+\min(C,q_*+r_*[T\ge K+2])-1,\\
+ 2E+\min\{\rho,2\min(r_*,2,(T-K-1)_+)\}.
+ \end{gathered}
+\]
+Two incoming sources would send the same label to the center,
+forcing every internal and outgoing row to contain it, contrary
+to assumption. For one incoming label from one source there are
+at most \(q_*\) incoming and \(r_*\) internal owners of that label,
+the latter requiring \(T\ge K+2\). Other repeated internal labels
+need two touching cores and space beyond, hence \(T\ge2K+1\).
+With several incoming labels, the internal owners bearing them
+have disjoint core edges since each contains all other incoming
+sites.
+
+At \(d\ge3\) also include the triangle entries
+\[
+ 3E,\quad 2E+v,\quad 2E+\min(2,q_*),\quad
+ \min(3E+2v,3+q_*+E),\quad \min(3E+3v,6).
+\]
+The bound \(3E+jv\) holds for \(j\) double targets. For \(j=1\) and
+two active sources use \(2E+v\). With three active sources write
+the edge opposite the double target as \(A\to B\). The double
+target must send to \(A\), since sending to \(B\) would make \(B\)
+double. Sending from \(B\) to \(A\) would now make \(A\) double.
+Thus \(B\) sends only to the double target. Each such core contains
+a fixed incoming site from \(A\), giving at most \(\min(2,q_*)\) rows.
+
+For two double targets \(A,B\) suppose first that the third class
+\(C'\) receives nothing. Each direction between \(A,B\) has at most
+two owners and each direction from \(C'\) at most \(q_*\). The
+excess is at most \(2q_*+2\le3+q_*+E\). Otherwise suppose \(C'\)
+receives only from \(A\). The label at \(B\) has at most two owners
+from \(A\), whose cores contain the fixed label sent from \(C'\) to
+\(A\), and at most two from \(C'\), whose cores contain a fixed label
+sent from \(A\) to \(C'\).
+
+Four owners of the label at \(B\) earn a transfer. They include
+a touching pair since only one source permits a repeated
+midpoint. To meet the opposite edge a competitor must have
+source modulo \(d\) equal to \(A\) or \(C'\). The reverse direction
+then forces its core through the same fixed incoming site,
+violating the two-pitch bound of two owners through a core site.
+Thus \(B\) costs at most two. At \(A\) there are at most two owners
+from \(B\) by the incoming site from \(C'\) and at most \(q_*\) owners
+from \(C'\). The remaining direction \(A\to C'\) costs at most \(E\)
+excess. For three double targets the same two-unit argument
+applies at each.
+
+\subsection{Coupling the excesses}\label{labels:couple}
+
+A label occurring on many sources at one pitch can force a
+common site at other pitches. Fix a divisor cutoff \(b\). For
+\(2\le j\le\min(b,\floor{D/2})\) mark \(j\) if at some multiple
+\(f\le D\) a label has owners on more than \(1+f/j\) sources at
+\(f\). Mark all multiples through \(D\) of each such \(j\). At all
+these pitches every retained row contains the specified label.
+Indeed, a core of pitch divisible by \(j\) visits at most \(f/j\)
+classes modulo \(f\), and its label adds at most one class.
+A row missing the specified label could not meet every owner.
+Thus, for
+\[
+ \begin{aligned}
+ t_d&=\min\big(\{d\}\cup
+ \{1+d/j:j\mid d,\ 2\le j\le\min(b,\floor{D/2}),\
+                       j\text{ unmarked}\}\big),\\
+ C_d&=\min(C,q_*+(t_d-1)r_*),
+ \end{aligned}
+\]
+each label has at most \(C_d\) owners at \(d\). It occurs on at most
+\(t_d\) sources, only one of which can have a repeated edge.
+
+Consider all choices of marked divisors and their multiples.
+At unmarked pitches take the larger of \(U+C_d-1\) and the second
+bound for pitches without a common site. In each maximal chain
+\(d,2d,4d,\ldots\) of marked pitches the first mark supplies a
+common site throughout. For its label multiplicity \(z_i\) at
+pitch \(i\) require \(0\le z_i\le C_i\) and \(z_i+z_{2i}\le2s\)
+along the chain. At \(i\) use \(u_0+(z_i-1)_+\) since every retained
+row at the next pitch contains the site, vacuously at the end.
+
+At each pitch take the minimum with the independent bound,
+including the restriction from \eqref{labels:twice}. Maximize
+the sum over admissible multiplicities and markings to obtain
+\(E(b)\). For \(E(0)\) sum the independent bounds.
+
+\begin{samepage}
+\begin{proposition}\label{labels:bound}
+Under the assumptions of this section, let \(A_{1,d}\) be the
+minimum of the cut, exterior and applicable forced residue bounds
+on \(\alpha_d\), without the sharper midpoint count. At odd pitches
+use \(E_2\) alone for the exterior bound. Let \(A_{0,d}\) be the same
+minimum including the sharper midpoint count at even pitches.
+Then \eqref{labels:count} gives the two bounds
+\[
+\begin{aligned}
+ \text{Level zero}\qquad J_k&\le\floor{D/2}+\sum_{d=1}^D A_{0,d}+E(0),\\
+ \text{Level one}\qquad J_k&\le\floor{D/2}+\sum_{d=1}^D A_{1,d}+E(6).
+\end{aligned}
+\]
+In either bound one may use \(E(6)\) or \(E(10)\) for the excess.
+On any subset of pitches one may replace the individual terms
+by a joint upper bound on the sum of the corresponding \(\alpha_d\).
+\end{proposition}
+\end{samepage}

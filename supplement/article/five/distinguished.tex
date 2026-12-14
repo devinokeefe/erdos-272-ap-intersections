@@ -1,0 +1,148 @@
+\subsection{A distinguished intersection of quintuples}
+
+It remains to treat \(34\le n\le79,\ m=r=5\). Put \(M_5=B\)
+through order 36 and \(M_5=M\) thereafter, so \(\card{\F}\ge M_5\).
+Two quintuples have an intersection \(Z\) of size \(2\le z\le4\)
+that a third quintuple meets in a nonempty proper subset.
+In the full family let \(P,G',C\) count ordinary, nonunit genuine
+and crooked members, respectively. Let \(J_t\) count rows of
+size at least \(t\) with \(\delta=1\), and put \(W=2C-J_5\).
+Take \(l\le s\le u\), with \(l=u=5\) or \(l>5\). In the latter
+case a site \(h\) common below \(l\) satisfies \(h\in Z\).
+
+The distinguished contact bound of Section~\ref{sec:six} needs
+only these witnesses and the size condition of Lemma~\ref{lem:blocks}.
+The iteration \eqref{six:iterate} follows from Lemma~\ref{six:pitch}
+for any lower bound \(T\) on the size of the family being priced.
+To bound \(W\), take \(k=a=b=5\). At \(s=5\) give each of the
+first \(t\) stars five spokes and each of the next \(z-t\)
+stars \(5-t\) spokes, maximizing over \(1\le t<z\). For \(l>5\)
+put \(h\) first with \(u\) spokes and allow four at each other
+site. The final square has side \(5-z\). Use minimum size five,
+raised to \(l\) after the first star. To sharpen the bound we
+price one-deletion quintuples separately.
+
+\paragraph{Repeated progressions}
+For each four-term AP \(T\) let \(a(T)\) count crooked quintuples
+of the form \(T\cup\{x\}\). Call \(x\) a label on \(T\). Call
+\(T\) repeated if \(a(T)\ge2\) and heavy if \(a(T)>5\).
+Every member disjoint from \(T\) must contain all its labels.
+
+Suppose two repeated progressions \(T,U\) meet in \(j=1\) or 2 sites.
+Assign each row missing at least one progression to one it misses.
+Use singleton lists at two labels on that progression, excluding
+its four sites. For rows meeting both progressions use \(j\)
+stars at the common sites and a square of side \(4-j\).
+At \(s=5\) each star has five spokes. Otherwise every repeated
+progression contains \(h\), since its quintuple extensions all
+contain \(h\) and their labels differ. Put \(h\) first with \(u\)
+spokes and allow four for a second star. Use minimum size \(l\) in every block except
+the first star. Apply the ordinary saving to all blocks together,
+at clip two for \(W\) and clip one for \(C\).
+
+For the rest of this paragraph assume no such pair exists.
+We bound the \emph{excess}, the sum of \((a(T)-1)_+\) over
+nonheavy progressions. Two repeated progressions are disjoint
+or share three sites. In the latter case the shared triple is
+consecutive in both, making them consecutive windows of one AP.
+If a progression overlapped two others, those two would share
+exactly two sites. Thus each component of the intersection graph
+has one or two progressions. Two in a component have disjoint
+label sets. A common label would complete the shared triple to
+a four-term AP by intersection of its owners, but both completions
+already lie in the union.
+
+Choose one representative per component. For distinct representatives
+\(T,U\) draw \(T\to U\) if every label of \(T\) belongs to \(U\).
+If neither arrow occurs, labels chosen outside the opposite
+progression coincide since their owners intersect. Each thus
+has exactly one label outside the other.
+
+The representatives are disjoint, with at least two labels
+each. Hence each sends at most one arrow. A sender belongs
+to no pair without arrows. Any other representative belongs to
+at most two, since each opposite progression must contain
+all but one of its labels. For a pair with an arrow charge one
+unit to a sender. For a pair without arrows charge half a unit
+to each end. For \(v\) representatives this gives \(\binom v2\le v\).
+At \(v=3\) every representative sends an arrow or belongs
+to two pairs without arrows. A sender has at most four labels
+and the other possibility allows at most two. The bound of
+four holds for every choice of representatives.
+
+Without heavy progressions the excess is at most \(18\).
+There are at most six progressions with at most four labels
+each, or at most four with at most five each. For \(l>5\) the
+bound is eight since all repeated progressions contain \(h\).
+A heavy progression allows at most two components. Every
+progression in the other component must send all its labels
+into the heavy one. Their disjoint label sets therefore give
+excess at most three. Thus at most two progressions are heavy.
+With one heavy progression the nonheavy excess is at most
+seven, and with two at most three. For \(l>5\) these bounds
+drop to four and zero.
+
+\paragraph{Charging the short deficits}
+Let \(D_j\) bound the number of four-term APs through a center
+and at least one of at most \(j\) prescribed other sites. For
+each center, list for every other site the APs through both.
+For \(1\le j\le5\) maximize the size of the union of at most
+\(j\) lists over all choices of center and sites. Consider lists
+in decreasing order of size and skip those already covered.
+After \(a\) choices, if each remaining list has size at most
+\(v\), another \(i\) lists add at most \(iv\). For \(j>5\) use
+the smaller of \(6j\) and the maximum number through a point,
+since a pair has six possible rank pairs.
+
+To bound \(2C-J_6\) when no two repeated progressions meet in
+one or two sites, we must add one unit to \(W\) per quintuple
+with \(\delta=1\). Use multiplier three on blocks of minimum five.
+If the four-term AP of such a quintuple contains no cross
+pair, every full pair charge is two. Three cross pairs
+therefore suffice. With one or two cross pairs, the additional
+charge constructed in Lemma~\ref{lem:twocharges} is at least
+two or one, respectively. Indeed, with one pair the additional
+charge equals the full charge. With two pairs there are three
+marks, and an additional charge of zero would put the chosen
+pair and both unmarked sites on a four-term AP. In all cases
+the scaled charge is at least six, paying the extra unit.
+No quintuple is charged at minimum \(l>5\).
+
+To cover the remaining deficits count each four-term AP
+through a cross pair once and add the excess from repetitions.
+A star with \(j\) spokes costs \(D_j\), and a square of side
+\(a\) costs \(aD_a\). Thus the distinguished blocks cost at most
+\[
+ Q=\max_{1\le t<z\le4}
+   \{tD_5+(z-t)D_{5-t}+(5-z)D_{5-z}\}
+\]
+when \(s=5\), and \(D_u\) when \(l>5\).
+Without heavy progressions add \(Q+18\) or \(D_u+8\),
+respectively, to the distinguished bound on \(W\) before
+any other improvements to \(W\). For \(l>5\) we may always
+add \(D_u+n-4\) instead, even with heavy progressions. All
+repeated progressions then contain \(h\), and their disjoint
+label sets lie outside their union, since a label in the
+other window would give a genuine quintuple.
+
+With one heavy progression \(T\), use four stars at its sites.
+Every quintuple meets \(T\), so Lemma~\ref{lem:witness} gives
+five spokes for the first star and four for each remaining
+star at \(s=5\). For \(l>5\) use \(u\) then four. With two
+heavy progressions use the three common stars and a square
+of side one, allowing five spokes per star at \(s=5\).
+Bound these blocks at clip two without ordinary saving. Add
+the corresponding \(D_j\)'s for each star or square of minimum
+five, then the nonheavy excess.
+
+Assign each row missing any heavy progression to one it misses.
+For each heavy \(T\), the assigned charge plus \(a(T)-1\)
+is at most \(n-3\).
+If at most one row is assigned, its charge is at most two
+and \(a(T)\le n-4\). Otherwise all assigned rows share an AP
+containing every label. On the \(n-4\) available sites the
+unreserved bound of Lemma~\ref{lem:grid} gives group charge
+at most \(n-4-a(T)\). Indeed the shared AP has at least six
+terms. We verify \(b_0(D)\le0\) at clip two for all such APs
+by enumerating lengths, pitches and admissible divisor ideals.
+No assigned row can be a quintuple.

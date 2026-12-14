@@ -1,0 +1,66 @@
+\subsubsection{Pricing a pair of high degree}\label{twenties:pair}
+
+Suppose \(\nu\le20\) fails. By Lemma~\ref{repeat:projection}
+the maximum pair degree \(K\) in a largest linear subfamily
+is at least five. Choose \(P=\{x,y\}\) attaining it. Every
+quartet hits \(P\) since it cannot meet five disjoint remainders.
+With \(X,Y\) as in that lemma, \(\nu=K+|X|+|Y|\).
+
+\paragraph{Degree five}
+If \(|X|,|Y|\ge2\), two triples of either family bound the
+opposite size by nine. In fact \(|X|+|Y|\le14\) by the proof
+of~\eqref{repeat:cross}. A larger sum would give, up to symmetry,
+\(|X|\ge8\) and \(|Y|\ge6\), forcing a common site of \(Y\) of
+degree at least six. Thus \(\nu>20\) requires all but at most
+one quartet in the linear subfamily to contain \(x\), say.
+Deleting \(x\) from those containing it leaves triples with
+maximum degree five, all meeting any small row missing \(x\).
+Thus \(\nu\le26\).
+
+If three small rows miss \(P\), each chooses one site from
+each of the five disjoint pairs. Some two share two or three
+sites. Indeed, represent the first choice by \(00000\). Unless
+one of the other words already has the required overlap with
+it, each has weight one or four. Their distance is then two
+or three, since distance five contradicts intersection.
+For overlap \(j=2,3\) the degree at \(x\) is at most
+\(5j+(5-j)^2=19\) by counting common sites and crossing pairs.
+This gives \(\nu\le20\), so at most two small rows miss the pair.
+Now \eqref{twenties:classes} gives \(q\le26+n-2\le47\). Hence
+\(9q+o_P\le9\cdot47+28=451\), contrary to \eqref{twenties:b}
+and the pair table.
+
+\paragraph{At least six disjoint remainders}
+Every small row now hits \(P\), so \(o_P=0\). If \(X,Y\) both have at least two
+triples, then
+\[
+ \nu\le K+\max(18,2K,K+7).
+\]
+Indeed, if both maximum degrees are at most three, each system
+has at most nine triples. If \(z\) has degree at least four in
+\(X\), every triple of \(Y\) must contain \(z\). Either \(|Y|\ge4\)
+and all triples of \(X\) contain it too, or \(|Y|\le3\) and \(|X|\le K+4\)
+by considering two triples of \(Y\). Thus \(\nu\le3K+8\).
+
+Otherwise suppose \(|Y|\le1\). Delete \(y\) from every small row
+missing \(x\). Some two resulting sets overlap in at most two
+sites. Indeed, if all overlaps have size at least three, any
+three-set present is common to all. If there are only four-sets,
+choose \(C+u,C+v\) sharing a triple \(C\), where \(+\) denotes
+adjoining a site. Any set missing part of \(C\) uses \(u,v\) and
+two sites of \(C\), forcing even the sets containing the triple
+to lie in \(C\cup\{u,v\}\). A five-set allows at most five such
+four-sets. A common triple allows at most one quartet and
+\(n-5\) quintuples before deletion. Both alternatives fail the
+counts at \(21,22\). At \(23\) even \(11+8(n-5)=155\) falls short
+in~\eqref{twenties:root}.
+
+The two sets must meet every triple on the opposite side.
+An overlap \(j\le2\) gives \(|X|\le jK+(4-j)^2\le2K+4\) by the same count
+of common sites and crossing pairs. Adding \(K\) and at most one
+for \(Y\) gives \(\nu\le3K+8\) again. The disjoint remainders and
+the class bound now give \(q\le 3\floor{(n-2)/2}+n+6\), respectively
+\(54,58,59\). Since \(9q\) falls below each pair bound, we conclude
+\begin{equation}\label{twenties:nu}
+                  \nu\le20,\qquad q\le n+18 .
+\end{equation}

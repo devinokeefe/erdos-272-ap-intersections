@@ -1,0 +1,217 @@
+\section{Private triples and deletion distance}\label{sec:tariff}
+
+Recall that an intrinsic triple lies in a row but its AP hull
+does not. By Lemma~\ref{lem:private} no other row contains it. The following lower bounds are independent of
+the diameter.
+
+\begin{proposition}\label{four:tariff}
+Let \(X\) be a crooked set of size \(a\ge4\). For each column \(j\)
+with an entry \(t(a,j)\) in the table below, if \(\delta(X)\ge j\)
+then \(X\) has at least \(t(a,j)\) intrinsic triples. The last row
+on the right applies to every \(a\ge31\).
+\end{proposition}
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr@{\qquad}rrrrrr}
+\toprule
+\(a\) & 1 & 2 & 3 & 4 & 5 & \(a\) & 1 & 2 & 3 & 4 & 5\\
+\midrule
+4 & 2 & 4 &   &   &   & 18 & 84 & 174 & 216 & 302 & 316 \\
+5 & 4 & 7 & 10 &   &   & 19 & 101 & 174 & 278 & 306 & 399 \\
+6 & 6 & 11 & 14 & 20 &   & 20 & 108 & 212 & 282 & 392 & 408 \\
+7 & 11 & 14 & 21 & 26 & 35 & 21 & 119 & 224 & 348 & 398 & 515 \\
+8 & 14 & 24 & 31 & 32 & 44 & 22 & 128 & 258 & 358 & 490 & 524 \\
+9 & 19 & 30 & 44 & 48 & 52 & 23 & 149 & 262 & 420 & 500 & 555 \\
+10 & 22 & 44 & 50 & 64 & 64 & 24 & 156 & 316 & 426 & 594 & 620 \\
+11 & 31 & 46 & 72 & 87 & 90 & 25 & 175 & 322 & 510 & 598 & 737 \\
+12 & 34 & 70 & 78 & 108 & 120 & 26 & 186 & 366 & 514 & 716 & 737 \\
+13 & 45 & 72 & 114 & 114 & 157 & 27 & 203 & 382 & 596 & 714 & 737 \\
+14 & 50 & 96 & 120 & 154 & 177 & 28 & 214 & 432 & 606 & 749 & 749 \\
+15 & 57 & 106 & 160 & 172 & 219 & 29 & 241 & 434 & 700 & 810 & 810 \\
+16 & 64 & 128 & 170 & 228 & 230 & 30 & 248 & 510 & 698 & 755 & 755 \\
+17 & 79 & 132 & 212 & 238 & 292 & \(\ge31\) & 175 & 322 & 510 & 598 & 737 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+Put \(b=\delta(X)\) and \(k=a-b\), the length of a longest AP.
+Then \(2\le k<a\). The entries for each size are nondecreasing,
+so it suffices to verify \(t(a,\min(5,b))\). We first count
+intrinsic triples directly, then bound the complementary count
+using AP hulls.
+
+\paragraph{Pairs in and out of a longest progression}
+Each consecutive pair in \(X\) forms an intrinsic triple with at
+least \(b\) other points. Indeed, any progression in \(X\) through
+the pair has its spacing, so all such progressions lie in one
+run of at most \(k\) terms. Only the \(a-2\) consecutive triples can
+be counted twice, giving the lower bound \((a-1)b-(a-2)\).
+
+Li's sieve~\cite[Section~5]{Li} gives another lower bound \(bU(k)\),
+where
+\[
+ U(k)=\binom{k}{2}
+       -\sum_{\substack{p<k\\p\ {\mathrm{prime}}}}\binom{\ceil{k/p}}{2}.
+\]
+Fix a longest progression and a point \(y\) off it. Translate and
+scale to terms \(Di\), \(0\le i<k\), with \(y\) integral and coprime to
+\(D\). Other points of \(X\) may become rational, but scaling the gcd
+preserves hulls on these \(k+1\) points. For \(i<i'\) any prime
+dividing both \(y-Di\) and \(y-Di'\) is coprime to \(D\), hence divides
+\(i'-i\). For a fixed such prime \(p\) both indices lie in a specified
+residue class, giving at most \(\binom{\ceil{k/p}}2\) pairs.
+
+With no such prime the hull has step one. For \(D=1\) maximality
+excludes this hull from \(X\). For \(D>1\) the unit-step run through
+\(y\) has at most \(k\) terms and meets the progression at most
+\(\ceil{k/D}\) times. If \(D<k\), the unused sieve term for a prime
+factor of \(D\) therefore covers every pair of these common terms.
+There are no such pairs for \(D\ge k\). Different choices of \(y\)
+give distinct triples.
+
+For \(k\ge2\) we have \(9U(k)\ge2k^2\), checked directly for \(k<128\).
+For \(k\ge128\) bound the sum of squared prime reciprocals by
+\[
+ 2^{-2}+3^{-2}+5^{-2}+7^{-2}
+       +\int_3^\infty(2x+1)^{-2}\,dx < 247/500 .
+\]
+Since \(2\binom{\ceil{k/p}}2\le k^2/p^2+k/p\),
+\[
+ U(k)\ge 253k^2/1000-k(2+\log k)/2\ge2k^2/9.
+\]
+The second inequality holds at 128 by \(\log 128<5\) and persists by
+monotonicity. Thus for \(a\ge57\) the consecutive-pair bound suffices
+when \(b\ge a/2\). When \(b<a/2\) the sieve gives at least \(ba^2/18\),
+which already suffices in every column at size 57.
+
+\paragraph{Runs and rank gaps}
+Call the nonintrinsic triples \emph{good}. A run of length \(u\ge3\)
+is a maximal segment of a fixed spacing in \(X\). Put
+\[
+ f(u)=\sum_{d=2}^{u-1}(u-d)\varphi(d),
+\]
+with empty sum zero. Summing \(f(u)\) over runs of all spacings
+counts each good triple at its hull pitch. For endpoints \(d\)
+steps apart the middle index relative to the first must be
+coprime to \(d\). Summing \(u-2\) counts the three-term progressions,
+at most \(A=\floor{(a-1)^2/4}\) since each middle point admits at
+most as many as there are sites on its shorter side. The ratios
+\(f(u)/(u-2)\) increase for \(u\ge3\) since \(f\) has increasing increments.
+For \(k=2\) there are no good triples.
+
+For \(k\ge3\) this gives at most \(Af(k)/(k-2)\) good triples.
+For a second bound give pairs at rank distance \(i\) in \(X\) weight
+\((h-i)_+\), where \(2\le h\le a\). A consecutive edge determines its
+run. Telescoping the rank gaps along a run of length \(u\) gives
+total edge weight at least \(((u-1)h-a+1)_+\). For each \(h\)
+with \(D=(k-1)h-a+1>0\) take the least nonnegative integer \(v\)
+satisfying
+\[
+ v(u-2)+f(k)((u-1)h-a+1)_+\ \ge\ Df(u)
+ \qquad(3\le u\le k).
+\]
+Summing over runs and using each pair weight at most once bounds
+\(D\) times the number of good triples by
+\(vA+f(k)\sum_{i=1}^{h-1}(h-i)(a-i)\).
+
+For a finer bound let \(g_m(e)\) sum the \(e\) smallest rank gaps on
+\(m\) points, where \(1\) occurs \(m-1\) times, \(2\) occurs \(m-2\) times,
+and so on. Any \(r\) runs in \(X\) with \(e\) consecutive edges in total
+satisfy \(g_a(e)\le r(a-1)\) by telescoping. Maximize \(\sum f(u)\) over
+multisets of lengths \(3\le u\le k\) with \(\sum(u-2)\le A\).
+Enumerate multiplicities in decreasing order of length, increasing
+\(e\) by \(u-1\) per run. After each length impose the rank-gap
+inequality on all runs so far.
+
+\paragraph{Completing a partial set}
+Put \(C=\binom a3-t(a,\min(5,b))\). To rule out more than \(C\) good
+triples in the remaining cases, normalize a longest progression
+to \(0,\ldots,k-1\). Let \(Y\) be the known set, initially this
+progression, and \(m=a-\card{Y}\) the number of missing points.
+A run in a completion is \emph{active} if it contains at least
+two known terms and a new one. Discard \(Y\) if it has a run longer
+than \(k\). For \(m=0\) count the good triples exactly.
+
+For \(m\ge2\) seek \(L\), \(2\le L\le k\), such that without an active
+run longer than \(L\) there are at most \(C\) good triples. For
+\(L\ge3\) every run in \(Y\) longer than \(L\) would stay unchanged.
+Count these exactly and deduct \(u-2\) per run from \(A\), leaving
+\(A'\). Allow \(f(L)/(L-2)\) good triples per remaining three-term
+progression. Only runs longer than \(L\) with at most one known
+term can exceed this rate.
+
+Each such run has \(L<u\le\min(k,m+1)\) and supplies \(u-3\) distinct
+consecutive edges with total rank gap at most \(m-2\) among the \(m\)
+new points. Indeed an internal known term leaves a gap between
+the two parts. Otherwise omit at least one edge of the new segment.
+Enumerate multiplicities as before with allowance \(A'\), adding
+\(u-3\) to \(e\) per run, imposing \(g_m(e)\le r(m-2)\) and maximizing
+the sum of
+\[
+      (L-2)f(u)-(u-2)f(L).
+\]
+Adding this maximum to \(A'f(L)\) and dividing by \(L-2\) bounds the
+remaining number of good triples.
+
+For \(L=2\) no run would be active, so each additional good triple
+uses at least two new points. For a good triple with two new
+points \(x,y\) and one known point, the hull has step
+\(\lvert x-y\rvert/v\) with \(1\le v\le m\), since the run has only
+one known point. Two choices of the known point for the same
+\(v\) would give an active run. Thus at most
+\(m\binom m2+\binom m3\) good triples can be added. Take the largest
+\(L\) for which these bounds suffice. We verify that such an \(L\)
+exists at each stage.
+
+If \(L=k\) no completion violates the bound. Otherwise a counterexample
+needs an active run of at least \(L+1\) terms. If successive known
+terms are \(v\ge L\) steps apart, fill their gap. Otherwise an
+\((L+1)\)-term window contains two known terms and a new term.
+Take a window covering a gap with a new term, or extend a block
+of consecutive known terms toward an adjacent new term.
+
+Try each known pair as the first two known terms of the gap or
+window. They fix the spacing for each index gap
+\(1\le v\le\min(k-1,m+1)\). Require all intermediate terms to be
+new. In a window try every position of the first known term,
+requiring every earlier term to be new as well. Adjoin the missing
+terms only if their number is between one and \(m\) inclusive.
+
+Maximality forbids both one-step extensions of the normalized
+progression. After considering all completions containing a set
+of additions, exclude that set in later cases. Remove newly
+supplied points from each forbidden subset. Dropping an exclusion
+only enlarges the search.
+
+For \(m=1\) a last point \(y\) changing the count must lie in a
+three-term progression after insertion. To count each affected
+spacing once, take both immediate neighbors of \(y\) at that spacing
+when present and otherwise the first two on the occupied side.
+For adjacent run lengths \(i,j\), allowing zero, add
+\(f(i+j+1)-f(i)-f(j)\), rejecting the point if \(i+j+1>k\).
+Other last points add nothing.
+
+\paragraph{Integer verification}
+For the finite enumeration scale the normalized progression by
+\[
+\prod_{\substack{p\ \mathrm{prime}\\p\le b+1}}p^{\floor{b/(p-1)}}.
+\]
+This clears all denominators in the enumeration. Dividing by \(v\)
+requires at least \(v-1\) new points and \(v-1\) is at least \(p-1\)
+times the exponent of \(p\) in \(v\). Summing over successive
+additions gives the exponent allowance above, since at most \(b\)
+points are added in total. This also covers a final midpoint.
+
+The integer computation covers \(4\le a\le56\), \(1\le b\le a-2\).
+Of the \(1484\) cases the elementary and weighted rank bounds leave
+199. The multiplicity bound for \(b\ge5\) and \(k\le\floor{a/2}+3\)
+settles 28 more. In the remaining cases the enumeration examines
+\(803\,378\) sets, counting repetitions, all with \(b\le11\). This
+verifies every entry of the table.
+
+For example, at \(a=6\), \(b=1\), the runs of \(\{0,1,2,3,4,6\}\) have
+lengths \(5,4,3\), giving \(f(5)+f(4)+f(3)=9+4+1=14\) good triples.
+The six intrinsic triples attain the bound.
+\end{proof}

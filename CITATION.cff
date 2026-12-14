@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the preprint. For computational results, also identify the
+  version of the supplement or the commit you used.
+type: software
+title: "A sharp bound for families with arithmetic progression intersections: verification software"
+authors:
+  - family-names: "O'Keefe"
+    given-names: "Devin"
+    affiliation: "Independent Researcher"
+version: "1"
+date-released: "2026-12-14"
+url: "https://zenodo.org/records/25211062"
+license: MIT
+preferred-citation:
+  type: generic
+  title: "A sharp bound for families with arithmetic progression intersections"
+  authors:
+    - family-names: "O'Keefe"
+      given-names: "Devin"
+      affiliation: "Independent Researcher"
+  year: 2026
+  version: "1"
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25211062"
+  url: "https://zenodo.org/records/25211062"
+  notes: "Preprint, version 1, with computational supplement."

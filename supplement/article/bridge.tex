@@ -1,0 +1,516 @@
+\section{Large omitters when all rows have size at least four}\label{sec:bridge}
+
+A saving of \(N\) rows in the next bound allows us to restore
+short rows removed before applying the lemma.
+
+\begin{lemma}\label{lem:bridge}
+Suppose every row has at least four sites and some site has a
+shortest omitter of size \(s_0\). If \(s_0\) is at least the entry
+in the column headed \(B(n)\), then \(\card\F\le B(n)\). If it is
+at least the entry under \(B(n)-N\), then \(\card\F\le B(n)-N\).
+\[
+\begin{array}{@{}rcc@{\qquad}rcc@{}}
+\toprule
+ n & B(n)& B(n)-N& n & B(n)& B(n)-N\\\midrule
+15\text{--}20 & 8& 8&80\text{--}129&16&18\\
+21\text{--}24 & 9& 9&130\text{--}140&17&18\\
+25\text{--}30 &10&10&141\text{--}151&18&18\\
+31\text{--}54 &14&14&152\text{--}249&28&28\\
+55\text{--}60 &14&15&250\text{--}379&30&30\\
+61\text{--}64 &15&15&380\text{--}450&32&32\\
+65\text{--}70 &15&16&451\text{--}575&34&34\\
+71\text{--}74 &16&16&576\text{--}675&48&48\\
+75\text{--}79 &16&17&n\ge676&27\sqrt n/20&27\sqrt n/20\\
+\bottomrule
+\end{array}
+\]
+At four orders we also need a weaker saving under a lower threshold.
+\begin{equation}\label{bridge:triple}
+ \card\F\le B(n)-4
+ \quad\text{if}\quad
+ \begin{cases}
+    n=24,\ s_0\ge8,\quad\text{or}\\
+    25\le n\le27,\ s_0\ge9.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+We prove the bounds for \(n\le675\) here and for \(n\ge676\) in
+Section~\ref{sec:infinite}. The key is to count the pairs and
+triples covered by genuine rows. These pairs restrict crooked rows
+through the given site, while the triples restrict crooked omitters.
+
+\subsection{Two inequalities on the same board}
+
+Translate the given site to zero. We shall bound the family
+uniformly for \(\ell\le s_0\le r'\), where \(8\le\ell\le r'\le N\).
+Let \(C,y\) count crooked rows through and omitting zero,
+respectively, and let \(P,G'\) count ordinary and other genuine rows.
+Let \(X\) count exterior pairs covered by genuine rooted rows and
+\(Y\) nonarithmetic triples covered by genuine rows. Put
+\[
+ D_3(j)=\binom j3-\floor{(j-1)^2/4},\quad
+ V(r')=V_0(r')=r'(n-2)-\binom{r'}2,\quad W=\binom N2+\floor{3N/4}.
+\]
+Thus \(D_3(j)\) counts non-AP triples on consecutive sites.
+First contacts with a shortest omitter and Lemma~\ref{lem:double}
+give, respectively,
+\begin{equation}\label{eq:sitepairs}
+                 C\le V(r'),\qquad 2C+X\le W .
+\end{equation}
+For a price and total shortfall specified below we also have
+\begin{equation}\label{eq:sitetriples}
+   ty+Y\le D_3(n)+D_0,\qquad
+   3C+ty+Y\le D_3(n)+D_0+2N .
+\end{equation}
+Charge each crooked omitter \(t\) intrinsic triples, allowing
+total shortfall \(D_0\). These triples are private and do not
+contribute to \(Y\), giving the first inequality.
+For the second, each crooked rooted row of size at least five
+adds at least three by Proposition~\ref{four:tariff}.
+In a crooked four-set every nonarithmetic triple is intrinsic,
+since any larger hull in the set would fill it.
+Two AP triples in a four-set share a pair with two completions
+among its midpoint and the two outward extensions.
+The extensions together give an AP. The only crooked exception
+up to translation and signed dilation is therefore
+\(\{0,1,2,4\}\), with two intrinsic triples. At most eight placements
+through the root per integer scale \(\le N/4\) give the final error.
+
+\paragraph{The price and shortfall \(t,D_0\)}
+Put \(m=\ell-1\) in this calculation. By the proof of
+Proposition~\ref{four:tariff}, a crooked omitter of size \(a\)
+with longest progression of length \(k\) contributes at least
+\[
+       \max\{(a-k)U(k),(a-1)(a-k)-(a-2)\}.
+\]
+Take \(t\) to be the minimum of \(\binom m2\) and these values for
+\(2\le k\le N-2,\ a=\max(\ell,k+2)\). Since \(U(k)\) is nonnegative
+by direct calculation, both bounds are nondecreasing in the size
+at fixed longest length. This covers every omitter requiring at
+least two deletions and gives \(t\ge3\).
+
+For each omitter needing one deletion choose a longest progression,
+its core, of length \(k\ge m\). First suppose the extra site lies
+on the grid of the core. Let \(g\ge2\) be its distance from the nearer
+end in pitch units. Two core sites at distances \(i,j\) from the
+extra site give an intrinsic triple if \(\gcd(i,j)<g\),
+since the first step of the hull is missing. Put
+\[
+ I(m,g)=\#\{g\le i<j<g+m:\gcd(i,j)<g\},\qquad
+ \lambda_g=(t-I(m,g))_+,\quad\lambda_1=0
+\]
+for \(g\ge2\), counting only the nearest \(m\) core sites. The
+shortfall is at most the indicated allowance. Since the gcd
+divides \(j-i\), there is no loss at \(g\ge m\) and
+\(\lambda_{m-1}\le1\).
+
+Fix a pitch \(d\) and take the extra site on the right.
+Intersection puts these rows on one residue line.
+Write \(H=\floor{N/d},\ b=\min(m-1,H+1-m)\) and
+\(\rho=\floor{H/(m-1)}\). Restrict to gaps at most \(b\), the only
+ones that can incur a shortfall. For cores sharing an edge
+(two consecutive terms) the extra sites are distinct and lie beyond the greatest core
+end \(E\). Otherwise an AP intersection would contain the edge
+and reach across a gap. Each extra site, or label, at \(E+j\)
+thus has gap at least \(j\), with \(1\le j\le b\).
+
+At most \(\rho\) such groups suffice. Repeatedly remove all cores
+containing the last edge of an earliest-ending core. The chosen
+cores have disjoint edges. Three groups also suffice.
+Let \(E_0\) be the earliest end. Cores starting before \(E_0\)
+share its last edge. By intersection the remaining starts lie in
+\([E_0,E_0+b]\). Those up to \(E_0+m-2\) share an edge, leaving
+only the possible start \(E_0+m-1\). If we group only rows with
+gaps at most \(m-2\), this last start is impossible.
+
+For \(b\ge2\) put \(p=\lambda_b\) if \(b=m-1\), \(p=0\)
+otherwise. Allow \(p\) per row, at most one row for each label
+in a group. To bound the excess, regroup just the rows with gaps
+at most \(m-2\). The resulting contribution to \(D_0\) for both
+orientations is
+\begin{equation}\label{eq:aligned}
+ 2bp\min(3,\rho)+
+ 2\min(2,\rho)\sum_{j=1}^b
+                  \left(\max_{j\le g\le b}\lambda_g-p\right)_+ .
+\end{equation}
+
+If the extra site lies off the grid, it must be the midpoint of
+any nonintrinsic triple it forms with two core sites. Indeed the
+grid then meets the hull in a proper sublattice, and only one
+site of the hull can lie off the grid. This costs at most
+\(\floor{k/2}\) pairs. Hence only \(k=m\) can incur a loss.
+For even \(d\) all rows with such a midpoint lie on one line
+of pitch \(d/2\), by intersection. Each owner of a midpoint \(x\)
+contains \(x\pm d/2\). If two owners shared another core term,
+their AP intersection would contain \(x+d\) or \(x-d\), a second
+site off the grid. Thus their cores must extend the flanking
+pair in opposite directions, each on just one side. A midpoint
+has at most two owners. If it has two, each loses just one pair.
+Since \(\ell\ge8\) and \(m=\ell-1\) give \(2\le\floor{m/2}\),
+one allowance covers both cases. Counting the possible interior
+sites of the line, add
+\[
+          \floor{m/2}(\floor{2N/d}-1)
+\]
+for each even \(d\le N/(m-1)\) to the sum of
+\eqref{eq:aligned} over the applicable pitches. This defines the
+total shortfall and proves \eqref{eq:sitetriples}.
+
+\subsection{Pairs and triples covered by intervals}\label{bridge:ordinary}
+
+Reflect if necessary to obtain a common pivot \(w\ge0\) of the
+spans. Measure interval arms from this pivot. If the ordinary
+intervals have maximum arms \(a,b\), the two extremes cover
+\(D_3(a+1)+D_3(b+1)\) nonarithmetic triples on opposite sides.
+Each occupied interval with arms \(i,j\) adds at least
+\[
+ c(i,j)=\begin{cases}
+ i+j-1-[2\mid i+j]&ij>0,\\
+ 0&ij=0
+ \end{cases}
+\]
+new triples with those endpoints. Brackets denote indicators.
+Thus, for \(P_0\) such intervals of minimum length \(m_0\)
+and any nonnegative price per interval,
+\begin{equation}\label{eq:interval}
+ uP_0-Y\le K_u(a,b;m_0)=
+ \sum_{\substack{0\le i\le a,\ 0\le j\le b\\1+i+j\ge m_0}}
+        (u-c(i,j))_+-D_3(a+1)-D_3(b+1).
+\end{equation}
+For \(P_0=0\) allow zero. We may count in \(Y\) only triples
+covered by the intervals in question.
+
+The next estimate applies for every displacement \(w\) both
+through order 151 and above it. It is particularly useful for
+large \(w\). Let \(F\) count genuine rooted rows and \(O\)
+ordinary omitters. Let \(U\) be the union of the ordinary omitters and
+\(\mathcal D\) the set of pairs in \(U\) strictly enclosing an ordinary omitter.
+If \(O>0\), then \(w>0\) and
+\(U=[w-a,w+b]\) with \(0\le a<w,\ b\le N-w\).
+Hence \(\card{\mathcal D}\le R(a,b;\ell)\), since the sites of each
+pair strictly straddle \(w\) and differ by at least \(\ell+1\). Put
+\[
+            \Lambda=R(a,b;\ell)+2(a+b+1)
+\]
+and use zero if \(O=0\). Let \(X'\) count the pairs in \(X\)
+outside \(\mathcal D\). Then
+\begin{equation}\label{eq:half}
+       2(C+O)+X'\le W+\min(2O,\Lambda).
+\end{equation}
+For the first term of the minimum use \eqref{eq:sitepairs}.
+For the second, Lemma~\ref{lem:enclosure} assigns absent intervals
+to some crooked rooted rows. Each remaining row gives two private
+pairs outside \(\mathcal D\), except at most \(\floor{3N/4}\)
+giving one each. To the \(\binom N2-\card{\mathcal D}-X'\)
+available pairs add twice the joint allowance
+\(\card{\mathcal D}+\card U\) for assigned intervals and ordinary
+omitters.
+
+\paragraph{Counting primitive pairs}
+We next bound the gain from genuine rooted rows after paying
+for the exterior pairs they cover. At pitch \(d\le N/3\) use
+units of \(d\) and put \(H=\floor{N/d},\ \rho=\ceil{w/d}\).
+If this pitch occurs among rooted rows, their maximum arms
+\(i,j\) satisfy \(i+j\le H,\ j\ge\rho\). Consider all intervals
+through \(0,\rho\) in \([-i,j]\) of length at least four.
+Count only exterior pairs with coprime coordinates, so their
+gcd in the original units is \(d\) and distinguishes pitches. With
+\[
+ \begin{aligned}
+ A(i,j)&=\#\{1\le u\le i,\ 1\le v\le j:\gcd(u,v)=1\},\\
+ M(i,j)&=\floor{A(i,i)/2}+\floor{A(j,j)/2}+A(i,j),
+ \end{aligned}
+\]
+the full interval contains \(M(i,j)\) such pairs, since
+\((1,1)\) is the only possible coprime diagonal entry on one side.
+
+For \(\rho\ge2\) subtract
+\(A(\rho-1,j)-A(\rho-1,\rho-1)-1\) from \(M(i,j)\).
+Otherwise subtract zero. The result \(M'(i,j)\) excludes
+every positive pair that could enclose an ordinary omitter.
+Indeed, such a pair must straddle the pivot. We retain the
+pair \(\rho-1,\rho\) since an interval strictly between its
+sites misses every rooted row of this pitch. Define
+\[
+ \Delta(w)=\sum_{d=1}^{\floor{N/3}}
+  \max\left(0,\max_{\substack{i,j\ge0,\ i+j\le H\\j\ge\rho}}
+          \{2R(i+1,j+1-\rho;4-\rho)-M'(i,j)\}\right),
+\]
+taking zero if there are no choices. Then \(2F-X'\le\Delta(w)\).
+
+To see this, the extreme rooted progressions cover all same-side
+pairs and all mixed pairs with positive endpoint at most \(\rho\).
+Each uncovered mixed pair determines a distinct missing interval
+by its endpoints, except possibly \((-1,1)\) at \(\rho=0\).
+If that pair is uncovered, no actual interval on the line
+strictly crosses zero. Both arms then reach at least three,
+so the slot with endpoints \(-2,2\) is missing. Its nonprimitive
+endpoint pair leaves it free to pay for \((-1,1)\). Thus each
+missing interval costs at least as much as the possible loss
+in covered pairs.
+
+Weight the two bounds in \eqref{eq:half} by
+\(v/t,1-v/t\), respectively. Applying \eqref{eq:interval} to the
+ordinary omitters then gives
+\begin{equation}\label{eq:distant}
+\begin{split}
+ \card\F\le{}&\sum_{d=2}^{\floor{N/(\ell-1)}}
+                   S(1+\floor{N/d},\ell)
+ +\frac{W+\Delta(w)}2+\frac{D_3(n)+D_0}{t}\\
+ &+\frac1{2t}\max\left(0,
+      \max_{\substack{0\le a<w\\0\le b\le N-w}}
+       \min_v\{(t-v)\Lambda+2K_v(a,b;\ell)\}\right).
+\end{split}
+\end{equation}
+Use \(v=0,t\) and \(v=\min(t,\floor{cN})\) for
+\(c=1/2,2/3,3/4\). At \(w=0\) set the last maximum to zero.
+The first sum bounds nonordinary genuine omitters by
+Lemma~\ref{lem:stock}. The first inequality in
+\eqref{eq:sitetriples} bounds the crooked omitters without
+any allowance for the rooted rows.
+
+\subsection{Orders 152--675}\label{bridge:upper}
+
+When the displacement bound does not suffice, we retain the root
+position. Let \(a,b\) count board sites to the left and right of
+zero, with \(a+b=N,\ b\ge w\). There are at most \(R(w,b-w+1;\ell)\)
+ordinary omitters. Put \(v_0=\min(V(r'),\floor{W/2})\).
+
+For ordinary rooted intervals with maximum arms \(i,j\),
+\(i+j=k\), there are at most \((1+i)(1+j-w)\) slots. Allow
+all lengths. Each uncovered exterior pair in the union forces a
+distinct missing slot, increasing the bound on the number of crooked
+rooted rows by at most half a unit before rounding. Balance the
+rectangle dimensions subject to their upper bounds. The ordinary
+rooted count plus \(C\) is then at most
+\[
+ Z(k)=z(k+2-w-z)+
+       \min\big\{v_0,\floor{(W-\tbinom k2)/2}\big\},
+ \qquad z=\min\{\floor{(k+2-w)/2},a+1,b-w+1\}.
+\]
+Hence \(P+C\) is at most
+\begin{equation}\label{eq:joint}
+ J=R(w,b-w+1;\ell)+
+ \min\left\{v_0+R(1+a,1+b-w;4-w),\
+                \max\big(v_0,\max_{w\le k\le N} Z(k)\big)\right\}.
+\end{equation}
+
+To compute the maximum, let \(k_0\) be the largest \(k\) with
+\(\binom k2\le W-2v_0\), projected onto \([w,N]\).
+Up to this point the product increases. Afterwards twice the
+product less \(\binom k2\) has increment
+\[
+   2\min\{\floor{(k+3-w)/2},a+1,b-w+1\}-k .
+\]
+This is nonpositive for \(w\ge3\). For \(w\le2\) it is
+nonnegative up to \(2\min(a+1,b-w+1)\), then nonpositive.
+Rounding down preserves these monotonicities. Test the dividing
+point and its successor, and for \(w\le2\) also the turning point
+and \(N\), projecting each argument onto the stated range.
+
+For \(G'\) use the same root position at every pitch.
+If the residue line misses zero, use \(S(1+\floor{N/d},\ell)\).
+Otherwise in pitch units the board has arms
+\(i=\floor{a/d},j=\floor{b/d}\). The intervals on this line share
+a site \(0\le z\le j\) after a possible reflection. Counting
+rooted intervals and omitters separately gives the bound
+\[
+       R(1+i,1+j-z;4-z)+R(z,j-z+1;\ell).
+\]
+Maximize over \(z\), the interchange of \(i,j\) and the
+residue choices. Sum for \(2\le d\le N/3\) to obtain \(G_0\).
+
+To use the covered triples as well, take
+\(K(u)=\max_{i+j\le N}K_u(i,j;1)\) over nonnegative arms,
+including the nonnegative value at zero.
+Apply \eqref{eq:sitetriples} in the form
+\[
+ \begin{split}
+ t\card\F
+ &\le D_3(n)+D_0+2N+tG'+(uP-Y)+(u-3)C+(t-u)(P+C)\\
+ &\le D_3(n)+D_0+2N+tG_0+K(u)+(u-3)v_0+(t-u)J .
+ \end{split}
+\]
+Take the better of the bounds for \(u=t,\min(t,n)\).
+In the finite calculation we first apply \eqref{eq:distant},
+then test the last inequality at every root position for each
+remaining displacement.
+
+\paragraph{Grouping orders and sizes}
+For orders \([l,n]\) in one row of the table, embed each board
+in a board of order \(n\). By monotonicity the common target
+\(B(l)-l+1\) suffices. At threshold \(\ell\) start with \(r'=\ell\).
+Increasing \(r'\) raises the second bound after division by \(t\)
+by at most \(V(r')-V(\ell)\). Indeed this bounds the increases
+in both \(v_0,J\), and the displacement test is unchanged.
+Extend the size range as far as the integer slack permits,
+resuming at \(r'+1\) until the ranges cover all sizes through
+\(N\). Subdividing groups of orders as needed gives the following
+counts.
+\[
+\begin{array}{@{}rrrrrr@{}}
+\toprule
+\text{last order}&249&379&450&575&675\\\midrule
+\text{groups}&50&34&9&12&8\\
+\text{size ranges}&342&231&71&87&39\\
+\bottomrule
+\end{array}
+\]
+
+\subsection{Orders 15--151}\label{bridge:lower}
+
+For shorter boards we again start with \eqref{eq:distant}. To count
+the covered pairs and triples together, give them relative prices.
+For integers \(0\le2h\le t-3\) put \(J=t-3-2h\).
+Equations \eqref{eq:sitepairs} and \eqref{eq:sitetriples} give
+\begin{equation}\label{eq:jointprice}
+ t\card\F\le D_3(n)+D_0+2N+hW+JV(r')
+                   +t(P+G')-hX-Y .
+\end{equation}
+Thus we may deduct \(h\) per covered pair and one per covered
+nonarithmetic triple. We first count those covered by ordinary
+intervals and then count new contributions from other pitches.
+
+\paragraph{Ordinary intervals}
+If some ordinary interval is rooted, write \([-a,w+j]\)
+for the ordinary union and \([-a,b]\) for the union of the rooted
+ordinary intervals. Consider all \(a,j\ge0,\ a+w+j\le N,\ w\le b\le w+j\),
+with \(b=j\) when \(w=0\). The extreme intervals give fixed deductions
+\[
+       D_3(a+w+1)+D_3(j+1)+h\left(\binom a2+\binom b2+aw\right).
+\]
+The two rooted extremes cover all same-side pairs in their
+union and the mixed pairs reaching at most \(w\) on the
+right. Give each slot \([l,r'']\) reward
+\[
+       \left(t-c(w-l,r''-w)-h[l<0,\ r''>w]\right)_+ .
+\]
+Use rooted slots \(-a\le l\le0,\ w\le r''\le b\) of length
+at least four and omitting slots
+\(1\le l\le w,\ w\le r''\le w+j\) of length at least \(\ell\).
+The charged endpoint pairs are distinct and new. The ordinary
+contribution is bounded by the sum of the rewards less the fixed
+deductions.
+
+Before maximizing over \(b\) we can also reduce the allowance for
+crooked rooted rows. Put \(\Gamma(g)=\min(g-1,2I(g))\),
+where \(I(g)\) counts incomparable divisor pairs of \(g\).
+If the rooted ordinary intervals containing a contact at distance
+\(g\) have union length \(L\), that contact has at most
+\(n-L+\Gamma(g)\) crooked rooted owners by Lemma~\ref{lem:support}
+and \eqref{eq:cover-price}. To sharpen the bound on \(C\), fix a
+shortest omitter \(S\).
+\begin{itemize}
+\item If \(S\) meets \([1,w]\), take a contact there first.
+All rooted ordinary intervals contain it, so we save at least
+\(J(a+b-1-\max_{1\le g\le w}\Gamma(g))_+\)
+from \(JV(r')\).
+\item Otherwise take the nearest contacts \(-g\) in
+\([-a,-1]\) and \(g'\) in \([w+1,b]\) first, when present,
+in either order. Each has initial allowance at least \(n-3\).
+The intervals reaching them have union lengths at least
+\(1+a+w\) and \(1+b\), respectively. On the left save
+\(J(a+w-2-\Gamma(g))\) plus the rewards of slots
+\([-i,w]\) with \(1\le i<g\). On the right save
+\(J(b-2-\Gamma(g'))\) plus the rewards of \([0,j']\)
+with \(w\le j'<g'\). The lists of slots are disjoint, and each listed
+slot misses \(S\). On a side with no contact save only the missing
+rewards over its full extent. Minimize each side's saving over the
+possible contacts and their absence, then add the positive parts.
+\end{itemize}
+Take the smaller saving from the two cases before maximizing over
+\(b\). For \(w=0\) only the second case applies.
+
+If there is no rooted ordinary interval use \(K_t(i,j;\ell)\) for
+\(0\le i<w\), \(0\le j\le N-w\), where \(w-i,w+j\) are the
+extremes of the ordinary union. Allow an empty union with
+\(i=j=0\) and score zero even at \(w=0\). At \(w=0\) additional
+choices with \(i=0\) and no slot rewards are harmless.
+
+\paragraph{Other pitches}
+The ordinary union spans \(U\) gaps, where \(U=a+w+j\) or
+\(i+j\) respectively. For \(d\ge2\) set
+\(H=\floor{N/d},\ \rho=\ceil{w/d},\ q=\floor{U/d}\).
+Count primitive pairs as above, and triples whose successive gaps
+in pitch units are coprime. The gcd in the original units again
+distinguishes pitches. To avoid any previous deduction, require
+a site outside the ordinary union, except for pairs when no rooted
+ordinary interval exists.
+
+If the maximum rooted arms at this pitch sum to \(k\), then
+\(3\le k\le H\), \(k\ge\rho\). For endpoints at distance \(v\ge3\)
+in pitch units, exactly \(\varphi(v)\) interior terms give
+primitive triples, all nonarithmetic. Give each such triple the
+smaller weight of one and \((t-h)/\varphi(v)\). Define
+\[
+ T_h(k)=\sum_{v=3}^k(k+1-v)\min(\varphi(v),t-h),\qquad
+ M_-(k)=\min_{i+j=k}M(i,j),\quad M_+(q)=\max_{i+j\le q}M(i,j).
+\]
+Use \(M_+(q)=0\) if no rooted ordinary interval exists.
+The full rectangle of rooted intervals through \(0,\rho\) includes
+the interval spanning both arms. At most \(q\) gaps on this line lie
+in the ordinary union. Thus the rooted reward less new charges is
+bounded by the maximum of zero and the following values over \(k\).
+\begin{equation}\label{eq:gridreward}
+ tS(k-\rho+1,\max(1,4-\rho))
+      -h(M_-(k)-M_+(q))_+-(T_h(k)-T_h(q))_+ .
+\end{equation}
+Call the bound \(B_d\). Shorten the right arm by \(\rho\) and
+balance the arms to count slots. By the extreme intervals,
+any uncovered primitive triple straddles both required sites.
+Assign it to the missing slot with its endpoints. Each missing
+slot accounts for at most \(h+(t-h)=t\) in pair and triple charges.
+The exceptional slot \((-1,1)\) contains no nonarithmetic triple,
+so its pair charge fits in the spare \(h\) at \((-2,2)\) as before.
+
+\paragraph{Two bounds for the nonordinary reward}
+Let \(L\) count sites left of zero, \(R'=N-L\), and set
+\(a_*=a\) if rooted ordinary rows exist and zero otherwise.
+Then \(a_*\le L\le N-w-j\). Set
+\[
+ f_d=S(H+1,\ell),\quad c_d(R')=(1+\floor{R'/d}-\rho)_+,
+ \quad o_d(R')=R(\floor{w/d},c_d(R');\ell-[d\nmid w]).
+\]
+Here \(o_d\) counts omitting slots on the line through zero.
+For integral \(w/d\) the left endpoints range from one through
+\(w/d\) and the right endpoints from \(\rho\) through
+\(\floor{R'/d}\). For nonintegral \(w/d\) a slot must contain both
+flanking terms, accounting for the shift. On a residue line missing
+zero every slot is omitting, so at most \(f_d\) are occupied.
+
+If a pitch-two row has parity opposite to zero, every even pitch
+must avoid the residue of zero, since all rows meet that row.
+In this case set \(M_d(u,v)=v\) on even pitches. Otherwise set
+\(M_2(u,v)=u\). At all remaining pitches use \(\max(u,v)\).
+Take the smaller of the two estimates below, summing over
+\(2\le d\le N/3\) with \(C_d=c_d(N-L)\).
+\begin{align*}
+ &\sum_d M_d\big(\min(B_d+t\,o_d(N-a_*),tS(H+1,4)),t f_d\big),\\
+ &t\max_{a_*\le L\le N-w-j}
+      \sum_d M_d\big(R(1+\floor{L/d},C_d;4-\rho)
+                             +o_d(N-L),f_d\big).
+\end{align*}
+The first estimate uses \eqref{eq:gridreward} to charge new pairs
+and triples, allowing a different board position at each pitch.
+The second counts slots at one common position without these charges.
+
+Combine the ordinary and nonordinary scores to bound
+\(t(P+G')-hX-Y\) in \eqref{eq:jointprice}. Subtract the contact
+correction from the sum of this bound and \(JV(r')\).
+For each choice of ordinary extents and parity minimize the
+resulting right side over
+\[
+ h=\floor{(t-3)/2},\qquad h=\floor{ct/100},\quad
+ c\in\{0,10,12,15,20,25,35,48\},\quad 2h\le t-3 .
+\]
+For an integer target \(B_0\) the right side must be at most
+\(t(B_0+1)-1\) to certify the bound. At fixed price solve for the
+largest admissible \(V(r')\) by dividing by \(J\). At \(J=0\) the
+inequality holds either for all values or for none. Maximize the
+allowance over prices and minimize over extents, parities and
+remaining pivots. Check that the result is at least \(V(\ell)\),
+take the largest admissible \(r'\le N\), and resume at \(r'+1\).
+The 219 checks of orders and targets cover 510 size ranges and
+\(22\,977\) pivot values counted with multiplicity. This proves the
+finite part of Lemma~\ref{lem:bridge}.

@@ -1,0 +1,417 @@
+\section{Rows through a fixed progression}\label{sec:grids}
+
+We adapt Wu's method~\cite{Wu} to count crooked rows through a
+fixed AP and the deletions needed to make them progressions.
+A private site can pay for a row or a deletion. Once all sites are
+shared, divisibility determines the intersection pitches and
+limits repeated charges.
+
+\subsection{Grids and their orders}
+
+Fix an AP \(A\) of \(k+1\) sites and pitch \(g\), with \(k\ge1\).
+Translate and divide by \(g\), so \(A=\{0,1,\ldots,k\}\) on a
+board of mesh \(1/g\). In \([0,k]\) the grid of order \(b\mid g\)
+consists of multiples of \(1/b\). The points with reduced
+denominator \(b\) form its \emph{layer}. For \(b>1\) this layer has
+\(k\varphi(b)\) sites, where \(\varphi\) is Euler's totient.
+Layer one is \(A\).
+
+A nonempty legal family of crooked rows through \(A\) is \emph{terminal}
+if every site used off \(A\) occurs in at least two rows.
+
+\begin{lemma}\label{lem:orders}
+In a terminal family the trace of row \(i\) on \([0,k]\) is the
+union of the layers indexed by a divisor-closed set \(D_i\).
+Put \(r_i=\operatorname{lcm}D_i\), \(D=\bigcup_i D_i\).
+Then the intersection of distinct rows \(i,j\) has pitch
+\(1/\gcd(r_i,r_j)\), every site of row \(i\) is a multiple of
+\(1/r_i\), and
+\[
+ D_i=\{b\in D:b\mid r_i\}.
+\]
+At least two different primes belong to \(D\).
+\end{lemma}
+\begin{proof}
+Each site off \(A\) belongs to an AP intersection through
+\(A\), so denominator \(b\) forces the full grid of order \(b\)
+in \([0,k]\). The common layers of two rows form a grid of order
+dividing both \(r_i,r_j\). Divisor closure puts every prime power
+dividing both orders in both layer sets. This proves the pitch
+formula and places all shared exterior sites on the stated grids.
+If \(b\in D\) divides \(r_i\), apply the formula with a row
+containing layer \(b\) unless \(i\) already contains it.
+
+If all orders were comparable, the intersections with a row of
+least order would have a common pitch, contain \(A\) and cover
+that row, making it an AP. Thus \(D\) contains at least two primes.
+\end{proof}
+
+Call row \(i\) \emph{principal} if \(r_i\in D_i\). Its internal
+grid then extends to a maximal run of pitch \(1/r_i\) in the row.
+All sites of the row outside this run lie outside \([0,k]\).
+For a nonprincipal row choose a missing divisor \(b\) of \(r_i\)
+minimal under divisibility. It is absent from \(D\) and divides
+no other row order by Lemma~\ref{lem:orders}, so these choices are
+distinct. Every proper divisor of \(b\) lies in \(D\), and \(b\)
+cannot be a prime power.
+
+\subsection{Repeated selections}
+
+We charge principal rows to sites off their runs. To bound the cost
+of repeated use of a site we need only the grid and pitch rules,
+so the next lemma also applies before private sites are removed.
+
+\begin{lemma}[Repeated selections]\label{lem:selections}
+Let \(D\) be a divisor-closed set of divisors of \(g\). Suppose
+each selecting row \(i\) has the full grid of order \(r_i\in D\)
+as its trace on \([0,k]\), and distinct selecting rows \(i,j\)
+intersect in an AP of pitch \(1/\gcd(r_i,r_j)\).
+A reserved row, if present, contains \(A\), makes no selections
+and, for one fixed \(x\mid g\), intersects each selector \(i\)
+in an AP of pitch \(1/\gcd(x,r_i)\).
+
+Row \(i\) selects at most \(q\) units in total at its own sites
+outside its maximal run of pitch \(1/r_i\) through \(A\), with at most
+\(c(z)\) units at site \(z\). Take integer capacities \(q\ge1\)
+and \(0\le c(z)\le c_*\). Then rows selecting the same site have
+pairwise incomparable orders under divisibility.
+
+To leave at most one selector per site and none at sites of the
+reserved row, it suffices to discard at most \(L^*_x(D)\) units
+as in \eqref{eq:cover-price}. Without reservation take \(x=0\)
+or use \(L_\pi(D)\) in \eqref{eq:prime-price} for any prime \(\pi\).
+In both bounds multiply the floor in \eqref{eq:room} by \(c_*\).
+For ordinary selections \(c(z)=c_*=1\).
+\end{lemma}
+\begin{proof}
+Group the units taken by one row at one site into a selection.
+If two rows select the same site and their orders are comparable,
+their intersection connects the site to the run of the row of
+smaller order, a contradiction.
+
+First suppose there is no reserved row.
+Fix a prime \(\pi\) and let \(\nu_i\) be the \(\pi\)-adic valuation
+of \(r_i\). At a site \(z\) selected by row \(i\), call another
+selecting row \(j\) a witness if it contains \(z\) and
+\(\nu_j\ge\nu_i\), whether or not it selects \(z\). Keep the
+unwitnessed selections, which cannot coincide. For each remaining
+selection choose a witness \(j\) maximizing \(u=\gcd(r_i,r_j)\) numerically.
+Then \(u<r_i\), since equality would connect \(z\) to the run of
+row \(i\). Assign the selection to \((u,p)\) for any prime \(p\)
+dividing \(r_i/u\). Thus \(p\ne\pi\) and \(up\in D\) by divisor closure.
+
+For fixed \(u,p\) at most one row contributes on each side of \(A\).
+Indeed, for two such rows both selected sites lie on the
+\(1/u\)-grid, so the intersection witnessing the farther selection
+contains the nearer site, even in a tie. Both orders have valuation
+\(\nu_\pi(u)\). The row selecting the farther site thus witnesses
+the nearer selection with gcd divisible by \(up>u\), contradicting
+maximality.
+For \(c_*=1\), each \((u,p)\) accounts for at most
+\begin{equation}\label{eq:room}
+ w_u=\min\left(2q,\left\lfloor\frac{(N-kg)u}{g}\right\rfloor\right)
+\end{equation}
+units. The floor bounds the number of exterior grid sites on
+both sides together, so for general \(c_*\) only the floor is
+multiplied by \(c_*\). The discarded units number at most
+\begin{equation}\label{eq:prime-price}
+ L_\pi(D)=\sum_{u\in D}w_u
+ \#\{p\text{ prime}:p\ne\pi,\ up\in D\}.
+\end{equation}
+
+For the second estimate form, for each \(u\in D\), a graph on
+the strict multiples of \(u\) in \(D\), joining \(r,t\) if
+\(\gcd(r,t)=u\). Let \(C_u(0)\) be the minimum vertex cover size.
+With a reserved row of order \(x\), let \(C_u(x)\) be this minimum
+when the cover must include all vertices \(r\) with
+\(\gcd(r,x)=u\). The reserved row need not be principal. At most
+\begin{equation}\label{eq:cover-price}
+ L^*_x(D)=\sum_{u\in D} w_u C_u(x)
+\end{equation}
+units need be discarded, taking \(x=0\) without reservation.
+For each coincidence discard a selection at a covered endpoint.
+Also discard selections at sites of the reserved row. Charge each
+discard only once. Incomparability makes the gcd strictly smaller
+than both orders. Similarly, a selection on the reserved row has
+\(\gcd(r,x)<r\), since equality would extend the selector's run.
+Each discarded site lies on the \(1/u\)-grid of the intersection.
+For fixed \(r,u\) only one row per side incurs discards. Otherwise
+the intersection through the farther site puts the nearer site in
+both rows of order \(r\), extending the nearer run. This gives the same
+factor \(w_u\).
+\end{proof}
+
+For Wu's sparse bound~\cite[p.~42]{Wu} the first estimate suffices.
+
+\begin{lemma}[Sparse bound of Wu]\label{lem:sparse}
+For a family \(\mathcal D\) of crooked rows through an AP \(A\)
+of at least two sites,
+\[
+ \card{\mathcal D}\le
+ \card*{\left(\bigcup_{R\in\mathcal D}R\right)\setminus A}.
+\]
+\end{lemma}
+\begin{proof}
+Repeatedly remove a row with a private site off \(A\), charging
+it to that site. Any nonempty remainder is terminal. Each principal
+row there selects one site off its run. Apply
+\eqref{eq:prime-price} with \(q=1\) and \(\pi=2\). Charge the retained
+selections to their distinct exterior sites and each discard to
+layer \(up\). Layer \(b>1\) receives at most twice its number of
+distinct odd prime factors.
+
+Charge each nonprincipal row to the occupied odd layer obtained
+by removing the full power of the least prime \(p\) from its
+missing divisor, leaving \(b>1\). For fixed \(b,p\) at most one
+\(bp^a\) contributes, since these divisors are comparable and each
+chosen divisor divides only its owner's order. For odd \(b\) of
+least prime factor \(\ell\) this adds at most the number of primes
+below \(\ell\).
+
+With one possible transfer, \(\varphi(b)\) sites per layer suffice.
+For even \(b\) with \(j\) distinct odd prime factors,
+\(\varphi(b)\ge 2^j\ge2j\). For an odd prime \(b\ge5\) there are at
+most \(b-3\) smaller primes, omitting 1 and 4. For an odd prime power
+of exponent at least two, \(\varphi(b)\ge\ell(\ell-1)\) suffices. For
+\(j\ge2\) distinct odd prime factors of an odd \(b\) we have
+\(\varphi(b)\ge(\ell-1)4^{j-1}\ge2j+\ell-2\). At \(b=3\) a third
+charge requires a missing divisor \(3\cdot 2^a\), so layer 2 is
+present and its unused unit pays for it. Since \(k\ge1\), the
+internal layers cover all charges beyond the distinct exterior sites.
+\end{proof}
+
+\paragraph{First contacts}
+Suppose crooked rows through \(x\) avoid \(i\) specified sites
+and meet a list of \(a\) further distinct sites other than \(x\).
+Assign each row to its first contact, numbering the list from
+zero. At contact \(j\) two sites are prescribed and \(i+j\) are
+excluded. Lemma~\ref{lem:sparse} bounds the total count by
+\[
+ V_i(a)=\sum_{j=0}^{a-1}(n-i-j-2)=a(n-i-2)-\binom a2 .
+\]
+
+\subsection{Charging the distance to a progression}
+
+Let \(\delta(R)\) be the minimum number of deletions from \(R\)
+yielding an AP. Write \(\delta_A(R)\) for the minimum when the AP must
+contain \(A\), and \(\delta_{xy}\) for \(A=\{x,y\}\). With marks
+including \(A\), let \(\delta_A^0\) minimize the cost of obtaining
+an AP containing \(A\) when deleting marked sites is free. Put
+\[
+ W_q(\mathcal C)=\sum_{R\in\mathcal C}\min(q,\delta(R)),
+ \qquad q\in\Z,\quad q\ge1 .
+\]
+We write \(W_q\) when the collection is clear. At \(q=1\)
+it counts crooked rows.
+
+The correction to the counting bound depends on which layers
+remain after removing private sites. With \(g,k\) as above,
+consider divisor-closed sets \(D\) of divisors of \(g\) containing
+at least two primes. Exclude \(D\)
+if a layer other than \(A\) uses a forbidden internal site.
+For each remaining \(D\) put \(h_0=\operatorname{lcm}D\) and let
+\(\partial D\) consist of the divisors of \(h_0\) outside \(D\)
+whose proper divisors all lie in \(D\). Define
+\begin{align}
+ b_0(D)&=q\card{\partial D}-k\sum_{d\in D,\ d>1}\varphi(d)
+ +\min\left(L^*_0(D),\min_{\pi\in D\ {\mathrm{prime}}} L_\pi(D)\right),
+ \label{eq:bzero}\\
+ b_x(D)&=q\#\{d\in\partial D:d\nmid x\}
+          -k\sum_{d\in D,\ d\nmid x}\varphi(d)+L^*_x(D)
+           \qquad (x\mid h_0).
+ \label{eq:bx}
+\end{align}
+Any term of the minimum in \eqref{eq:bzero} gives an upper bound.
+To reserve a row through a chosen layer, for each divisibility-maximal
+\(v\in D\) put
+\[
+ X_v=\{x\mid h_0:v\mid x,\quad x=\operatorname{lcm}\{d\in D:d\mid x\}\},
+ \qquad
+ b_*=\min_v\max_{\substack{x,y\in X_v\\ \gcd(x,y)=v}}\min(b_x,b_y).
+\]
+Equal entries are allowed. Enlarging \(X_v\) to all divisors of
+\(h_0\) also gives a valid bound.
+
+\begin{lemma}[Grid bound]\label{lem:grid}
+Consider rows containing \(A\), with at most \(U\) unmarked
+sites available in total. Assume that any marked site internal to the
+span of \(A\) but outside \(A\) is absent or private among
+the rows being charged. In enumerating \(D\) forbid all such
+marks as well as unavailable sites. For integer charges satisfying
+\[
+ 0\le c_R\le\min(q,\delta_A^0(R)),\qquad
+ \#\{\text{unmarked sites in }R\}-c_R\ge S,\qquad 0\le S\le U,
+\]
+we have
+\begin{equation}\label{eq:reserve}
+ \sum_R c_R\le U-S+\max\bigl(\{0\}\cup
+      \{\min(b_0(D)+S,b_*(D)):D\text{ allowed}\}\bigr).
+\end{equation}
+One may omit the reservation, using \(U+\max(\{0\}\cup\{b_0(D)\})\).
+\end{lemma}
+
+\begin{proof}
+Remove private sites off \(A\), paying one outstanding unit of
+the owner's charge, if any, for each unmarked site removed. This
+preserves pairwise intersections. The minimum deletion cost falls
+by at most the cost of the site since any remaining AP was available
+before deletion. Drop AP rows and repeat until neither step applies.
+Payments use distinct sites outside the terminal union.
+
+If all rows disappear, reserve the original unmarked sites of the
+last row and pay its original charge directly. No other row could
+use these sites for payment, since each was still present or already
+removed as private. This gives \(U-S\), also for the empty family.
+
+Otherwise apply Lemma~\ref{lem:orders}. Each nonprincipal row has
+its own missing divisor in \(\partial D\) and costs at most \(q\).
+Each principal row selects distinct unmarked sites off its run,
+one per remaining unit. There are enough since the run is an AP.
+Pay once per distinct site and use \eqref{eq:prime-price} or
+\eqref{eq:cover-price} for the rest. All terminal layers other than
+\(A\) are unmarked and unused by these or earlier payments, giving
+\(U+b_0(D)\).
+
+Alternatively, reserve a surviving row of order \(x\) and pay
+its original charge directly, saving at least \(S\) as above.
+Terminal layers with indices not dividing \(x\) miss even the
+original reserved row. Indeed, a site surviving in another row
+could never have been private to the reserved one. By the same
+argument, selections on the original reserved row also lie in its
+terminal part, so \eqref{eq:cover-price} applies. No other
+nonprincipal row can charge a divisor of \(x\). Combining these
+terms as in \eqref{eq:bx} gives \(U-S+b_x(D)\).
+
+Each maximal layer \(v\) occurs in at least two rows by sharing.
+Their orders \(x,y\) lie in \(X_v\) and have gcd \(v\), since the
+intersection has grid order in \(D\) divisible by \(v\). Reserve
+whichever gives the better bound and minimize over maximal layers
+to obtain \(b_*\) for this \(D\). Together the estimates give
+\eqref{eq:reserve}.
+\end{proof}
+
+\paragraph{A correction independent of board length}
+For a gap \(g>1\) let \(\pi\) be its least prime factor.
+For \(b>1\) dividing \(g\), let \(\rho_g(b)\) count the distinct
+prime factors of \(g\) below the least prime factor of \(b\),
+and let \(\eta_g(b)\) count the distinct prime factors of \(b\)
+other than \(\pi\). Put
+\begin{equation}\label{eq:rough}
+ H_q(g)=\sum_{1<b\mid g}
+     \bigl(q(\rho_g(b)+2\eta_g(b))-\varphi(b)\bigr)_+,\qquad H_q(1)=0.
+\end{equation}
+With just the pair marked, its total clipped charge is at most
+\(U+H_q(g)\). Assign missing divisors to layers as in
+Lemma~\ref{lem:sparse}, at cost at most \(q\) each. In
+\eqref{eq:prime-price} use \(\pi\) even if absent, charging \((u,p)\)
+to \(up\). This costs at most \(2q\eta_g(b)\) per layer. Subtract the
+occupied layer sizes and take positive parts to obtain
+\eqref{eq:rough}. At \(q=1\) we may set \(H_1\) to zero by
+Lemma~\ref{lem:sparse}.
+
+\subsection{Savings from ordinary intervals}
+
+\begin{lemma}\label{lem:support}
+Let \(x<y\) have gap \(g\). Suppose the crooked rows charged
+through this pair and a nonempty collection of ordinary rows
+through it together use at most \(V\) sites. Let \(\ell=g+1+v\)
+be the length of the union of the ordinary rows. Then
+\[
+ \sum_R\min(q,\delta_{xy}(R))\le V-\ell+R_q(g),\qquad
+ R_q(g)=\min\bigl(L^*_0(D),\min_{\pi\mid g,\ \pi\ {\mathrm{prime}}}L_\pi(D)\bigr),
+\]
+where \(D\) consists of all divisors of \(g\), \(k=1\), and
+\(R_q(1)=0\). One may use any individual bound in the minimum.
+In particular the right side is at most \(V-2+H_q(g)-v\),
+and at \(q=1\) it is at most \(V-2-v\).
+\end{lemma}
+
+\begin{proof}
+The traces of a charged row on the supporting intervals are APs
+agreeing between \(x,y\). Thus they have one pitch and their union
+is an AP. The internal grids determine the intersection pitch of
+any two charged rows. For each row select one distinct site per
+unit of clipped charge outside the maximal run extending its trace.
+These sites lie outside the supporting union, so
+Lemma~\ref{lem:selections} gives the first bound.
+
+In \eqref{eq:prime-price} the coefficient of \(w_{g/f}\) counts
+distinct prime factors of \(f\) other than \(\pi\). For \(\pi\)
+the least prime of \(g\), the costs \(2q\eta_g(b)\) over \(1<b\mid g\)
+sum to at most \(g-1+H_q(g)\), since the layer sizes sum to \(g-1\).
+At \(q=1\) each \(\varphi(b)\) covers \(2\eta_g(b)\) by the odd prime
+factor estimate in Lemma~\ref{lem:sparse}.
+\end{proof}
+
+\begin{corollary}\label{lem:local39}
+For \(n\le39\), consider rows through a fixed pair \(x,y\)
+with at most \(V\) sites available including the fixed points. Then
+\[
+ \sum_R\min(2,\delta_{xy}(R))\le V-1 .
+\]
+For a fixed AP \(A\) of at least three sites the corresponding
+bound is \(V-\card A\). For at least three prescribed sites that
+need not form an AP, the total deletion cost, clipped at two per
+row with no retention requirement, is at most \(\max(2,V-\lambda)\),
+where \(\lambda\)
+counts the prescribed sites. With ordinary support through a pair,
+the first bound improves to \(V-2-v\) in the notation
+of Lemma~\ref{lem:support}.
+\end{corollary}
+\begin{proof}
+For \(k\ge2\) the correction \(b_0\) is nonpositive at \(q=2\).
+We verify this by enumerating the admissible divisor-closed sets
+for \(k=2,\ n=39,\ 1\le g\le19\). Increasing \(k\) reduces the
+space outside the fixed AP and increases the layer deduction.
+Thus the grid bound gives the assertion for a fixed AP. If two
+or more rows contain the prescribed sites, each contains their
+AP hull, so the same bound applies to the hull. A single row
+costs at most two.
+
+For the support assertion we compute \(R_2(g)\le g-1\) at \(n=39\)
+for every gap and use monotonicity in \(n\). For
+\(k=1,\ n=39,\ 1\le g\le38\) the enumeration gives \(b_0\le1\)
+except at
+\[
+       g=6,\quad D=\{1,2,3\},\quad b_0=3 .
+\]
+
+In this exceptional case the terminal union uses three unmarked
+interior sites between \(0,1\). The only missing boundary divisor
+is 6, so at most one nonprincipal row contributes, at cost at
+most two. The principal
+orders are 2 and 3, since sharing makes an order-one row an AP.
+Principal selections are exterior integers, as the intersection
+witnessing a shared noninteger connects it to the run. For each
+order at most one row selects per side. A farther selection forces
+every intervening integer in its row, putting a nearer selection
+of that order on its owner's run.
+
+Let \(a\) count exterior integers in the terminal union and \(b\)
+exterior nonintegral half-integers. Each order makes at most
+\(\min(a,4)\) distinct selections. We claim at most \(a+b+2\)
+in total. This leaves room for the nonprincipal charge within
+the exterior sites, three interior sites and one extra unit.
+For \(b\ge2\) use \(2\min(a,4)\le a+4\). For \(b=0\) deleting
+the midpoint from an order-two row leaves consecutive integers,
+so this order makes at most two selections. For \(b=1\) only four
+order-two selections need checking, two per row on opposite sides.
+Both rows need two deletions and hence contain the exterior
+half-integer, adjacent to the pair by sharing. On its side the
+first exterior integer lies on the selecting row's run. Thus there
+are at least five exterior integers and eight selections fit within
+\(a+b+2\).
+\end{proof}
+
+For \(q=2,\ n\le39\) consider groups charged through fixed pairs,
+each bounded by \(V-1\) with its own site allowance. Assign each
+ordinary interval under consideration to one group whose pair it
+contains and whose exclusions it respects. For \(p\) assigned
+intervals the sum of bounds decreases by at least
+\begin{equation}\label{eq:small-root}
+ H(0)=0,\qquad H(p)=\floor{\sqrt{4p-1}}\quad(p>0).
+\end{equation}
+A group assigned intervals saves \(t=1+v\) and admits at most
+\(\floor{(t+1)^2/4}\) intervals by the endpoint count. This capacity
+vanishes at \(t=0\) and has nondecreasing increments, so concentrating
+all savings in one group maximizes it. Inverting gives \eqref{eq:small-root}.

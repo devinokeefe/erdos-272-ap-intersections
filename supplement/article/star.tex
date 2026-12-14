@@ -1,0 +1,670 @@
+\section{Large omitters when short rows are allowed}
+\label{sec:star}
+
+We now allow short rows through the chosen site.
+Lemma~\ref{lem:bridge} leaves room for a few pairs and triples.
+When there are many, the graph of triples restricts the omitters,
+and its missing edges pay for longer rows through the site.
+
+\begin{lemma}\label{lem:star}
+Suppose some site has an omitter and the shortest such omitter
+has size at least \(s_*(n)\) as specified below. Then
+\(\card\F\le B(n)\).
+For \(15\le n\le31\) take \(s_*=\ceil{2n/3}\).
+For \(32\le n\le239\) read the pairs of lines in order, using
+the value below the first endpoint at least \(n\).
+\[
+\begin{array}{@{}crrrrrrrrrrrrr@{}}
+\toprule
+ \text{end}&32&33&38&40&41&44&47&48&50&51&52&54&60\\
+ s_*&21&20&21&22&23&22&23&21&24&21&19&18&19\\\midrule
+ \text{end}&66&72&79&85&93&102&108&115&123&130&138&144&152\\
+ s_*&20&21&22&23&24&25&26&27&28&29&30&31&32\\\midrule
+ \text{end}&160&168&176&184&192&200&208&216&225&234&239\\
+ s_*&33&34&35&36&37&38&39&40&41&42&43\\
+\bottomrule
+\end{array}
+\]
+From order 240 onward take \(s_*=\ceil{\sigma_* N}\), with
+\[
+\begin{array}{@{}ccccc@{}}
+\toprule
+ n&240\text{--}299&300\text{--}499&500\text{--}999&\ge1000\\\midrule
+ \sigma_*&7/50&3/25&1/10&3/40\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+
+\subsection{The graph of actual triples}\label{star:graph}
+
+Use the notation of Section~\ref{sec:roots} with root zero,
+shortest omitter size \(s_0\), \(q=\floor{N/4}\) and \(P_0=\binom N2\).
+Every singleton, pair or triple is rooted by the size condition.
+A singleton would thus miss an omitter. Let \(p,T\) count pairs and
+triples respectively and \(y\) count crooked omitters. Replacing
+a sole omitter by the singleton at zero reduces that case to
+Lemma~\ref{lem:common}. Hence assume there are at least two omitters.
+
+If \(p+T\le N\), delete all pairs and triples. The shortest
+omitter is unchanged, so the \(B(n)-N\) thresholds of
+Lemma~\ref{lem:bridge} suffice. For \(n\ge676\) compare the
+thresholds at the start of each range, using monotonicity of
+\(N/\sqrt n\). We may therefore assume \(p\ge2\) or \(T\ge N\).
+
+If \(p\ge2\), all omitters contain the \(p\) nonroot sites of the
+pairs. The omitters' common intersection is an AP, obtained by
+intersecting the other omitters' traces on any one of them.
+Thus Lemma~\ref{lem:sparse} gives
+\begin{equation}\label{star:leaves}
+                          p+y\le N .
+\end{equation}
+
+On the nonroot sites take \(\{x,z\}\) as an edge whenever
+\(\{0,x,z\}\) is a row. Let \(m=P_0-T\) count missing edges.
+The nonroot sites outside any omitter form an independent set, so
+\begin{equation}\label{star:miss}
+                   m\ge\binom{N-s_0}2 .
+\end{equation}
+If there are at least \(N\) edges, delete the vertices of original
+degree at most one. Deleting \(a\) vertices loses at most \(a\)
+edges. The degree sum was at least \(2N\), so vertices remain and
+the edge-to-vertex ratio is still at least \(T/N\).
+Averaging endpoint degree sums over the remaining edges and
+applying Cauchy's inequality gives an edge \(xz\) with original
+degree sum at least \(4T/N\).
+
+At most \(N-2\) crooked omitters contain \(x,z\). Those missing
+\(x\) contain all its neighbors, hence number at most
+\(\max(1,N-1-\deg x)\) by the common-AP argument with zero and
+\(x\) deleted. The same holds for \(z\), and no omitter misses
+both. Thus \(y\le3N-2-4T/N\). Together with \eqref{star:leaves}
+this gives in both cases
+\begin{equation}\label{star:link}
+     y\le N+4m/N,\qquad
+     p+y\le\min(3N,N+1+4m/N).
+\end{equation}
+
+\subsection{Counting rows through the root}\label{star:root}
+
+By reflection take all ordinary omitters on the positive side of
+the root. Write \(U\) for their union, \(K=[c,v]\) for their
+intersection and \(k=\card K\). Let \(\mathcal Q\) consist of
+the pairs in \(U\) strictly enclosing an ordinary omitter. These
+are missing edges with one site below \(c\) and one above \(v\).
+Without ordinary omitters put \(\mathcal Q=\varnothing\).
+
+For \(0\le\theta\le1/2\) give capacity \(1-\theta\) to each missing
+edge outside \(\mathcal Q\). By privacy, each deficiency of a crooked
+rooted row of size at least four is a missing edge. Two such edges
+with this capacity pay for one row. By Lemma~\ref{lem:enclosure}
+any row falling short either receives an absent interval or has
+only one deficiency and needs an extra \(\theta\). By
+Lemma~\ref{lem:double} these extra payments total at most
+\(\theta\beta\). Assigned intervals and ordinary omitters
+together cost at most
+\begin{equation}\label{star:interval}
+                 \card{\mathcal Q}+1+\card U-k
+\end{equation}
+when ordinary omitters occur, zero otherwise.
+
+\paragraph{Opposite parity}
+A pitch-two omitter on the odd sites forces every rooted
+row to contain an odd site. In this \emph{opposite} case
+even-even pairs need only capacity \(\theta\).
+Indeed every crooked rooted row has a deficiency incident with
+an odd site. Choose an odd site \(x\) of least absolute value
+in the row. If the row contained every triple hull through zero
+and \(x\) formed with a third site of the row, every site would
+be a multiple of \(x\). Otherwise the gcd would give a nearer odd
+site. The hulls to the two extremes would then fill the progression.
+
+If all deficiencies incident with an odd site lie in \(\mathcal Q\),
+apply Lemma~\ref{lem:enclosure} to one of them. An AP trace would
+give an adjacent deficiency outside \(\mathcal Q\) at the odd
+endpoint, so an absent interval can be assigned.
+Otherwise a deficiency incident with an odd site and outside
+\(\mathcal Q\) pays \(1-\theta\). A second deficiency outside the
+enclosure pairs pays at least \(\theta\). If none exists, use the
+interval or single-deficiency allowance.
+
+\paragraph{The primitive pairs}
+Fix a pitch \(d\) occurring among genuine rooted rows of size at
+least four. Let \(a,b\) be their maximum left and right arms in
+pitch units and \(w\) a lower bound on each right arm.
+With ordinary omitters take \(w=\ceil{c/d}\) or \(w=\ceil{c'/d}\)
+for a common integer point \(c'\) of the spans, since \(c'\in K\).
+Otherwise use \(w=0\) or \(\ceil{c'/d}\) for a nonnegative
+lower bound \(c'\) on right endpoints.
+
+Count the exterior pairs of gcd \(d\) in the original units
+that are covered by a rooted progression of pitch \(d\)
+and do not form an AP triple with zero. They are missing edges
+and cannot be deficiencies. In the opposite case rooted pitches
+are odd, excluding even-even pairs. Put
+\(C(i,j)=\sum_{x=1}^i\sum_{y=1}^j[\gcd(x,y)=1]\).
+The full rectangle has \(F\) slots and \(D\) usable pairs, where
+\begin{align*}
+ F &= R(a+1,b+1-w;4-w),\\
+ D &=\floor{C(a,a)/2}+\floor{C(b,b)/2}+C(a,b)
+                   -[a\ge2]-[b\ge2]-[ab>0]\\
+   &\quad -[w\ge2]\big(C(w-1,b)-C(w-1,w-1)-1\big),
+\end{align*}
+omitting the last line for \(w<2\). The first three deductions
+remove AP triples. The last excludes positive pairs crossing
+between \(w-1\) and \(w\), except this consecutive pair.
+An interval strictly between its endpoints would miss every
+rooted row on the line. Thus all pairs in \(\mathcal Q\) are
+excluded. At \(w=2\) the consecutive pair is already deducted.
+
+The extreme rows cover all same-side pairs. All mixed pairs with
+positive index below \(w\) are covered by a row attaining the
+left arm \(a\). Each remaining mixed pair determines an endpoint
+slot of arm sum at least three. Thus completing the rectangle
+adds at most one charged pair per added row. The excess of
+actual rows over payments is at most
+\begin{equation}\label{star:angular}
+                        \big(F-(1-\theta)D\big)_+ .
+\end{equation}
+The gcd in the original units keeps different pitches disjoint.
+
+With ordinary omitters there is a further saving. The AP
+triples with the following exterior pairs give missing edges.
+\[
+ (-i,-2i),\qquad (i,2i)\quad(2i<c),\qquad (-i,i)\quad(i<c).
+\]
+Indeed these triples miss an interval starting at \(c\).
+The counts are \(g_1=\floor{L/2}\), \(g_2=\floor{(c-1)/2}\)
+and \(g_3=\min(L,c-1)\). The pairs avoid \(\mathcal Q\) and
+all previous charges. Deduct \((1-\theta)\sum g_i\) from the
+ordinary excess, or \((1-\theta)\sum\ceil{g_i/2}\) in the
+opposite case, counting only odd indices.
+
+At zero discount Section~\ref{star:angleproof} gives
+\(F-D\le[a\ge2]\) for \(w\ge1\), so \(g_1\) covers the excess
+over all pitches. Even in the opposite case we can use the
+original capacities throughout. Adding the \(P_0-m\) actual
+triples and applying \eqref{star:interval} gives
+\begin{equation}\label{star:free}
+  \#\{\text{rooted rows}\}+\#\{\text{ordinary omitters}\}
+                \ \le\ P_0+p+1+\card U-k .
+\end{equation}
+Without ordinary omitters the rooted count is at most
+\(P_0+p+q\). Adjoin missing pairs and the singleton to the
+rooted family alone and apply Lemma~\ref{lem:common}.
+
+\subsection{When there are no nonunit genuine omitters}
+\label{star:common}
+
+\paragraph{A common pair among the omitters, \(15\le n\le239\)}
+Without ordinary omitters, \(y\le N\) suffices even without a
+common pair. Use the rooted count together with
+\eqref{star:leaves} at \(p\ge2\) and the assumed bound at \(p\le1\).
+A common pair gives \(y\le N-2\).
+If there are ordinary omitters and all omitters share a pair of
+gap \(g\), Lemma~\ref{lem:support} on the \(N\) exterior sites gives
+\(y\le N-\card U+R_1(g)\). In this range \(R_1(g)\le q\) by
+evaluating \eqref{eq:prime-price} on the original board for
+\(1\le g\le N\) with the best prime. Removing the root need not
+shorten the span. Now \eqref{star:free} and \(p\le k\) give
+the desired bound.
+
+\paragraph{The range \(15\le n\le31\)}
+Since \(3s_0\ge2n\), all genuine omitters are ordinary. We show
+that all omitters share a pair. Two omitters share at least
+\(2s_0-N>\ceil{n/3}\) sites, so their intersection has pitch
+one or two. Any three share at least \(3s_0-2N\ge2\) sites.
+Declare two omitters equivalent if they are equal or their
+intersection is ordinary. This relation is transitive, since
+two ordinary intersections with one row in common overlap in
+consecutive sites, forcing the third intersection to be ordinary.
+With a single class, the traces of the other omitters on any fixed
+one are intervals overlapping pairwise in at least two sites.
+They therefore share two sites.
+
+Between classes the intersections have pitch two and all have
+the same parity. Indeed, intersections involving the same row
+overlap by the triple condition, and the graph joining rows in
+different classes is connected. In each row their union is an
+interval on that parity line. Any two such unions share two sites,
+directly across classes and via a third row otherwise. The
+rightmost left endpoint and its successor on the line form
+the required common pair.
+
+\paragraph{Very large omitters at \(n\ge240\)}
+Suppose \(s_0\ge N/2+15\), so all genuine omitters are ordinary.
+Put \(K_0=\ceil{n/2}\) and discard omitters whose longest
+progression has length at most \(K_0\). Each retained omitter
+has a run of more than \(K_0\) consecutive sites. Two such runs
+overlap in consecutive sites, forcing an ordinary intersection.
+Thus each site outside a chosen longest run is private among
+retained rows, since sharing it would fill the gap.
+With ordinary omitters this leaves at most \(N-\card U\)
+crooked rows. Otherwise the private sites avoid any one fixed
+run, leaving at most \(N-K_0\) rows. Thus it suffices to show that
+we discarded at most \(q\) rows, by \eqref{star:free} or
+the rooted count.
+
+In each discarded row weight consecutive pairs of gap \(d\)
+by \((3-d)_+\), measuring gaps on the original board.
+Telescoping gives weight at least \(3(s_0-1)-N\ge N/2+42\).
+
+Fix a positive-weight pair. Two discarded rows using it
+consecutively intersect in pitch \(d\), so sites off the maximal
+run of step \(d\) through the pair are private within this
+group. Each row has at least \(s_0-K_0\) such sites. Counting
+the others' private sites outside one fixed row bounds the
+group size by
+\[
+ 1+\frac{N-s_0}{s_0-K_0}
+    =\frac{N-K_0}{s_0-K_0}\le \frac N{28}.
+\]
+There are at most \(N\) pairs of each gap, and the positive
+weights are two and one. Hence there are at most
+\((3N^2/28)/(N/2)=3N/14<N/4\) discards, as required.
+
+\subsection{Comparison of the bounds at orders 32--239}
+\label{star:finite}
+
+Let \(m_x\) count crooked omitters missing the exterior site
+\(x\) and put \(D_x=N-1-\deg x\). If \(m_x\ge2\) and
+\(\deg x\ge2\), then \(m_x\le D_x\) by Section~\ref{star:graph}.
+Thus \(D_x\ge\min(m_x,N-2)\) unless \(m_x=1\), \(D_x=0\).
+The exceptional row contains every exterior site except \(x\).
+Each pair of exceptions intersects in a distinct AP of length
+\(n-3\), necessarily ordinary. Only four such intervals exist,
+giving at most three exceptions.
+
+If \(b\) sites have \(m_x>N-2\), each has degree at most one.
+Counting incident edges and, separately, summing \(D_x\) gives
+\begin{equation}\label{star:missing}
+ m\ge\max\left\{
+ P_0-\binom{N-b}2-b,\
+ \ceil*{\frac{(N-b)y-S_0+b(N-2)-3}{2}}\right\},
+\end{equation}
+where \(S_0\) bounds the sum of sizes of the \(y\) crooked
+omitters. On the other sites the \(m_x\) sum to at least
+\((N-b)y-S_0\).
+
+\paragraph{Estimating \(S_0\)}
+For \(s_*\le j\le N\) put
+\(b_j=\binom{j-1}2-\floor{(j-1)/2}\) and
+\(a_j=\min_{j\le h\le N} U(h-1)\), where \(U\) now denotes
+the sieve bound. Then \(b_j\ge U(j-1)\), and a row of this
+size needing two or more deletions has at least \(b_j\)
+intrinsic triples. For \(10\le j\le239\) both claims follow
+by evaluating the sieve and the run bound \(Af(k)/(k-2)\)
+in the proof of Proposition~\ref{four:tariff}, taking zero
+good triples at \(k=2\). Thus \(a_j\) bounds the intrinsic
+count from below on all crooked omitters of this size.
+
+For each ceiling \(z\) put \(c_j(z)=\max(a_j,\min(b_j,z))\).
+The total of these costs over the crooked omitters is at most
+\[
+ H_z=\binom N3-\floor{N^2/4}+N+\operatorname{refund}(n,s_*,z).
+\]
+Indeed at most \(\floor{L/2}+\floor{R/2}+\min(L,R)\le N\)
+AP triples use the root. The final term is the one-deletion
+correction of Section~\ref{large:refund} with minimum \(s_*\)
+and ceiling \(z\). This covers the shortfall since \(a_j\)
+never overcharges. Omit lengths where the sieve suffices
+when computing the correction. Sum the costs directly and
+then after subtracting a linear function of size to obtain
+\[
+ y\le\min_z\floor*{\frac{H_z}{\min_j c_j(z)}},\qquad
+ S_0=\min\left\{Ny,\ \min_{z,d}
+ \floor*{\frac{H_z-y\min_j(c_j(z)-dj)}d}\right\}.
+\]
+Use ceilings \(0,b_N,\floor{b_{s_*}(5+i)/5}\)
+for \(0\le i\le7\), and positive slopes \(1,3s_*\)
+and \(2,2+\floor{s_*/5},\ldots\) through \(2s_*\).
+
+For each integer \(y\) up to both its bound and \(3N\), minimize
+the right side of \eqref{star:missing} over \(0\le b\le N\).
+Use zero instead for \(y\le1\). Combine this with zero and
+\eqref{star:link} to bound \(m\) below. Divide
+\(0\le m\le P_0\) into blocks of \(\max(1,\floor{n^2/950})\)
+consecutive integers, truncating the last. On a block
+\([l,u]\) let \(Y\) be the largest \(y\) whose lower bound on
+missing edges is at most \(u\). Put
+\[
+          t=\max\left(s_*,\,N-\max\{i\le N:\tbinom i2\le u\}\right).
+\]
+Every omitter has size at least \(t\) by \eqref{star:miss}.
+Merge consecutive blocks with the same \(Y,t\), keeping the
+least \(l\). This gives \(63\,213\) groups.
+
+\paragraph{Placement and parity}
+For each group and each \(0\le L\le N\), with \(R=N-L\), put
+\(Z_3=\sum_{d\ge3}S(1+\floor{N/d},t)\).
+In the table \(H\) bounds the size of a shortest omitter and
+\(Z\) bounds the number of nonunit genuine omitters.
+\[
+\begin{array}{@{}clcc@{}}
+\toprule
+ &\text{nonunit genuine omitters}&H&Z\\\midrule
+ 0&\text{none}&N&0\\
+ 1&\text{present but none of pitch two}&\ceil{n/3}&Z_3\\
+ 2&\text{pitch two on odd sites}&\ceil{n/2}&Z_3+S(H,t)\\
+ 3&\text{pitch two on even sites}&\floor{R/2}&Z_3+S(H,t)\\
+\bottomrule
+\end{array}
+\]
+Intersection fixes the parity at pitch two. In the last case
+orient the pitch-two omitter positively, since it cannot straddle
+zero. This agrees with the orientation of any ordinary omitter.
+The counts follow from Lemma~\ref{lem:stock}. Exclude \(t>H\) and put
+\[
+  m_0=\max\{l,\tbinom{N-H}2\},\quad
+  V=\begin{cases}\binom{\floor{L/2}+\floor{R/2}}2
+            &\text{in case 2},\\0&\text{otherwise},\end{cases}
+  \qquad A=\max(N,Y+1).
+\]
+We have \(p+y\le A\) by \eqref{star:leaves}.
+In case 0 take \(A=Y+1\), since \(p\ge2\) was settled in
+Section~\ref{star:common}. In case 2 all \(V\) even-even
+pairs are missing.
+
+For each \(\theta\) in the following list, given in hundredths,
+\[
+            0,8,10,12,14,15,16,17,18,20,25,30,40,50
+\]
+sum the maxima of \eqref{star:angular} over
+\(0\le a\le\floor{L/d},\ w\le b\le\floor{R/d}\)
+for \(1\le d\le N/3\), taking zero for empty ranges and
+omitting even pitches in case 2. For fixed \(w\) these maxima
+are nondecreasing in both arms.
+
+\paragraph{No ordinary omitter}
+In case 0 only \(y>N\) remains, so exclude \(Y\le N\).
+At most one site has \(m_x\le1\), since at least \(y-2>N-2\)
+crooked omitters would contain any two such sites. For every other
+vertex \(x\), all its neighbors lie in each of the \(m_x\ge2\)
+crooked omitters missing \(x\). If \(x\) has a neighbor, their
+intersection is a nonempty AP missing zero. Thus
+\(\deg x\le\max(L,R,\ceil{n/2})\), also for isolated vertices.
+Summing degree deficits lets us raise
+\(m_0\), if necessary, to
+\(\floor{(N-1)(N-1-\max(L,R,\ceil{n/2}))/2}\).
+
+Use \(w=0\) except in case 3. There \(w=1\) suffices and we
+deduct \((1-\theta)\floor{L/2}\) for the negative AP pairs,
+since every rooted row has a positive site.
+Call the resulting sum \(\Delta\). Combining the bounds of
+Section~\ref{star:root} with the \(P_0-m\) triples and the
+missing-edge capacities bounds the excess over \(B(n)\) by
+\[
+     A+Z-N-1-q+\Delta+\theta(\beta-m_0)-(1-2\theta)V .
+\]
+
+\paragraph{Some ordinary omitter}
+Here \(R\ge t\). Take \(w=\ceil{c/d}\), deduct the appropriate
+contribution from the \(g_i\) and maximize over \(1\le c\le R\)
+to obtain \(\Delta_{\mathcal Q}\). Put \(b=R-k\) locally.
+Among the \(L+b\) sites outside \(K\), only pairs joining the positive
+wing below \(K\) to the wing above \(K\) can meet both extreme
+intervals.
+Every pair in \(\mathcal Q\) also crosses between the wings. Hence
+\[
+ m-\card{\mathcal Q}\ge E(b)
+       =\max\{m_0,\tbinom{L+b}2\}-\floor{b^2/4}.
+\]
+The wing lengths sum to at most \(R-1\). Each wing has
+at most the ceiling of half its length in even sites, so at
+least \(V'=(V-\floor{(R+1)^2/16})_+\) reserved even-even
+pairs lie outside \(\mathcal Q\). By \eqref{star:interval}
+and \(\card U-k\le b\), the excess is at most
+\[
+ A+Z-N-q+\Delta_{\mathcal Q}+\theta\beta
+      -(1-2\theta)V'+\max_{0\le b<R}\{b-\theta E(b)\}.
+\]
+The objective increases until the binomial term reaches \(m_0\).
+Thereafter \(E(b+1)-E(b)=L+\floor{b/2}\). Test the last point
+before the switch and a maximum on the second range whenever
+these exist. Project \(2(\floor{1/\theta}-L+1)\) onto the second range
+for positive \(\theta\). Otherwise use
+its right endpoint.
+
+Minimizing over \(\theta\) in each comparison gives a maximum
+excess bound of \(84/100\), attained at order 42. Integrality
+therefore proves Lemma~\ref{lem:star} throughout the finite range.
+
+\subsection{The cost of a prescribed right endpoint}
+\label{star:angleproof}
+
+For larger orders we need a bound proportional to the board
+length. After reflection the spans share an integer point
+\(zN\) with \(z\ge0\), lying in \(K\) if ordinary omitters occur.
+Take \(w=\ceil{zN/d}\). For \eqref{star:angular}
+the table gives \(z_0,\theta,K_1\) in hundredths. We show that whenever
+\(z\ge z_0\), the excess summed over pitches is at most \(K_1 N\).
+\[
+\begin{array}{@{}crrrrrrrrr@{}}
+\toprule
+100z_0&0&2&8&11&14&19&21&27&34\\\midrule
+100\theta&14&17&22&25&28&33&35&42&50\\
+100K_1&120&100&140&140&150&160&150&150&140\\
+\bottomrule
+\end{array}
+\]
+At a contributing pitch put \(h=a+b,\ r=(w-1)_+\),
+\(t=b-r\). Then \(h\le N/d\), \(w\ge z_0h\).
+We first establish the lower bound
+\begin{equation}\label{star:sieve}
+                 D\ge C_0 h^2/2-f r t-Eh-4
+\end{equation}
+for \((C_0,f,E)=(0.600,0.64,3)\) at \(h\ge1600\)
+and \((0.607,0.61,1)\) at \(288\le h<1600\).
+All decimals here are exact.
+
+For the first range count ordered pairs with repetition on
+the \(h\) nonzero sites. Write \(m_j=\floor{a/j}+\floor{b/j}\).
+Inclusion-exclusion over the first six primes counts
+\(\sum_{j\mid30\,030}\mu(j)m_j^2\) pairs sharing none of these
+factors, where \(\mu\) is the M\"obius function.
+Use \(m_j\le h/j\) for negative terms and
+\(m_j^2\ge h^2/j^2-4h/j\) for positive terms with \(j>1\).
+To exclude larger common primes subtract
+\(h^2\sum_{p>13}p^{-2}\), summing over primes.
+The full prime sum is below \(0.453\) by summing through 1000
+and integrating the odd tail, at most \(1/(2\cdot999)\).
+After halving, the coefficient of \(h^2\) is at least
+\(0.300\) and the linear loss at most \(1.5h\).
+The remaining deductions are for at most two ordered diagonal
+pairs and three unordered AP exceptions.
+For crossings in \([1,r]\times[r+1,b]\) sieve only by \(2,3,5\).
+For \(j\mid30\) the product of the counts of multiples differs
+from \(rt/j^2\) by at most \(h/j\), since the first count lies
+between \(r/j-1\) and \(r/j\) and the second is within one of \(t/j\).
+The term at one is exact. Thus at most \(0.64rt+1.4h\)
+pairs cross, proving \eqref{star:sieve}. In the second range
+direct counts give at least \(0.607h^2/2\) pairs before the AP and
+crossing deductions, and at most \(0.61rt+b\) crossings.
+
+Let \(\lambda=1-\theta\), \(H=1-z_0(1-\lambda f)\).
+For \(w\ge1\) we have
+\[
+ F+\lambda f r t
+ \le t(h+1-(1-\lambda f)r-t)\le (Hh+2)^2/4,
+\]
+since \(r\ge z_0h-1\). At \(w=0\) we have \(z_0=0\)
+and \(F\le(h+2)^2/4\). In both ranges
+\[
+       (H+2/h)^2/4+\lambda(E/h+4/h^2)
+                    \le\lambda C_0/2
+\]
+holds at the first \(h\) and persists by monotonicity. Thus the
+excess vanishes from 288 onward. At \(z_0=0\) this also gives
+\(F-D\le0\) there for every displacement.
+
+For \(3\le h<288\) enumerate \(a+b=h,\ 0\le w\le b\).
+Check \(F-D\le[a\ge2]\) and for each table entry maximize
+\eqref{star:angular} subject to \(w\ge z_0h\).
+Let \(p_h\) be the largest such bound through \(h\), with \(p_2=0\).
+The sum over pitches is at most \(N\sum_{h=3}^{287}(p_h-p_{h-1})/h\),
+since only \(d\le N/h\) incur the \(h\)-th increment.
+The finite calculation verifies the constants and the intermediate
+range and checks all \(4\,022\,870\) configurations.
+
+\subsection{Two bounds for the excess at large orders}
+\label{star:scale}
+
+For \(n\ge240\) keep the pivot \(zN\). In view of
+Section~\ref{star:common}, we need only consider the following
+parameters and ranges.
+\[
+    e=1/N,\quad \sigma=s_0/N\in[\sigma_*,1/2+15e],\qquad
+    x=L/N,\quad b=1-x,\quad u=b-z,\quad X=xu .
+\]
+We bound the excess over \(B(n)\) in units of \(N^2\), first
+by counting available progressions and then by using the
+missing edges in the graph of triples.
+
+\paragraph{Stock estimates}
+Use the rectangle area
+\[
+   A(i,j;t)=\tfrac12\big((i+j-t)_+^2-(i-t)_+^2-(j-t)_+^2\big)
+\]
+for \(i,j,t\ge0\). For nonnegative integer dimensions and positive
+integer \(t\), \(R(i,j;t)\le A(i,j;t-1/2)+1/8\).
+Indeed the count is \(f(i+j-t)-f(i-t)-f(j-t)\) for
+\(f(v)=\binom{v_++1}2=(v+1/2)_+^2/2-[v\ge0]/8\).
+Put \(D_0=\floor{1/(\sigma-e)}\) and define
+\[
+ A_d=A(z/d,u/d+e;\sigma-e/2)+e^2/8,\qquad
+ S_d=A(1/(2d)+e,1/(2d)+e;\sigma-e/2)+e^2/8 .
+\]
+Only pitches \(d\le D_0\) can carry a genuine omitter. On a line
+through zero all genuine omitters are positive, with normalized
+count at most \(A_d\). Indeed put \(w=zN/d\), \(j=\floor{R/d}\).
+For integral \(w\) the endpoint dimensions are \(w,j-w+1\).
+For nonintegral \(w\) a spanning interval uses both flanking
+sites. Take dimensions \(\floor w,j-\ceil w+1\) and require
+\(2+i+i'\ge s_0\) of the two endpoint indices. Translate
+the corresponding area by \((\{w\},1-\{w\})\), using braces for
+fractional parts. This raises the coordinate sum by one and fits
+the area into the rectangle of sides \(w,R/d-w+1\).
+The empty case is immediate.
+
+On a line missing zero the intervals share a site on that line.
+The endpoint dimensions sum to at most \(N/d+2\), so balancing
+them gives \(S_d\). Set \(S_2=0\) except in the opposite case.
+
+The following four bounds count, in order, ordinary omitters,
+nonunit genuine omitters, nonunit genuine rows of size at least
+three, and rooted ordinary rows of size at least three.
+\begin{align*}
+ O&=A_1,\qquad Z=\sum_{d=2}^{D_0}\max(A_d,S_d),\\
+ G_0&=\tfrac{129}{200}X+
+ e\left((1-z)\log((N+1)/3)+\tfrac12\right)
+ +\sum_{d=2}^{D_0}\max(A_d,S_d-X/d^2),\\
+ J&= X+(1-z)e+e^2.
+\end{align*}
+At pitch \(d\) the unscaled rooted count is at most
+\((xN/d+1)(uN/d+1)\). For \(G_0\) take the larger of this bound
+plus the omitting count on the root line and the count on a
+line missing the root. Bound the reciprocal-square sum by
+\(129/200\) and sum the errors only through \(N/2\), using
+\(\sum_{2\le d\le N/2}1/d\le\log((N+1)/3)\)
+by integration on centered unit cells.
+
+Charge crooked rooted rows of size at least three to their
+first contacts in a shortest omitter, at cost at most
+\(s_0(n-2)-\binom{s_0}2\) by Lemma~\ref{lem:sparse}.
+Adding the pairs and crooked omitters using \eqref{star:link}
+and subtracting \(B(n)\ge N^2/2+3N/4\) gives
+\begin{equation}\label{star:first}
+ \frac{\card\F-B(n)}{N^2}
+         \le G_0+O+J+\sigma-\sigma^2/2+9e/4-1/2 .
+\end{equation}
+
+\paragraph{Missing triples}
+For the second bound put \(E=(m-\card{\mathcal Q})/N^2\),
+the normalized number of missing edges outside the enclosure
+pairs. Then
+\[
+ \card{\mathcal Q}/N^2\le Q=A(z,u;\sigma).
+\]
+Indeed the positive endpoints of an enclosing pair lie on
+opposite sides of the pivot at distances \(i,j\) from \(zN\),
+with \(i+j\ge s_0+1\), \(i\le zN-1\) and \(j\le uN\).
+Use the cells \([i,i+1]\times[j-1,j]\) before scaling.
+In the opposite case at least \(V=1/8-b^2/16-e\) units of
+even-even pairs lie outside \(\mathcal Q\) by the two-wing estimate
+\[
+ \binom{\floor{L/2}+\floor{R/2}}2-(R+1)^2/16
+                           \ge N^2 V .
+\]
+Use \(V=0\) otherwise.
+For each applicable column of the table in Section~\ref{star:angleproof},
+\begin{equation}\label{star:second}
+ \frac{\card\F-B(n)}{N^2}
+ \le Z+e(K_1+3\theta/4-x-1/4)
+       +\frac{p+y+3/4}{N^2}-\theta E-(1-2\theta)V .
+\end{equation}
+Indeed, apply the capacities of Section~\ref{star:root} with
+\(\beta\le3N/4\) and allow \(\card{\mathcal Q}+1+R\)
+in \eqref{star:interval}, valid even without ordinary omitters.
+Subtract \(P_0+N+1+q\) with \(q\ge N/4-3/4\).
+
+To bound the contribution of the pairs and crooked omitters
+together with the deduction for missing edges, put
+\(\mu=m/N^2+e/2\), so \(\mu\ge\mu_0=(1-\sigma)^2/2\)
+by \eqref{star:miss}. We claim
+\[
+ E\ge f(\mu)-e/2,\qquad
+ f(v)=v-\min\{Q,(\sqrt{2v}-x)_+^2/4\}.
+\]
+The term with \(Q\) is immediate. With ordinary omitters
+put \(k=R-\tau N\). Among the \((x+\tau)N\) sites outside \(K\),
+only pairs crossing between positive wings can be edges or
+belong to \(\mathcal Q\). Hence
+\[
+ E\ge \max(\mu,(x+\tau)^2/2)-\tau^2/4-e/2 .
+\]
+Minimizing over nonnegative values gives the bound at
+\(\tau=(\sqrt{2\mu}-x)_+\).
+Without ordinary omitters \(E=m/N^2\).
+Both branches of \(f\) have slope at least \(1/2\), whereas
+\eqref{star:link} gives \((p+y+3/4)/N^2\le e(1+4\mu)\).
+Since \(\theta\ge8e\), the combined upper bound is nonincreasing
+in \(\mu\). Thus in place of \((p+y+3/4)/N^2-\theta E\)
+in \eqref{star:second} we may use
+\[
+  e(1+2(1-\sigma)^2)
+       -\theta\big(\mu_0-\min(Q,(1-\sigma-x)_+^2/4)-e/2\big).
+\]
+
+\paragraph{Verification by rectangles}
+In the ranges starting at \(n_0=240,300,500,1000\) put
+\(e_0=1/(n_0-1)\). Upper bounds \(4.39,4.61,5.12,5.82\)
+on the respective \(\log(n_0/3)\) follow from the exponential
+series through degree 25. The logarithmic term divided by
+\(N\) decreases. For all other errors \(e_0\) can replace
+\(e\). Indeed the coefficient of \(e\) in the second comparison
+after substitution is nonnegative since \(K_1\ge1\), and the
+stock bounds increase with \(e\).
+
+Start with \(0\le x,z\le1,\ \sigma_*\le\sigma\le1/2+15e_0\),
+splitting \(z\) at the table thresholds. On each rectangle
+use \(-,+\) for lower and upper endpoints. Discard rectangles
+with \(x_-+z_->1\). For the progression counts and \(Q\) take
+\(\sigma_-\), \(b=1-x_-\). At fixed side sum the area is largest
+when the first side is as close as possible to half the sum,
+subject to the range of \(z/d\) and nonnegativity of the second side.
+Maximize \(X\) at \(z_-\) by projecting \((1-z_-)/2\) onto the
+\(x\) range. Then \(G_0\) increases with \(X\) since the
+subtracted slopes total at most \(129/200\).
+Use \(\sigma_+\) for \(\sigma-\sigma^2/2\) in \eqref{star:first}.
+In \eqref{star:second} use \(x_-\), including in \(V\), and
+discounts with \(z_0\le z_-\). Monotonicity permits \(\sigma_-\)
+for the positive term after substitution and \(\sigma_+\)
+for a lower bound on \(f(\mu_0)\).
+
+For each parity case stop as soon as either comparison gives
+a nonpositive upper bound. Otherwise bisect a longest side,
+breaking ties in order \(\sigma,z,x\), and test both halves
+for the remaining parities. Rational arithmetic gives
+\(2282,1537,1017,1199\) terminal comparisons in the four ranges,
+counting each parity case where it is settled.
+This proves Lemma~\ref{lem:star}.

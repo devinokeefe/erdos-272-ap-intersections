@@ -1,0 +1,221 @@
+\subsection{Restrictions from a nonunit pitch}
+
+A large number of genuine members of one pitch restricts the
+possible crooked rows. To quantify the resulting loss from
+Lemma~\ref{lem:stock}, select rows of size at least \(k\ge5\).
+Within this subfamily let \(P\) count ordinary members, let
+\(G_d\) count genuine members of pitch \(d\ge2\), and put
+\[
+ W=\sum_{\text{crooked }R}\min(2,\delta(R)).
+\]
+Keep all original omitting witnesses, even below \(k\).
+No chosen row need have size \(k\). Take \(b\ge\max(k,r)\),
+\(u\ge\max(b,s)\) and \(2b\le n\). In the original family
+every site has an omitter of size at most \(u\), and all but
+at most one have such an omitter of size at most \(b\).
+Neither threshold need be attained. Fix a common integer
+point \(c\) of the real spans. An interval is \emph{covered}
+if contained in a chosen ordinary member.
+
+\begin{lemma}\label{five:native}
+Fix \(n,k,b,u\) as above and integers \(0\le p\le P,\ w\le W\),
+\(d\ge2,\ e\ge0\). Suppose at least \(p+e\) distinct covered
+intervals through \(c\) have length at least \(k\).
+
+Consider all segments \(J=\{\ell,\ell+d,\ldots,R\}\) with
+\(z\ge1\) terms and \(0\le\ell\le R=\ell+d(z-1)<n\).
+Require at least \((k-z)_+\) sites of the same residue line
+on each side of \(J\). Let \(A\) count intervals of that
+line of length at least \(k\) containing \(J\). Retain an integer
+\(0\le D_0<A\) if the two bounds below on the contributions to
+\(W\) from rows meeting and avoiding \(J\), computed with \(D_0\)
+missing intervals, sum to at least \(w\).
+Let \(\widehat G_d\) be the maximum of zero and all \(A-D_0\) so
+retained. Then \(G_d\le\widehat G_d\), giving a loss of at least
+\(S(\ceil{n/d},k)-\widehat G_d\ge0\) from
+Lemma~\ref{lem:stock} at pitch \(d\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(G_d>0\). The chosen genuine members of this pitch
+occupy one residue line. Their intersection is a segment
+\(J=\{\ell,\ell+d,\ldots,R\}\), \(R=\ell+d(z-1)\), where
+\(\ell\le c\le R\). Put \(T=\ceil{n/d}\),
+\(a=\floor{\ell/d}\), \(a'=\floor{(n-1-R)/d}\). With
+\(F(v)=v_+(v_++1)/2\) set
+\[
+ A=(a+1)(a'+1)-F(k-z),\qquad D_0=A-G_d.
+\]
+The members starting and ending at the two endpoints of \(J\)
+force \(a,a'\ge(k-z)_+\). Thus \(A\) counts endpoint choices
+through \(J\) after excluding short intervals, and \(D_0\)
+counts missing choices. Each interval contains the first site
+of the segment, so \(A\) cannot exceed the stock bound on a
+line of the maximum length.
+
+\paragraph{Rows meeting \(J\)}
+Use Lemma~\ref{lem:blocks} with clipping two. Every chosen ordinary
+interval meets \(J\) by the interval intersection property on the
+residue line, since its trace meets each interval defining \(J\).
+Assign rows to their first contact with \(J\), using \(z\)
+singleton blocks with opposing list length \(u\) and
+\(0,\ldots,z-1\) prior exclusions. If \(J\) meets every original
+member through size \(b\), Lemma~\ref{lem:witness} reduces all
+but the first length to \(b-1\). This case is impossible for
+\(b=u,\ z=1\), when we give it bound zero. In both singleton
+estimates apply the ordinary saving to the sum, using only
+\((p-S(d-1,k))_+\) of the available intervals.
+
+Otherwise choose an original member of size at most \(b\)
+disjoint from \(J\). Use one block of sizes \(z,b\), padding
+the second list, with no exclusions. To obtain an additional
+saving, take \(h_0\) to be the width in \eqref{eq:block} and
+\(H=h_0+r_1\), with \(r_1\) as in Lemma~\ref{lem:blocks}.
+For each \(y\in J\), at most
+\[
+ d(c,y)=\sum_{j=c}^{y-1}\min(c+1,(j+2-k)_+)
+\]
+ordinary members omit \(y\) if \(c\le y\), by counting right
+endpoints. Reflect otherwise. Every ordinary member through
+\(y\) hits the second list and so contains one of its nearest
+sites on either side of \(y\). The resulting two pairs, or
+one if the list is one-sided, together save at least
+\[
+ \left(\ceil{\sqrt{(4(p-d(c,y))-H^2)_+}}-H\right)_+
+\]
+by \eqref{eq:square-save}. Indeed, if the savings for these
+pairs sum to \(v\), the squared widths after increments sum
+to at most \(H^2+(H+v)^2\). The savings add over \(y\), since
+the pairs differ and an ordinary interval can restrict many
+charges by Lemma~\ref{lem:support}. To obtain a bound independent
+of the actual pivot \(c\), minimize the total saving over all
+trial pivots \(c'\in[\ell,R]\cap\Z\). Take the larger bound
+from the two cases, capped by the initial singleton bound.
+A block calculation failing its size or padding condition
+gives no restriction.
+
+\paragraph{Rows avoiding \(J\)}
+Each such row meets both extremal members, so it has sites on
+the residue line on both sides of \(J\). Denote its nearest
+such sites by \(x=\ell-di,\ y=R+dj\),
+\(1\le i\le a,\ 1\le j\le a'\). Group the rows by \((i,j)\)
+and set \(h=(y-x)/d=z-1+i+j\). The \(h-1\) interior sites on
+this line are absent from the row, so at least
+\[
+ f=ij-F(k-z)+F(k-z-i)+F(k-z-j)-F(k-z-i-j)
+\]
+cells are missing. These count intervals with arm lengths
+below \(i,j\) respectively and sum at least \(k-z\). Omit
+groups requiring more vacancies than allowed. Shrinking
+the interior one site at a time down to the larger of the
+segment length and the minimum interval length gives
+\(h\le\max(k,z)+D_0\). For \(h>k\) the entire interior is
+a missing cell, distinct for each group. Thus at most
+\(D_0\) groups have \(h>k\).
+
+Let \(v\) be the largest divisor of \(d\) coprime to \(h\), and put
+\[
+ D=dh/v,\qquad K=(x+D\Z)\cap I_n,\qquad t=\card K.
+\]
+For an AP through \(x,y\) in a group member, the least common
+multiple of its pitch and the residue pitch is \(dh\), since
+the AP misses the interior on the pitch-\(d\) line. Hence its
+pitch is divisible by \(D\) and the AP lies in \(K\).
+By intersection, sites outside \(K\) are private within
+the group. Any genuine member through \(x,y\) makes its sites
+outside \(K\) unavailable to the group's crooked rows.
+
+We count these unavailable sites in two ways. The rectangle
+of pitch-\(d\) intervals through \(x,y\) avoids the \(f\)
+missing cells, so at most \(Q=D_0-f+F(k-h-1)\) of its cells
+are absent, including short intervals. If
+\[
+ l=\left(a-i-\floor{Q/(a'-j+1)}\right)_+
+\]
+is positive, some genuine member extends at least \(l\)
+further sites to the left, since each missing left endpoint
+costs a full column of the rectangle. Define \(l'\) by
+interchanging \((a,i),(a',j)\). As
+\(\operatorname{lcm}(d,D)=dh\), only every \(h\)th site on
+the line belongs to the lattice. Counting the absent interior
+sites as well, the number forbidden is at least
+\[
+ M_d=h-1+l-\floor{l/h}+l'-\floor{l'/h}.
+\]
+For the ordinary estimate put \(g=y-x\). At least
+\[
+ L=p+e-S(n,k)+(x+1)(n-y)-F(k-g-1)
+\]
+covered intervals through \(c\) of length at least \(k\)
+contain the pair. Indeed \(x\le c\le y\), so the count of
+intervals containing the pair can be subtracted from the
+stock bound when counting those that miss it. Each covered
+interval containing the pair lies in an actual member through
+the pair. For \(L>0\) the endpoint product gives union length
+at least \(U=g-1+\ceil{\sqrt{4L}}\), forbidding at least
+\(M_1=U-\ceil{U/D}\) sites. Otherwise use \(M_1=0\).
+
+Thus at most \(N_0=n-2-\max(M_1,M_d)\) sites outside the pair
+remain available. Let \(\Pi(t,v,q,S)\) denote the nonnegative
+correction in \eqref{eq:reserve} for a pair at distance \(v\)
+on \(t\) sites. A nonempty group's contribution to \(W\) is
+at most
+\[
+ \min_{2\le q\le\max(2,k-t)}
+ \floor{\frac2q\left(N_0-S_q+\Pi(t,v,q,S_q)\right)},
+ \qquad S_q=(k-2-q)_+ .
+\]
+If \(N_0<S_q\) for any such index, the group is empty and
+contributes zero. Otherwise clip the deletion distance retaining
+the pair at \(q\). For \(q>2\) the unclipped distance is at
+least \(k-t\ge q\), which justifies the factor \(2/q\).
+Apply Lemma~\ref{lem:grid}, stripping private sites outside
+\(K\) first. Terminal rows and repeated selections lie in \(K\),
+so compute the correction on \(t\) sites with pair gap \(v\).
+Private payments and the original reserve still use \(N_0\).
+For a nonempty group also use the bound \(2N_0\) from
+Lemma~\ref{lem:sparse}.
+
+\paragraph{Groups at equal separation}
+For fixed \(h\) put \(t_*=\ceil{n/D}\) and \(l_*=t_*-1\).
+At most one group contributes more than
+\[
+ 2\left(l_*+\floor{\sqrt{(n-2t_*-h+2)_+}}\right).
+\]
+Take two groups starting at \(x,x+di'\) with \(0<i'<h\).
+Their lattices are disjoint since \(D\mid di'\) implies
+\(h\mid i'\). Write the lattice sizes as \(t_*-e_1,t_*-e_2\).
+The first missing interior meets the second lattice only at
+the second group's left contact. The second interior meets
+the first lattice only at the first group's right contact.
+By privacy, discarding rows meeting the opposite lattice
+removes at most \(l_*-e_2,l_*-e_1\) rows respectively. Each
+remaining pair of rows from opposite groups needs a distinct
+intersection site outside both lattices and both interiors.
+Thus for original group sizes \(A_1,A_2>l_*\),
+\[
+ (A_1-l_*+e_2)(A_2-l_*+e_1)\le
+ n-2t_*-h-i'+3+e_1+e_2.
+\]
+On expansion the terms involving the two lattice deficits
+on the left absorb those on the right. This proves the claim
+since each row pays at most two.
+
+For each \(h\) sort the bounds in decreasing order and cap all
+but the first at the preceding threshold. They dominate the
+ordered contributions termwise. Sum all entries through \(h=k\)
+and the largest \(D_0\) beyond, or all if fewer. Add the bound
+for rows meeting \(J\).
+
+The actual segment and missing count therefore give a sum of
+at least \(w\) and are included in the maximization of \(A-D_0\).
+Zero covers an absent pitch. The arm conditions require
+\(\max(1,2k-T)\le z\le T\). Test all such lengths in increasing
+order and all admissible starts \(\ell\) up to reflection.
+Taking successive differences shows that the area bound
+\(\floor{(T+2-z)^2/4}-F(k-z)\) is nonincreasing, so we can
+stop when it cannot improve the maximum. The bound for rows
+missing \(J\) is nondecreasing in \(D_0\) since increasing the
+budget only relaxes the restrictions. Thus we can find the
+least feasible missing count by bisection.
+\end{proof}

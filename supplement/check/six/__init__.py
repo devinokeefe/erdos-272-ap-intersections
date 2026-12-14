@@ -1,0 +1,1 @@
+"""Minimum-six arithmetic package."""

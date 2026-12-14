@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+/supplement/Erdos272.pdf
+/supplement/Erdos272-overview.pdf

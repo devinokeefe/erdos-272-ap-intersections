@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage[pdfauthor={Devin O'Keefe},pdflang={en-US},pdftitle={Arithmetic progression intersections. A guide to the proof}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\definecolor{blueink}{RGB}{19,64,94}
+\definecolor{warm}{RGB}{139,63,30}
+\newcommand{\topic}[1]{\par\vspace{5pt}\noindent{\large\bfseries\color{blueink}#1}\par\nobreak}
+\newcommand{\running}[2]{\noindent{\small\sffamily\bfseries\color{blueink}%
+ ERD\H OS PROBLEM 272\hfill #1\hfill #2\enspace/\enspace 2}\par
+ \vspace{4pt}{\color{blueink}\hrule height .65pt}\vspace{15pt}}
+\newcommand{\starpt}{\ensuremath{\color{blueink}\bullet}}
+\newcommand{\rootpt}{\ensuremath{\color{warm}\blacklozenge}}
+\newcommand{\outpt}{\ensuremath{\color{black!55}\cdot}}
+\newcommand{\F}{\mathcal F}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.065}
+\setlength{\emergencystretch}{10pt}
+\pagestyle{empty}
+\begin{document}
+\running{A GUIDE TO THE PROOF}{1}
+{\LARGE\bfseries Arithmetic progression intersections\par}
+{\small Devin O'Keefe \enspace\textperiodcentered\enspace 14 December 2026\par}
+How many different subsets of \(n\) consecutive integers can one choose
+if any two distinct sets meet in a nonempty arithmetic progression?
+Singletons and pairs count as progressions. The sets in the family \(\F\)
+need not be progressions. The sharp answer for every \(n\ge1\) is
+\[
+ \boxed{\displaystyle B(n)=1+\binom n2+\left\lfloor\frac{n-1}{4}\right\rfloor}.
+\]
+\topic{Where the extra term comes from}
+Translate a middle point to zero. The singleton \(\{0\}\) and all pairs
+and triples containing zero give \(1+\binom n2\) sets. Any two meet in
+one or two points. For each integer \(1\le d\le\lfloor(n-1)/4\rfloor\),
+consider the five sites below. Of the six triples through zero on
+these sites, just two fail to be progressions. Szab\'o replaces them
+with three longer progressions. The diamond marks zero and the
+solid circles mark the other points of each set.
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+&\(-2d\)&\(-d\)&\(0\)&\(d\)&\(2d\)\\\midrule
+Remove &\starpt&\outpt&\rootpt&\starpt&\outpt\\
+       &\outpt&\starpt&\rootpt&\outpt&\starpt\\\addlinespace[3pt]
+Insert &\starpt&\starpt&\rootpt&\starpt&\outpt\\
+       &\outpt&\starpt&\rootpt&\starpt&\starpt\\
+       &\starpt&\starpt&\rootpt&\starpt&\starpt\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new sets meet in progressions. A surviving triple can lie in a
+new set only if it is a progression. The gcd of the two nonzero entries
+of each removed triple recovers \(d\), so the exchanges can all be
+made at once. On nine sites
+the two exchanges increase the count from 37 to 39. Yang's upper bound
+for a family with a common point counts the triples displaced by longer
+progressions. Each step can yield a net gain of at most one.
+
+\topic{Triples that can occur only once}
+Take three sites in a member \(R\). Their smallest enclosing progression
+fills the interval between the extremes at the step given by the gcd of
+the differences. If this \emph{hull} contains a site outside \(R\), no
+other member can contain the triple, since its intersection with
+\(R\) would have to contain the hull. We call such a triple
+\emph{intrinsic}. For example, in \(\{0,2,4,7\}\) the three triples
+using 7 are intrinsic. The fourth is a progression.
+
+Call a member a \emph{row}. A nonempty row is \emph{genuine} if
+it is a progression and \emph{crooked} otherwise. Each point of
+a crooked row belongs to an intrinsic triple. Each triple covered
+by a genuine row is unavailable to this count. This gives a
+single bound on the contributions of both kinds of rows.
+
+\newpage
+\running{HOW THE BOUNDS FIT TOGETHER}{2}
+{\LARGE\bfseries From a local restriction to a global count\par}
+
+\topic{Short rows give a small list of possible contacts}
+By Wu's bound, proved in the paper, the number of crooked rows
+through two prescribed sites is at most the number of other sites
+in their union. Yet a row need not have a site unique to it.
+For example, the three crooked rows
+\[
+ \{0,1,2,4\},\qquad \{0,1,2,6\},\qquad \{0,2,4,8\}
+\]
+have legal intersections. Through the pair \(0,2\) the first row
+shares each of its other sites. The proof controls such sharing by
+the divisors of the gap between the two prescribed sites.
+
+Now let a row \(W\) of size \(\ell\) avoid a site \(h\). Order its sites.
+Each crooked row through \(h\) must meet \(W\). Group these rows by
+their first contact. In group \(i\), starting at \(i=0\), two sites
+are prescribed and the previous \(i\) are excluded. The bound becomes
+\[
+ \#\{\text{crooked rows through }h\}
+ \ \le\ \sum_{i=0}^{\ell-1}(n-2-i)
+ \ =\ \ell(n-2)-\binom{\ell}2 .
+\]
+If two short rows meet only at \(h\), rows avoiding \(h\) have
+to meet both remainders. This gives a second count with two lists.
+
+\topic{What if no short row avoids the chosen site?}
+Intersect the rows of size at most \(j\) as \(j\) increases. Until
+this intersection has size at most one we can prescribe two sites.
+Until it becomes empty we can prescribe one. These two thresholds
+let the same argument use both short witnesses and long rows.
+Call a row avoiding \(h\) an \emph{omitter} of \(h\). When all
+omitters are large, represent each three-element row through \(h\)
+by the edge joining its other two sites. Every omitter must meet
+every edge. Each edge also restricts which longer rows can
+be present. Counting absent edges gives a quantitative loss from the
+maximum. A family of size \(B(n)-o(n^2)\) must contain almost all
+the triples through one site. For \(n\ge14\,400\) the maximum
+without a common point is \(1+\binom n2\). To attain it, keep
+all pairs and triples through
+one site and replace the singleton by its complement.
+
+\topic{From the case split to the certificates}
+The case table in Section 3 gives the final deduction. We first
+rule out a counterexample in which some pair meets every row.
+A pair cannot then miss exactly one row, since replacing that row
+by the pair would give such a counterexample. This strengthens
+the bounds for families with a three-element row. Once that case
+is settled, the same exchange works for a three-term progression.
+
+In Section 12.3 the sites are \(0,\ldots,12\). Suppose every row
+has at least four sites and the interval from its least to its
+greatest site contains 6. A weighted sum of 419 inequalities gives
+\[
+ 224|\F|\le18\,578<224\cdot83.
+\]
+Thus the family has at most 82 members. The supplement explains how to
+check this example and the other cases. The introduction
+describes how OpenAI Codex, Claude Fable and Gemini 4 Neon
+contributed to the proof.
+\end{document}

@@ -1,0 +1,895 @@
+\section{Orders 28--79 with minimum size four}\label{sec:four}
+
+\begin{proposition}\label{four:bound}
+If \(28\le n\le79\) and \(m=4\), then \(\card\F\le B(n)\).
+\end{proposition}
+
+Call a member of size four a \emph{quartet}. The same argument
+will give three auxiliary bounds needed at smaller orders.
+
+\begin{lemma}\label{four:lower}
+Let \(24\le n\le27\).
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item Suppose \(m=r=4,\ s\le5\). If \(n<27\), suppose also
+that there are at least fourteen quartets. Then
+\(\card\F\le B(n)\).
+\item Suppose \(n=27,\ m=4,\ r=s=5\) and the number of quartets
+is between two and fourteen inclusive. Suppose every triple lies
+in at most four quartets. If a triple lies in every quartet,
+assume also that some quintuple meets that triple without containing it.
+Then \(\card\F\le B(n)\).
+\item Suppose \(\mathcal H\) consists of rows of size at least four,
+\(T\) has size three and \(\mathcal H\cup\{T\}\) is legal.
+Take \(r,s\) on this enlarged family. Assume \(s\le7\) at
+\(n=24\), \(s\le8\) otherwise. Suppose \(r=4\), or that
+\(n=27,\ r=5\) and there are at most fourteen quartets.
+Then \(\card{\mathcal H}\le B(n)-4\).
+\end{enumerate}
+\end{lemma}
+
+Suppose first that \(\F\) contradicts the proposition. It is
+strict and has empty intersection by Lemma~\ref{lem:common}.
+We keep the original \(r,s\) and may use members set aside
+from a count as witnesses.
+
+The quartets supply short lists of possible contacts. If two
+quartets share \(h\), members through \(h\) must meet an omitter
+of \(h\), and members avoiding \(h\) must meet both remainders.
+Further common sites can shorten the lists. When short members
+share a pair we can set aside the first one or two layers.
+The lists bound the crooked count. We also count genuine members
+and rows one deletion from an AP, using graph coloring to bound
+their combined number at smaller orders.
+
+\subsection{Reduction to short lists}\label{four:lists}
+
+For the proposition, \(s\) lies below the threshold in the
+\(B(n)\) column of Lemma~\ref{lem:bridge}, leaving
+\[
+\begin{array}{@{}ccccc@{}}
+\toprule
+ n&28\text{--}30&31\text{--}60&61\text{--}70&71\text{--}79\\\midrule
+ s_{\max}&9&13&14&15\\
+\bottomrule
+\end{array}
+\]
+
+If \(r\ge7\), all members of size at most six share a pair.
+For \(37\le n\le49\) apply Lemma~\ref{six:gain6}, and for
+\(50\le n\le79\) apply Proposition~\ref{six:prefix}.
+For \(28\le n\le37\) we can exclude even \(r\ge6\).
+Indeed, the common pair allows at most \(n+3\) members of size
+at most five by Lemma~\ref{five:palette}. At most \(6+10\) of
+them are genuine, since the positions of the pair determine the
+AP at either length. Each crooked member uses at least two
+private intrinsic triples by Proposition~\ref{four:tariff}.
+Take the price \(t\) and bounds \(U,D\) from Lemma~\ref{five:six}
+for the remaining members. Deducting the private triples of the
+short members gives the necessary inequality
+\[
+             tM\le D+U+(t-2)(n+3)+32.
+\]
+This fails. In increasing order of \(n\), the left side exceeds
+the right by
+\[
+       525,\ 378,\ 240,\ 30,\ 258,\ 75,\ 50,\ 20,\ 19,\ 6.
+\]
+
+For \(k\) chosen below, \emph{retain} members of size at least \(k\).
+Let \(Q\) bound the number set aside and \(A_0\) the number of
+genuine members among them, capping \(A_0\) at \(Q\). Choose
+\(h\) common to all members shorter than \(s\). Members through
+\(h\) must meet the first list, an omitter of size \(s\) for
+\(h\). Partition the retained members avoiding \(h\) into blocks.
+Write
+\[
+               [e\,;\,a,b]_l
+\]
+for a block whose members avoid \(e\) excluded sites, meet two
+disjoint lists of lengths \(a,b\) and have size at least \(l\).
+An omitted subscript means \(s\). A singleton and its opposing
+list form a star.
+In a sequence of stars assign members to the first singleton
+they hit, excluding all earlier singletons. Pad either list as
+needed outside the exclusions and the other list.
+Write \((b_1,\ldots,b_j)\) for the stars following the one at
+\(h\). The \(i\)-th of these has opposing length \(b_i\) and
+\(i\) exclusions. The blocks include retained genuine members.
+The letters below classify lists independently of the original cases.
+
+\paragraph{Quartets with empty intersection, \(r=s=4\)}
+Call the intersection \(Z\) of two distinct quartets \emph{split}
+if a third quartet meets it without containing it. Put \(z=\card Z\).
+\begin{enumerate}[label=\textnormal{(\Alph*)}]
+\item If there is a split, retain all members, \(k=4,\ Q=A_0=0\).
+Order the \(z\) sites of \(Z\) with the \(w\) sites in the third
+quartet first. Let \(h\) be the first site. For each of the
+first \(w\) sites use a list of length four from a quartet
+omitting it. At the remaining sites of \(Z\), the third quartet
+gives length \(4-w\) after the first sites are excluded.
+Finish with \([z\,;\,4-z,4-z]\) from the disjoint differences.
+Here \((z,w)=(2,1),(3,1),(3,2)\).
+\item Otherwise take \(k=5\). Group sites by the quartets
+containing them. Each pairwise intersection is a single class,
+since a quartet distinguishing two sites in the intersection
+would split it. Quartets through a site have disjoint remainders
+outside its class. Any quartet missing the site meets every
+remainder, so at most four quartets use each site. Counting from
+a fixed quartet gives \(Q=A_0=1+4\cdot3=13\).
+If two quartets meet only at \(h\), use \([1\,;\,3,3]_5\).
+Otherwise all intersections have size two, since a quartet missing
+a class of size three would meet a defining quartet in one site.
+Write two quartets as \(Z\cup U,Z\cup V\). A quartet missing \(Z\)
+must equal \(U\cup V\). Thus \(U,V\) are classes, and any further
+quartet would have to use two of the same three classes. Take
+\(Q=A_0=3\), order \(Z\) starting with \(h\), and use
+\([1\,;\,1,4]_5,[2\,;\,2,2]_5\).
+\end{enumerate}
+
+\paragraph{One common site, \(4=r<s\)}
+Remove the common site \(h\) from each quartet. A pair is
+repeated if it lies in at least two of the resulting triples.
+The pattern of repeated pairs determines the blocks.
+\[
+\begin{array}{@{}cll@{}}
+\toprule
+ &\text{triples}&\text{blocks after the first list}\\\midrule
+ \mathrm N&\text{pairwise disjoint}&[1\,;\,3,3]\\
+ \mathrm U&\text{some meet, no repeated pair}&(3),\ [2\,;\,2,2]\\
+ \mathrm U&\text{one repeated pair}&(3,3),\ [3\,;\,1,1]\\
+ \mathrm V&\text{two repeated pairs meeting}&(3,2),\ [3\,;\,1,1]\\
+ \mathrm V&\text{two disjoint repeated pairs}&
+     [1\,;\,2,2],\ [3\,;\,1,1],\ [3\,;\,1,1]\\
+\bottomrule
+\end{array}
+\]
+In N each disjoint triple meets the first list, so take \(k=5\)
+and \(Q=A_0=\min(s,\floor{N/3})\), where \(N=n-1\).
+Use any two triples as lists for members missing \(h\). In U and V
+take \(k=4,\ Q=A_0=0\). In U, if a pair repeats, choose two
+triples on it and let \(2\le\lambda\le n-3\) be its multiplicity.
+Otherwise choose two triples meeting in one site and set
+\(\lambda=1\). For each common site choose a quartet omitting
+it. Deleting \(h\) gives opposing length three. The two differences
+give the lists for the last block. In the repeated case every
+member of that block misses the pair and must therefore contain
+all \(\lambda\) distinct completing sites.
+
+In V choose two repeated pairs. For \(uv,uw\) use the order
+\(u,v\). At the first site use a triple missing \(u\). At \(v\)
+take a triple on \(u,w\) missing \(v\) and omit the already
+excluded site \(u\). A member missing \(h,u,v\) contains two
+distinct completions of \(uv\). For disjoint pairs assign members
+meeting both to the block on the two pairs. Each other block
+excludes a missed pair and uses two of its completions. Assign
+members missing both pairs only once.
+
+\paragraph{Several quartets sharing a pair, \(r=5\) (D)}
+Take \(k=5\). Removing a common pair from the quartets gives a
+graph on \(n-2\) sites. Only completions of the pair to an AP
+triple can have degree above one, since a repeated vertex gives
+two quartets meeting in exactly three sites. The \(v\le3\)
+exceptional sites span at most \(\binom v2\le v\) edges,
+and each remaining edge uses a distinct outside site. Thus
+there are at most \(n-2\) edges. Take \(A_0\le6\) as above.
+
+Suppose the edges have no common site. Order the pair starting
+with \(h\), the common site through size five if \(s>5\).
+A member of size at most five containing \(h\) but omitting
+the second site gives opposing length four there. At \(s=5\)
+choose the order to ensure this whenever the supports through
+size five differ. If the supports coincide, use
+\([1\,;\,1,5]_6\), since only longer members can miss \(h\) but
+contain the second site. For members missing the pair, distinguish
+two cases.
+\begin{itemize}
+\item For a matching of \(u\) edges, \(2\le u\le\floor{(n-2)/2}\),
+take \(Q=u\) and use \([2\,;\,2,2]_{\max(s,u)}\). Every member
+in the block must meet all the disjoint edges.
+\item If two edges meet, a third misses their common endpoint.
+Take \(Q=n-2\). At that endpoint use the third edge, then the
+other two endpoints of the first two edges. This gives
+\([2\,;\,1,2],[3\,;\,1,1]\).
+\end{itemize}
+
+If the edges have a common site, all quartets contain one AP
+triple \(T\). Let \(Q=u\) count the quartets, \(2\le u\le n-3\).
+Take \(A_0=2\) since a genuine quartet extends \(T\) by one step.
+Order the three sites of \(T\) starting with \(h\), then use
+\([3\,;\,1,1]_{\max(s,u)}\) with all \(u\) completing sites
+mandatory. For \(s>5\) each other site has a quintuple omitter
+through \(h\), giving opposing lengths \(4,4\). For \(s=5\),
+if a quintuple meets \(T\) in one or two sites, put those sites
+first. This gives lengths \(4,4\) or \(5,3\), respectively,
+after excluding the earlier contacts.
+
+If \(s=5\) and every quintuple contains or misses \(T\), some
+quintuple misses \(T\). It contains all completing sites, so
+\(u\le5\). Use
+\([1\,;\,1,5]_6,[2\,;\,1,5]_6,[3\,;\,1,1]\).
+Form the graph of two-site remainders of quintuples through \(T\).
+At most two vertices repeat, since each repeated vertex extends
+\(T\) to an AP quartet. At most one edge uses only repeated
+vertices, and every other edge uses a distinct vertex of degree
+one. If no vertex repeats, the edges are disjoint. Thus at most
+\(n-4\) quintuples contain the triple.
+At most four are genuine, of pitch equal to that of \(T\) or
+half of it. Quintuples missing \(T\) share at least two completing
+sites, giving at most \(n-3\) such quintuples by
+Lemma~\ref{five:palette} on the remaining board. At most ten
+are genuine. For \(u=5\) exactly one quintuple misses \(T\).
+With \(t,D,U\) as above and
+\(L=1\) for \(u=5\), \(L=n-3\) otherwise, we need
+\[
+  tM\le D+U+5(t-2)+4+(t-4)(n-4+L)+4\cdot14
+\]
+since each crooked quintuple has at least four private triples.
+This excludes the case at \(28,29,30,32\) and excludes
+\(u=5\) at \(31\).
+
+\paragraph{The remaining cases at \(r=5\) and \(r=6\)}
+For \(r=5\) with just one quartet, only \(n\ge37\) remains.
+At smaller orders we can delete the quartet and apply the stronger
+bound of Proposition~\ref{five:bound}. For \(r=6\) only \(n\ge38\) remains.
+Take \(k=r\) and fix a quartet \(D_1\). The table gives the
+allowances and the size bound \(b\) for a second witness
+meeting \(D_1\) in \(z\) sites.
+\[
+\begin{array}{@{}clcccc@{}}
+\toprule
+ & &Q&A_0&b&z\\\midrule
+ \mathrm F&r=5&1&1&5&1,2,3\\
+ \mathrm S&r=6,\ \text{some member below six misses part of }D_1
+      &n+3&16&5&2,3\\
+ \mathrm K&r=6,\ \text{all members below six contain }D_1
+      &n-3&3&6&1,2,3\\
+\bottomrule
+\end{array}
+\]
+Choose the second witness to miss part of \(D_1\). It exists
+by the definition of \(r\) in F and K, and by assumption in S.
+Write \(Z\) for the intersection. The bounds in S follow from
+the common pair.
+In K we set aside only \(D_1\) and its one-site extensions.
+If there is any such extension, \(D_1\) is an AP by intersection
+and at most two extensions are genuine.
+
+Consider supports through size \(r\). Some site of \(Z\) occurs
+in every member shorter than \(r\), since in F and K these members
+contain \(D_1\) and in S their common pair lies in \(Z\).
+Among these sites of \(Z\) choose \(h\) with inclusion-maximal
+support through size \(r\). A site of \(Z\) with strictly
+larger support by inclusion would also be common below \(r\).
+If \(s>r\), take \(h\) common through size \(r\).
+
+Order \(Z\) starting with \(h\), followed by the \(a\) other
+sites with the same support. Here \(0\le a<z\), with
+\(a=0\) if \(s>r\). At each of these \(a\) sites use the first
+opposing list of length \(r\) and minimum member size \(r+1\).
+At every other site a member through \(h\) missing that site
+gives length \(r-1\). Finish with \([z\,;\,4-z,b-z]\).
+In S with two further sites having the same support as \(h\),
+all members below size six contain the same AP triple. A site outside it
+can occur twice among them only if it completes the triple to
+an AP quartet. Apart from these \(v\le2\) completions, at most
+\(n-3-v\) members use any other site, leaving at most \(v+\binom v2\)
+further members. Take \(Q=n-2,\ A_0=2+4=6\). Here and in the
+last case of D we may group the two sites following \(h\) in one block
+\([1\,;\,2,s]_{s+1}\), since both use the same opposing list.
+
+\paragraph{The three auxiliary statements}
+In Lemma~\ref{four:lower}(i) use A and B at \(s=4\) and N, U and V
+at \(s=5\). Through order 26 the lower bound on the number of
+quartets excludes B and N. In (ii) use D with \(Q\) capped at
+fourteen. If the quartets share a triple, take \(2\le u\le4\)
+and omit the alternative in which every quintuple contains
+or misses the triple.
+
+For (iii) a counterexample has at least \(M-4\) members in
+\(\mathcal H\). Use this target in place of \(M\) throughout,
+counting only members of \(\mathcal H\). Take \(k=r\) in the two
+cases below.
+The last column includes the length at \(h\).
+\[
+\begin{array}{@{}ccccl@{}}
+\toprule
+ & k & Q&A_0&\text{opposing lengths}\\\midrule
+ \mathrm L&4&0&0&(s,3,3)\\
+ \mathrm T&5&14&6&(s,4,4)\\
+\bottomrule
+\end{array}
+\]
+Every member meets \(T\). Order the sites of \(T\) by
+Lemma~\ref{lem:witness} with \(b=r\). For \(s>r\) begin
+with the common site \(h\) through size \(r\). At \(r=s=5\)
+we can choose a site of \(T\) both lying in every quartet and
+having inclusion-maximal support through size five, since the
+quartets share at least two sites in \(T\). Thus all members of
+\(\mathcal H\) below size \(s\) contain the first site \(h\).
+The bound in T uses the common pair as in D. The stars exclude
+zero, one and two sites in turn.
+
+Take witnesses and \(r,s\) in the enlarged family. In T with \(s=5\)
+we may relax the omitter bound from five to nine for label counts
+and nonunit pitches. In L use the root weights of A below.
+The estimates for large ordinary counts in Section~\ref{large:pivot}
+enter only at \(n\ge28\).
+
+\subsection{Bounds from the first contacts}\label{four:charges}
+
+Among retained members let \(G=P+G'\) count genuine rows
+(ordinary and nonunit) and \(C\) crooked rows. Put
+\[
+\begin{aligned}
+ X&=\#\{\text{retained crooked members through }h\}
+             +\#\{\text{all members set aside}\},\\
+ Y&=\#\{\text{retained crooked members avoiding }h\}.
+\end{aligned}
+\]
+Thus \(X+Y\ge M-G\). Among retained crooked members made genuine
+by one deletion, count \(j\) through \(h\) and \(l\) avoiding it.
+In U omit quartets from \(j\), since we will charge them
+separately. All members counted by \(l\)
+have size at least \(\max(s,k)\). Let \(J,L\) bound \(j+l,l\)
+respectively, capping \(L\) at \(J\). Let \(p,f,o\) bound the
+retained ordinary counts from below in total, through \(h\)
+and avoiding \(h\), respectively.
+
+We charge each row once or twice, allowing a unit discount at
+clipping two for the rows counted by \(j,l\).
+For \(q=1,2\) let \(x_q,y_q,b_q\) bound the three quantities
+\begin{equation}\label{four:charges-eq}
+       qX-(q-1)j,\qquad qY-(q-1)l,\qquad
+       q(X+Y)-(q-1)(j+l),
+\end{equation}
+using the first list, the later lists and all lists, respectively.
+
+\paragraph{First hits on both lists}
+The first contacts on the two lists of a block give a pair, called
+a slot. Exclude earlier sites on both lists as well as the sites
+excluded from the block. With \(n-v\) exclusions, each slot holds
+at most \(v-2\) crooked rows by Lemma~\ref{lem:sparse}. At
+clipping two, the charge for deletions retaining the pair is
+at most \(v-1\), with a possible addition \(\epsilon_n\) only at
+gap 12. Here
+\[
+ \epsilon_n=\max\bigl(\{0\}\cup\{b_0(D)-1:D\text{ an ideal
+ allowed for gap }12\}\bigr)
+\]
+uses order \(n\), a fixed pair and clipping two in
+Lemma~\ref{lem:grid}. If the slot has ordinary members, let \(u\)
+count the sites of their union beyond the pair's span. The bound
+at either clipping then improves to \(v-2-u\). With
+\(\lambda\) fixed sites, at least three, the unrestricted charge
+at clipping \(q\) is at most \(\max(q,v-\lambda)\).
+
+The monotonicity in the order and the number of fixed gaps used in
+Corollary~\ref{lem:local39} reduces the verification to order 79.
+For each \(1\le g\le78\) we check \(R_2(g)\le g-1\). For two
+fixed gaps of length \(g\le39\) we check \(b_0\le0\), and for
+one fixed gap we check \(b_0\le1\) unless \(g=12\) or
+\(D=\{1,2,3\}\). The corollary's proof for the last ideal
+applies unchanged in normalized coordinates with arbitrary
+exterior lengths.
+
+The first list gives the block \([0\,;\,1,s]_k\). For any block
+\([e\,;\,a,b]_i\), summing the slot bounds gives
+\[
+   ab(n-3+q-e)-ab(a+b-2)/2+
+        (q-1)\epsilon_n\min(ab,2a,2b),
+\]
+since each site has at most two partners at gap 12.
+Sum over the blocks in question. On the later lists alone, if
+all block minima are at least five, Lemma~\ref{five:nminus}
+saves one per slot at clipping one.
+
+Alternatively, assign ordinary members by first hits too.
+For \(P_0\) such members assigned among \(b_*\) slots, clipping
+two saves \(H(P_0)\) by the argument of \eqref{eq:small-root}.
+The supported bound just verified extends that argument to
+order 79. Clipping one saves at least
+\[
+      \bigl(H((P_0-b_*+1)_+)-1\bigr)_+ .
+\]
+At extension \(u\) a slot holds at most \(\floor{(u+2)^2/4}\)
+ordinary members. This bound starts at one and has nondecreasing
+increments. Concentrate the extension at one slot and invert.
+Use \(P_0=f,o,p\) for the first list, the later
+lists and all lists, respectively. This estimate and the saving
+at minimum five are alternatives.
+
+For sums including the first list add \(A_0\) at clipping one
+or \(Q+A_0\) at clipping two. Except in B every row set aside
+contains \(h\), so each crooked one already pays at least one on
+this list. In B take \(A_0=Q\). In U add \(3s+\lambda-1\) at
+clipping two to account for the quartets omitted from \(j\).
+A crooked quartet paying only one at its assigned pair through
+\(h\) has an AP triple on that pair. Each of the \(s\) pairs
+has at most three completions, with at most \(\lambda-1\)
+repetitions in all.
+
+\paragraph{A refinement at orders 24 and 25}
+In A and U we can reduce the unsupported bound by a unit per
+slot, with at most one exception. Sum \(v-4+q\) per slot over the first list,
+the later lists or both. Add one in total if
+\(q=1\) or \(n=25\), then subtract
+\begin{equation}\label{four:tiny}
+  \begin{cases}
+     0 & (P_0=0),\\
+     \floor{\sqrt{4P_0+11}}-3+q &(P_0>0).
+  \end{cases}
+\end{equation}
+Retain \(3s+\lambda-1\) in U where applicable. We first justify
+the bound before the deduction.
+
+At clipping one remove rows with a private site as in
+Lemma~\ref{lem:sparse}. If none remain, the last row had at
+least four sites, giving at most \(v-3\) rows. At clipping two
+the site deletions of Lemma~\ref{lem:grid} give \(v-2\) if no
+rows remain. In either case the proof of that lemma bounds the
+charge of a nonempty terminal family by \(v'-2+b_0(D)\) on its
+union of \(v'\) sites. Earlier payments use distinct sites
+outside this union. At order 25 all gaps and ideals give
+\(b_0(D)\le q-2\) except gap six with \(D=\{1,2,3\}\).
+
+Write the exceptional pair as \(x,x+6\). Every site of a terminal
+row is shared, so the row is a union of AP intersections through
+the pair. Their pitches are among \(2,3,6\), since pitch one
+would put order six in \(D\). The union at each pitch is an AP.
+Enumerate such unions on 25 sites, allowing absent pitches.
+Among the crooked rows take all nonempty subfamilies with
+pairwise AP intersections in which every site used is shared.
+Add rows in colexicographic order. Of two rows, the one containing
+the largest site in their symmetric difference comes later. Testing whether
+one deletion off the pair leaves an AP gives both clipped charges.
+
+Up to reflection it suffices to take \(0\le x\le9\), giving
+\(5795\) families. At either \(q\) the charge exceeds \(v'-4+q\)
+by at most one. Including
+reflections, there are seven exceptions at \(q=1\) and two at
+\(q=2\). Both of the latter use site 24, so neither occurs
+on \(I_{24}\).
+
+Order the slots by first hits, lexicographically in the final
+rectangle. No later row contains both contacts of an earlier
+slot. For every ordered pair of exceptions at the same clipping,
+we check that either a row of the second family contains the
+first pair or \(q=1\) and some cross intersection fails to be
+a nonempty AP. At clipping one the terminal rows are original
+rows. At clipping two containment persists on restoring deleted
+sites. Thus two exceptions cannot coexist.
+
+For the deduction, a supported slot with gap \(g\) and union extension
+\(u\) saves at least
+\[
+                  t=g+1+u-R_q(g)-4+q
+\]
+against \(v-4+q\), by Lemma~\ref{lem:support}. At 25 sites
+\(R_q(g)\le(g-3)_+\) at both clippings, so \(g+1+u\ge4\)
+implies \(t\ge q\). The number of possible intervals is at most
+\[
+                   \floor{(t+4-q)^2/4}-3.
+\]
+Indeed, for \(g=1\) the endpoint rectangle has side lengths
+summing to \(u+2\). With both arms positive it loses three
+intervals of length two or three. With one arm zero the
+\(u-1\) choices satisfy the same bound.
+For \(g=2\) there are at most \(\floor{(u+2)^2/4}-1\)
+choices and \(t\ge u+q-1\). For \(g\ge3\) use
+\(\floor{(u+2)^2/4}\) and \(t\ge u+q\).
+With zero capacity below \(q\), the increments of the capacity
+bound are nondecreasing. Concentrating the savings at one slot
+and inverting gives \eqref{four:tiny}.
+
+At order 24 in A with \((z,w)=(2,1)\), the blocks have four,
+three and four slots with sums of \(v-2\) equal to \(82,60,76\).
+Sixty ordinary intervals give total charges at most
+\(218-11+1-13=195\) at clipping one and \(218-14=204\) at clipping two.
+
+\paragraph{Using the two-list lemma}
+Alternatively, apply Lemma~\ref{lem:blocks} to each retained block
+at minimum \(i\), lowering \(i\) to \(n-e-a-b\) if needed.
+Omit this estimate if any resulting minimum is below five.
+Use the least bound for each block and its corresponding width,
+then the simultaneous ordinary saving at the least minimum with
+\(f,o,p\) as appropriate. Add \(qQ\) for sums including the
+first list. This method bounds only unrestricted clipped deletion
+costs, so omit it on the first list in U at clipping two.
+
+In U with \(\lambda\ge3\), or D with \(u\ge3\) fixed completions
+of \(T\), we may instead bound the later lists alone without
+the ordinary saving. The compulsory sites bound the last block by
+\(\max(q,n-3-\lambda)\), with \(\lambda=u\) in D. Minimize the
+separate and combined bounds, allowing \(b_q\le x_q+y_q\).
+
+\paragraph{Pairs at \(h\)}
+To bound \(X\) directly, translate \(h\) to zero. Use \(T_5\)
+of Lemma~\ref{five:tariff} for \(k\le5\) and \(T_6\) of
+Lemma~\ref{six:root} for \(k=6\).
+In A, V and L add one unit on signed multiples of \((-1,2)\).
+Sum the unit weights and premiums over exterior pairs forming
+non-AP triples with the root, deducting the weights of pairs
+covered by retained ordinary members through \(h\).
+In U also count one unit per pair forming an AP triple with
+the root, with no deduction for coverage of these pairs.
+If \(D_h\) bounds the resulting weight, then
+\begin{equation}\label{four:root}
+       (d-a)X\le D_h+r_1,\qquad
+       dX-aj\le D_h+r_2 ,
+\end{equation}
+with parameters
+\[
+\begin{array}{@{}cccll@{}}
+\toprule
+  &d&a&r_1&r_2\\\midrule
+ \mathrm A,\mathrm V,\mathrm L&3&1&0&0\\
+ \mathrm U&4&1&\lambda-1&R_0+2(\lambda-1)\\
+ k\ge5&2k-6&k-4&(d-a)Q-(Q-A_0)&dQ-(Q-A_0)\\
+\bottomrule
+\end{array}
+\]
+Here
+\[
+ R_0=\min\left(
+   \floor*{N\floor{(N-1)/2}/3},
+   \floor{s(N-s)/2}+\floor*{\binom s2/3}\right).
+\]
+For \(k\ge5\) the cited lemmas supply the retained charges.
+Each crooked row set aside through \(h\) has a deficient pair
+by Lemma~\ref{lem:private}. To reach \(d\), each such row needs
+only \(d-1\) extra, whereas each genuine row needs \(d\).
+This gives \(r_2\), since in B we allow \(A_0=Q\) without
+requiring the rows set aside to contain \(h\). The same argument
+with \(d-a\) gives \(r_1\).
+
+Each non-AP triple of a crooked quartet is intrinsic, since
+its hull would otherwise be the quartet. If at most one exterior
+pair forms an AP with \(h\), the quartet pays at least two, and
+at least three if none does. If two such APs share a site \(u\)
+outside the root, its possible neighbors are \(-u,2u,u/2\).
+The first two give a genuine quartet. Either remaining choice
+leaves a non-AP pair proportional to \((-1,2)\) or \((1,4)\),
+earning an extra unit in A, V and L. Thus in these cases every
+crooked quartet pays at least two and only one-deletion quartets
+can pay less than three. Larger crooked rows pay at least three.
+
+In U temporarily keep just one reduced triple on the repeated
+pair, if any. No pair now repeats, so each site is in at most
+\(\floor{(N-1)/2}\) triples. Summing degrees gives the first
+bound in \(R_0\). For the second, each triple meets the first
+list and uses either two pairs across its cut or three inside.
+After restoring the discarded triples, the number \(u\) of crooked
+quartets satisfies \(u\le R_0+\lambda-1\). These quartets use
+at least \(3u-\lambda+1\) distinct pairs, including AP pairs.
+Their non-AP pairs occur in no other row through \(h\). Adding
+\(4(X-u)-j\) for larger members and using the bound on \(u\)
+gives \eqref{four:root}, since \(j\) counts only larger members.
+
+\paragraph{Ordinary coverage in the rooted count}
+Choose a pivot \(c\) by Lemma~\ref{lem:stock}, orienting the board
+for this calculation so that \(w=c-h\ge0\). If \(f>0\), enumerate \(a,b\) with
+\(0\le a,\ w\le b,\ a+b\le N\) as the extreme left and right
+extents of retained ordinary intervals through \(h\).
+Require at least \(f\) choices
+\[
+       0\le x\le a,\qquad w\le y\le b,\qquad x+y+1\ge k
+\]
+for the endpoints \(-x,y\) relative to \(h\). Deduct non-AP
+pair weights in \([-a,w]\) and \([0,b]\), covered by the two
+extremal intervals, counting the overlap once. Each actual interval
+with \(x>0,\ y>w,\ x\ne y\) saves another unit at its endpoints,
+which form a non-AP pair outside the two previous counts.
+Thus also deduct any excess of \(f\) over the number of choices
+with \(y=w\), \(x=0,\ y>w\) or \(x=y>w\). Minimize over feasible
+extents, taking zero if \(f=0\).
+
+We may count all \(x=y>w\) as free, even for lengths below \(k\).
+For extremal weight \(D\) and free count \(E\),
+the weaker deduction
+\((D+f-E)_+\le D+(f-E)_+\) remains valid after minimization.
+
+\paragraph{Combining the counts}
+For each choice of lists and allowances the two kinds of estimates
+give the following bounds on \(X\) and \(Y\), respectively.
+\[
+\begin{aligned}
+ X_0&=\min\left(x_1,x_2,\frac{x_2+J}{2},
+                 \frac{D_h+r_1}{d-a},\frac{D_h+r_2+aJ}{d}\right),\\
+ Y_0&=\min\left(y_1,y_2,\frac{y_2+L}{2}\right).
+\end{aligned}
+\]
+Round these bounds down to integers. Using \(J\) for the first
+and later lists together gives the additional restriction
+\begin{equation}\label{four:cap}
+ X+Y\le
+ \min\left(b_1,X_0+Y_0,\frac{b_2+J}{2},
+   \frac{2(D_h+r_2)+d y_2+2aJ+(d-2a)L}{2d}\right).
+\end{equation}
+For the last term add twice the second inequality of
+\eqref{four:root} to \(d(2Y-l)\le d y_2\) and write
+\(2aj+dl=2a(j+l)+(d-2a)l\). Maximize the resulting upper
+bound over the list patterns and allowances possible in the case.
+
+\subsection{Restrictions on the counts}\label{four:restrictions}
+
+Fix \(c,h\) and count APs by
+their endpoints. Every retained member shorter than \(s\) contains
+\(h\). Let \(F\) count ordinary intervals through \(c,h\) of length
+at least \(k\), and \(O\) those through \(c\) missing \(h\) of
+length at least \(\max(k,s)\). We can therefore use
+\[
+                P\le F+O,\qquad f=(p-O)_+,\qquad o=(p-F)_+ .
+\]
+At pitch \(d\ge2\), require the span to contain \(c\) and impose
+the same length conditions according as the AP contains or
+misses \(h\). Maximize over residues and sum over pitches
+to bound \(G'\). In a rectangle of \(a\) possible starts and
+\(b\) possible ends with shortest length \(z\), the number of
+intervals of length at least \(k\) is
+\[
+ ab-\tau(k-z)+\tau(k-z-a)+\tau(k-z-b)-\tau(k-z-a-b),
+ \qquad \tau(u)=\binom{1+u_+}2 .
+\]
+This subtracts the triangle of short intervals and corrects
+for its truncation at the sides. With no starts or ends the
+count is zero.
+
+In K with \(p>0\) we can sharpen \(Q\). A quartet with a five-site
+extension is an AP, say of pitch \(d\). Enumerate these APs up
+to reflection and all pivots \(c\) in their respective spans.
+Count ordinary intervals of length at least six through \(c\)
+meeting the quartet once. If fewer than \(p\) do so, try each
+interval \([i,j]\) through \(c\) as the union of the ordinary
+members meeting the quartet at least twice. The number of such
+intervals inside \([i,j]\), plus the count of single hits, must
+be at least \(p\).
+
+Each completing site inside the union lies in such a member,
+which meets the quintuple in an AP containing two consecutive
+quartet sites. Thus only the two immediate extensions and the
+three adjacent midpoints can complete the quartet inside the
+union. Count these when available and all sites outside both
+the union and the quartet. Add one for the quartet and maximize,
+allowing also for no extension. If single hits suffice, allow
+\(n-3\). We use this refinement through order 51.
+
+\paragraph{Large ordinary counts and estimates for \(J,L\)}
+From order 28 apply Section~\ref{large:pivot} to the original
+family of minimum four. In B allow at most \(n-2\) crooked
+quartets. Outside A and B the quartets share a site.
+Suppose the original ordinary count is at most \(p_1\).
+If assuming at least \(p_0>n\) ordinary members gives fewer
+than \(M-p_1\) nonordinary members, the original ordinary count
+cannot lie in \([p_0,p_1]\). It is therefore below \(p_0\), as
+is the retained count \(P\).
+
+Let \(g\le G'\). For \(J\) take the size cutoff \(k_0=k\), except
+that \(k_0=5\) in U. For \(L\) take \(\max(s,k_0)\).
+For each count with cutoff at least five, use level one of
+Proposition~\ref{labels:bound} with genuine counts from size
+\(k\) up, lower bounds \(p,g\) and the applicable omitter
+bound. For \(J\) with
+\(p>0,\ 5\le k_0\le8,\ N\ge4(k_0-2)\) we may also use
+Lemma~\ref{large:corners} on pitches from four up, with price
+step 25 per thousand and \(E(10)\), weakening \(p\) to
+\(\max(1,5\floor{p/5})\). Omit unavailable bounds.
+
+\paragraph{Nonunit counts}
+Let \(W=\sum\min(2,\delta(R))\) over the retained crooked members.
+If \(X+Y\ge Z\), then \(C\ge C_0=(Z-Q)_+\) and
+\[
+              W\ge\max(C_0,2C_0-J').
+\]
+Take \(J'=J\), adding \(R_0+n-4\) in U for crooked quartets
+by the bound on their multiplicity.
+Before choosing lists use the largest \(Q\) in the case.
+For \(k\ge5\) bound \(G'\) by summing Lemma~\ref{five:native}
+over pitches at this lower bound on \(W\), with \(b=k,\ u=\max(k,s)\)
+and no extra covered intervals. The original witnesses remain
+available and \(r\le k\).
+
+At \(k=4\) we have \(r=4\). For rows avoiding the common segment
+at a given pitch, the proof of Lemma~\ref{five:native} needs
+only the grid bound and missing interval count. This part applies
+at \(k=4\) with clipping two and zero reserve. For rows hitting
+the segment of size \(z\) use the following lists.
+\begin{itemize}
+\item If it meets every row through size four, take \(z\) stars in the
+order of Lemma~\ref{lem:witness} with opposing lengths
+\(s,3,\ldots,3\). This is impossible if \(s=4,z=1\).
+\item Otherwise take the segment and a disjoint row of size
+at most four as the two lists, padding the latter to four.
+\end{itemize}
+In both cases use the slot estimate at clipping two, saving
+\(H((p-S(d-1,4))_+)\), since all ordinary members meet the
+segment by Lemma~\ref{five:native}. We may omit this test for
+\(s+z>n\). Add the bound for rows missing the segment and
+maximize as in that lemma.
+
+\paragraph{Two further estimates for \(k\ge5\)}
+When \(8p>(n+1)^2\), Lemma~\ref{five:marks} gives upper bounds
+\(W_*,R_*\) for \(W\) and \(2C+(k-4)W\), respectively.
+Use the common site for retained members shorter than
+\(\min(9,\max(k,s))\). Including the allowance for rows set
+aside, we can also bound \(X+Y\) in \eqref{four:cap} by
+\[
+ Q+\min\left(W_*,\frac{W_*+J}{2},
+       \frac{R_*}{k-2},\frac{R_*+(k-4)J}{2k-6}\right).
+\]
+The four terms follow from \(W\ge C,\ W\ge 2C-J\).
+
+For the second estimate, bound the available non-AP triples
+by Section~\ref{large:triple} using the ordinary pitch alone
+and lower bound \(p\). For minimum size \(i\) minimize the
+first two columns of Proposition~\ref{four:tariff} separately
+over sizes at least \(i\), obtaining \(e,b\). Charge \(e\)
+per crooked member and another \(b-e\) at deletion distance
+at least two. Alternatively, raise \(e\), when possible, to
+\[
+              \min\left(b,\binom{i-1}2-\floor{(i-1)/2}\right).
+\]
+Then refund the correction in Section~\ref{large:refund} once
+at this price for sizes at least \(i\), even for a subcollection.
+
+Take any such prices \(e,b\) at \(i=k\) and \(e',b'\) at
+\(i=\max(k,s)\) with \(e'\ge e\). Put
+\(v=\min(b-e,b'-e')\). To test \(X+Y\ge Z\), use
+\(C_0\) as above and \(Y_0'=(Z-\floor{X_0})_+\) with \(X_0\)
+from \eqref{four:cap}. A necessary cost before the two
+applicable corrections is
+\begin{equation}\label{four:triple}
+ eC_0+(e'-e)Y_0'+v(C_0-J)_+
+                   +(b'-e'-v)(Y_0'-L)_+ .
+\end{equation}
+Indeed, charge the lower rate through \(h\). Members missing
+\(h\) have size at least \(\max(k,s)\) and pay the higher rate.
+At deletion distance at least two add \(v\), raising this
+surcharge for members missing \(h\) to \(b'-e'\).
+If the required cost exceeds the available count plus both
+corrections, then \(X+Y\le Z-1\).
+
+\subsection{An additional bound for the quartets in V}\label{four:parity}
+
+Let \(E\) count crooked quartets containing an AP triple through \(h\).
+Only these quartets can pay less than three at the root. Thus,
+without locating the two repeated pairs, we can use
+\(3X\le D_h+E\) and a bound on
+\[
+             E+J_5
+\]
+in place of \(J\) in \eqref{four:cap}. Here \(J_5\) counts
+retained crooked members of size at least five made genuine
+by one deletion. This substitution also works for slots at
+clipping two. A quartet paying only one there retains \(h\)
+in the AP and hence contributes to \(E\). No quartet enters
+\(Y\), and we do not use the two-list estimate at minimum four.
+
+For fixed \(h,c\) list the candidate quartets for \(E\) whose
+spans contain \(c\). For each, count genuine candidates as in
+Section~\ref{four:restrictions}, requiring a nonempty AP
+intersection with the quartet. The ordinary count and the
+sum over nonunit pitches of the largest counts on one residue
+must reach \(p,g\), respectively. On each residue the count is
+\[
+  \sum_{\{a\}} N_a-\sum_{\{a,b\}} N_{ab}
+       +\sum_{\{a,b,d\}\text{ an AP}}N_{abd}+(2-u)N_{1234}.
+\]
+Here \(N_I\) counts runs through the specified quartet sites,
+\(N_{1234}\) uses all four and \(u\) counts AP triples in the
+quartet. A trace of size one or two contributes one, a triple
+contributes its AP indicator and the full quartet contributes
+zero. Once the sites of a subset lie in the required residue
+class, only its two extreme sites matter for containment.
+
+Translate \(h\) to zero and color nonzero sites \(x\) by
+\(\mathbf1_{x>0}+\nu_2(|x|)\) modulo two. Pairs forming an AP
+with zero have opposite colors. Each candidate quartet therefore
+has exactly one equal-color pair among its three nonzero sites.
+It forms an intrinsic triple with zero and hence is private at
+the root. The number of distinct such pairs bounds \(E\). With
+just one AP triple through zero the quartet also has a private
+opposite-color pair. Alternatively count these distinct
+opposite-color pairs and add the number of distinct equal-color
+pairs from quartets with two AP triples through zero. Take the
+smaller of these two bounds.
+
+\subsection{Combining the bounds for minimum size four}\label{four:finite}
+
+We use the colorings of Section~\ref{four:graph} with \(i=k_0\)
+or \(i=\max(k_0,s)\) to bound \(J\) or \(L\), respectively,
+in \eqref{four:cap}. We first restrict the two genuine counts,
+then fix the pivot and, when needed, the phase \(z\) modulo six.
+The verification proceeds in four steps.
+
+\begin{enumerate}
+\item For \(28\le n\le79\) apply Section~\ref{four:lists}.
+Take \(s=4\) in A and B, \(5\le s\le s_{\max}\) in N, U, V,
+D and F, and \(6\le s\le s_{\max}\) in S and K, subject to
+the order restrictions above.
+At orders 24--27 take the cases of Lemma~\ref{four:lower},
+with \(s\) from \(r\) through the indicated limit in L and T.
+
+\item Bound \(P,G'\) by \(S(n,k)\) and
+\(\sum_{d\ge2} S(\ceil{n/d},k)\) from Lemma~\ref{lem:stock},
+with zero for short lines. Apply the test for large ordinary
+counts in Section~\ref{four:restrictions} from the upper end.
+In a box \(p\le P\le p_1,\ g\le G'\le g_1\) a counterexample
+requires \(X+Y\) to be at least \(Z=M-p_1-g_1\). If
+\eqref{four:cap} and the additional tests give an upper bound
+\(U\) on \(X+Y\), require \(U\ge Z\) and raise \(g\) to at
+least \(M-p_1-U\). When \eqref{four:triple} alone rules out
+the threshold \(Z\), it justifies reducing the bound only to
+\(Z-1\). Lower \(g_1\) by the pitch tests.
+
+Maximize capacities over \(c,h\), ignoring \(z\), and subtract
+the least root deduction from the maximum initial weight.
+For the capacities alone we may omit a position if another at
+the same distance \(\card{c-h}\) dominates it in \(F,O,G'\)
+simultaneously. Bisect the ordinary range until the intervals
+have at most six integers. In V we may also split the nonunit
+range into intervals of at most twelve integers and apply
+Section~\ref{four:parity} at each \(c,h\).
+
+\item For each remaining box record every possible total \(G\)
+from \(p+g\) to \(p_1+g_1\), with the corresponding nonunit range
+\[
+           [\max(g,G-p_1),\,\min(g_1,G-p)].
+\]
+For equal totals take the interval enclosing all nonunit ranges.
+For all \(6\ceil{n/2}\) choices of \(c,z\), or the \(\ceil{n/2}\)
+choices of \(c\) without a residue restriction, compute the
+counts and colorings at that position. A coloring of the complete
+list for total count at least \(t\) excludes all totals from
+\(t\) up if the number of colors plus \(Q\) falls below \(M\).
+
+\item Fix intervals of totals and nonunit counts and a set
+\(H\) of possible sites \(h\). Discard totals outside the recorded
+ranges. Use the least remaining total \(t\) and the implied
+lower bounds \(p,g\) on \(P,G'\). Recompute \(F,O\) and the
+nonunit capacity by position, respecting any residue restriction.
+After imposing the nonunit ceiling, require capacity for at least
+\(g\) nonunit members and at least \(t\) genuine members in all.
+Bound \(f,o,D_h\) separately at surviving positions or use
+the least favorable values.
+
+A coloring still bounds the one-deletion count if we raise
+the count thresholds or minimum crooked size, or tighten the
+short-row restrictions. In particular, a bound requiring a hit
+on \(H\) below size \(s\) applies for smaller \(H\) and larger \(s\).
+\end{enumerate}
+
+An upper bound \(U\) on \(X+Y\) raises the lower endpoint for
+the total from \(t\) to at least \(M-U\). If \eqref{four:triple}
+alone rules out \(X+Y\ge M-t\), take \(M-t-1\) as the bound
+to advance by one.
+
+For the nonunit test on \(t,\ldots,t+i-1\), \(i=8,1\), reduce
+the lower bound on \(W\) at \(t\) by \(2(i-1)\). With the other
+count bounds fixed, it drops by at most two per additional
+genuine member. We may round lower bounds down to multiples
+of five. If the lower endpoint does not increase, bisect the
+nonunit interval or partition \(H\) into halves. We may also
+partition the possible \(h\) initially, even into singletons.
+Split the cases remaining
+after the unrestricted test by the six residues. Each of these
+six tests must then exclude the case.
+
+Counting by order, letter and threshold \(s\) before choosing
+lists gives
+\[
+\begin{array}{@{}crrrr@{}}
+\toprule
+  k&\multicolumn{3}{c}{\text{orders 28 to 79}}&
+      \text{total}\\\midrule
+ 4&\mathrm A\ 52&\mathrm U\ 484&\mathrm V\ 484&1020\\
+ 5&\mathrm B\ 52&\mathrm N,\mathrm D\ 968&\mathrm F\ 415&1435\\
+ 6&&\mathrm S\ 364&\mathrm K\ 364&728\\
+\bottomrule
+\end{array}
+\]
+Orders 24--27 add nineteen cases in L and nineteen others.
+We check coverage of the ranges independently of list generation.
+All \(3221\) cases are excluded. A counterexample would
+supply a list, a box of ordinary and nonunit counts and a
+surviving position. This proves Lemma~\ref{four:lower}
+and Proposition~\ref{four:bound}.

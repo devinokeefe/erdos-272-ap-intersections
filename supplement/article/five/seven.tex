@@ -1,0 +1,146 @@
+\subsection{When the common pair persists through size six}
+
+Suppose \(37\le n\le79,\ m=5\) and the family is strict.
+Lemmas~\ref{lem:common} and~\ref{lem:bridge} exclude a common
+site and bound the prefix thresholds. To exclude \(r\ge7\)
+we use Section~\ref{sec:six} within its stated ranges,
+retaining the original omission witnesses when passing to
+subfamilies. By Lemma~\ref{six:gain6} and
+Proposition~\ref{six:prefix} only the following case remains.
+\[
+                 50\le n\le79,\qquad r=s=7.
+\]
+Retain the members of size at least seven. Among them let
+\(P,G',C\) count ordinary, nonunit genuine and crooked members,
+respectively, and let \(J\) count those at deletion distance
+one. Put \(W=2C-J\). Apply the bounds leading to
+\eqref{six:iterate} at \(k=7,\ b=u=7\), in particular
+\((p,q)=(21,15)\) with debit \(E(n,7,21,15)\). Here
+\(E(n,k,p,q)\) denotes the debit in Section~\ref{six:catalogue}
+for crooked rows from size \(k\) up, priced at \(q\) for
+deletion distance one and at the first price otherwise.
+Allowing \(X\) shorter members gives the target \(T=M-X\)
+for the retained family. In general we may take \(n+6\) by
+Lemma~\ref{five:palette}.
+
+For the contact bound use witnesses of sizes \(a,d\) sharing
+\(z\) sites in the blocks of Section~\ref{sec:choosing}, with
+the simultaneous ordinary saving of Lemma~\ref{lem:blocks}.
+Shorten the lists at distinguished intersections, those met
+in a nonempty proper subset by some member of size at most
+seven.
+
+\paragraph{Choice of short witnesses}
+All members of sizes five and six share a pair.
+\begin{enumerate}
+\item If witnesses of any of the following types exist, use the
+largest block estimate over these types. Take \((a,d)=(5,5)\)
+at distinguished intersections with \(2\le z\le4\), and
+\((5,6)\) at \(z=2,3\) or at a distinguished intersection
+with \(z=4\).
+\item For \((5,6),\,z=4\) without distinction, every seven-site
+member contains or misses the four-set. At most \(n-4\) crooked
+ones contain it by Lemma~\ref{lem:sparse}. Those missing it
+meet both differences, of sizes one and two. On the board with
+the four-set removed, the lemma applied to each possible pair
+gives at most \(2(n-6)\) such crooked members. In addition to
+the basic price, use \(p=32,33,\ q=21\) with debit
+\[
+ E(n,7,21,15)+(p-21)(3n-16)+E(n,8,p,21).
+\]
+This raises the charge at size seven by at most \(p-21\) per crooked
+member and pays separately for larger sizes.
+\item Otherwise every six-site member contains every quintuple.
+With at least two quintuples, each pairwise intersection is
+common to all. Indeed, every other quintuple meets it at the
+common pair and hence contains it, since the intersection is
+not distinguished. The remainders are disjoint. A row of
+size at most seven omitting a common site misses the whole intersection
+and hits every remainder, giving at most seven quintuples.
+The union of two quintuples permits at most one six-site member.
+Thus \(X=8\) suffices, also when there is no six-site member.
+Pair a quintuple with a member of size at most seven missing one
+of its sites, padding to \(5,7\) and maximizing over
+\(1\le z\le4\).
+\item There remains a unique quintuple \(Q\) with \(f\ge1\)
+six-site extensions \(Q\cup\{y\}\). Its intersection with
+any extension shows that \(Q\) is an AP.
+\end{enumerate}
+
+\paragraph{Extensions of an AP}
+For sites \(x,x'\) of \(Q\) separated by \(j\) gaps, at most
+\(j+2\) labels \(y\) admit an AP in \(Q\cup\{y\}\) containing
+\(x,x',y\). Normalize \(Q\) to \(0,\ldots,4\). For an integral
+label the pitch divides \(j\) and \(y\) extends the run of
+that pitch through the two sites in \(Q\) by one step at
+either end. A nonintegral label must be the midpoint of \(x,x'\)
+with \(j\) odd, since finer subdivision needs two nonintegral
+sites. For \(j=1,2,3,4\) this gives at most \(3,4,5,6\) choices,
+respectively. Each other label yields a private triple with
+the pair. Summing over pairs, the extensions contribute at least
+\[
+   10f-(4\cdot3+3\cdot4+2\cdot5+6)=10f-40
+\]
+private triples. Subtract this number from the debit at \(21,15\).
+These triples cannot occur in any actual or covered progression
+used by Lemma~\ref{six:pitch}.
+
+Choose a row of size at most seven omitting an internal site
+of \(Q\). It meets \(Q\) in \(z=1,2,3\) sites since deleting
+just that site breaks the progression. Use blocks of sizes
+\(5,7\). For \(z=1\), with common site \(x\), take a second
+omitter of size at most seven missing \(x\) and meeting \(Q\)
+at a site \(x'\). For an alternative bound charge first at
+\((x,x')\), excluding \((f-6)_+\) labels by the preceding
+count. Charge the remaining rows through \(x\) against a list
+of length six from this omitter excluding \(x'\). For rows
+missing \(x\) use lists of lengths four and six from the
+original differences, excluding \(x\). Apply the simultaneous
+ordinary saving and take the better bound at \(z=1\).
+
+A bound on \(P\) lets us treat several values of \(f\) at once.
+Let \(d\) be the pitch of \(Q\). Every ordinary member meets
+\(Q\). At most \(\max(d^2,d(n-4d))\) do so just once. If the
+pivot lies between consecutive sites, only the two flanking
+sites can be unique contacts. The endpoint counts on the pivot
+side sum to \(d\), and the opposite endpoint has at most
+\(\max(d,n-4d)\) choices. At a site of \(Q\) count directly
+on both sides. Outside the span of \(Q\), one endpoint has at
+most \(d\) choices and the other at most \(n-4d\).
+
+If any ordinary members meet \(Q\) at least twice, let \(l\)
+be the length of their union. Any label there immediately
+extends \(Q\) or bisects one of its four gaps, since the
+ordinary member meets the extension in an AP through two
+consecutive sites of \(Q\). One continuation requires \(l>2d\),
+both require \(l>6d\), and a midpoint requires the entire
+gap in the union. Hence
+\[
+ l\le n-f+\mathbf1_{l>2d}+\mathbf1_{l>6d}
+       +\mathbf1_{2\mid d}\min(4,\floor{(l-1)/d}).
+\]
+Take the largest possible \(l\), add \(S(l,7)\) to the
+singleton bound if \(l>d\), and maximize over \(1\le d\le(n-1)/4\).
+
+In each range of \(P\) take the largest \(F\le n-5\) consistent
+with this cap and the lower endpoint of the range. Set
+\(X=F+1\) and substitute \(F\) for \(f\) in the contact and
+triple bounds. To justify the substitution put \(\Delta=F-f\)
+and iterate with \(C'=(C-\Delta)_+,\ W'=(W-\Delta)_+\).
+Then \(C'\ge T-P-G'\) and \(W'\ge\max(C',2C'-J)\).
+
+The nonnegative part of the contact bound at \(F\) bounds \(W'\).
+Each extra exclusion in the first singleton block reduces its bound
+by one without changing its width, by \eqref{eq:block}. A minimum
+with an unchanged bound or a maximum over \(z\) preserves this
+Lipschitz estimate. Other upper bounds on \(W\) or \(3W+2C\) hold for
+the reduced counts, and lower bounds on \(W'\) hold for \(W\).
+In \eqref{six:iterate} lowering the target by \(\Delta\) saves
+\(21\Delta\), covering the \(10\Delta\) debit change. On subdivision
+discard the old upper bound on \(W'\) but keep lower bounds, since
+decreasing \(F\) can only increase \(C'\) and \(W'\).
+
+Start with intervals of at most 64 consecutive values of \(P\)
+and bisect as needed. At order 50 the last case uses 16 final
+intervals, apart from empty ranges for \(f\). The four tests
+exclude every order from 50 through 79.

@@ -1,0 +1,323 @@
+\subsection{One triple or several triples through a common pair}\label{three:broad}
+
+Suppose the triples in \(\mathcal T\) share at least two sites.
+Then \(1\le \card{\mathcal T}\le n-2\). Put
+\(\mathcal H=\F\setminus\mathcal T\), of minimum size at least
+four. For \(n\ge1000\) Proposition~\ref{prop:infinite} saves more
+places than we need to restore the triples to \(\mathcal H\).
+If \(\mathcal H\) has a common site, adjoining its singleton and
+all incident pairs to \(\mathcal H\) gives the same saving by
+Lemma~\ref{lem:common}.
+
+For the thresholds \(r,s\) of \(\F\) we have \(4\le r\le s\).
+We need only consider \(s\) strictly below the following cutoff.
+\[
+\begin{array}{@{}ccccccc@{}}
+\toprule
+ n&31\text{--}54&55\text{--}64&65\text{--}74&75\text{--}79&80\text{--}133&134\text{--}151\\\midrule
+ \text{cutoff}&14&15&16&17&18&22\\[3pt]
+ n&152\text{--}249&250\text{--}379&380\text{--}450&451\text{--}575&576\text{--}675&676\text{--}999\\\midrule
+ \text{cutoff}&28&30&32&34&48&\ceil{n/12}\\
+\bottomrule
+\end{array}
+\]
+Indeed, a site common below \(s\) has no smaller omitter even
+after deletion of the triples. Thus the reserve \(B(n)-N\)
+in Lemma~\ref{lem:bridge} applies to \(\mathcal H\) at and above
+the cutoff. For \(134\le n\le151\) we round up from 18 to 22.
+For \(n\ge676\) we have \(n/12\ge27\sqrt n/20\). For \(28\le n\le30\)
+use the cutoff \(10\) of the same lemma.
+
+In \(\mathcal H\) let \(P\) count ordinary rows and \(G\) genuine
+nonunit rows. Choose \(h\) common to all original rows below size
+\(s\). For crooked rows through and missing \(h\), let \(C,y\) be the
+respective counts, with the exception in (ii). Put \(Z=C+y\).
+
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item
+For a sole triple \(T\) order its sites by Lemma~\ref{lem:witness},
+starting at \(h\). If \(r=s\), choose among sites common below \(s\)
+one with inclusion-maximal support through size \(s\). This
+support is maximal among the three sites, since any site with
+strictly larger support is also common below the threshold.
+If \(r<s\), the unique common site through \(r\) already has
+maximal support. Assign all rows of \(\mathcal H\) by first
+contact with \(T\), using omitting lists of lengths at most
+\(s,j,a\) with \(j=a=r-1\). We need \(P+G+Z\le B(n)-1\).
+
+\item
+Write the triples as \(K\cup\{z\}\) with common pair \(K\) and
+\(t\ge2\) distinct labels \(z\). Take \(h\) in \(K\) and assign rows
+meeting \(K\) by first contact, starting at \(h\). Use list lengths
+\(s,j\) with \(j=r-1+[r=s]\), and set \(a=0\). If \(r<s\), the other
+site has an omitter of size at most \(r\) through \(h\). If \(r=s\),
+allow all \(r\) contacts. At least two rows miss \(K\). They all
+contain the \(t\) labels, so their intersection is an AP of size
+at least \(t\). By Lemma~\ref{lem:sparse} off \(K\), their crooked
+count \(c'\) is at most \(n-2-t\). Exclude these \(c'\) rows from
+\(y\), keep all genuine counts and aim for \(P+G+Z\le B(n)-N\).
+\end{enumerate}
+
+In (ii) put \(\lambda=N-t-c'\). We may replace \(y\) by
+\(y-\lambda\) in the target, since this reduces the reserve
+to the actual number of rows set aside. Assign ordinary
+intervals missing \(K\) to an extra slot on the extreme labels.
+Its extension \(v\) is at most \(\lambda\). Indeed, for an occupied
+slot let \(u\) be the least label and \(d\) the gcd of label
+differences. Each of the \(c'\) crooked rows meets every such
+interval in an AP containing the labels, hence also \(u,u+d\).
+This pair spans at least \(t-2\) fewer sites than the extreme
+labels. Lemma~\ref{lem:support} at the pair gives
+\(c'\le n-4-(t-2)-v\). Thus we may subtract \(v\) once from a
+bound on \(y\) or \(2y\) to bound \(y-\lambda\) or \(2(y-\lambda)\),
+respectively.
+
+\subsubsection{The geometry of the root}
+
+Let \(p\le P\le q\). Reflect to take the pivot at \(h+w\), \(w\ge0\).
+For the count at pitch \(d\) use the local parameters
+\[
+ t=1+\floor{N/d},\quad e=\ceil{w/d},\quad f=\floor{w/d}.
+\]
+Let \(R(A,B;k)\) count points with \(0\le i<A\), \(0\le j<B\),
+\(i+j+1\ge k\). For \(t\ge4\) take the maximum of \(S(t,s)\) and
+all values
+\begin{equation}\label{three:mode}
+ R(A,B;4-e)+R(f,B;s-e+f),\qquad A+B=t+1-e,\quad A,B\ge1.
+\end{equation}
+A line missing \(h\) admits only sizes at least \(s\). Otherwise
+pad the line on the right and give \(h\) index \(A-1\). Intervals
+through it reach index \(A-1+e\). The remaining intervals start
+at one of the next \(f\) sites, reach that same index and have
+length at least \(s\). At fixed sum the function of \(A\) in
+the display is concave on the integers, with second difference
+\[
+ -2+[A\le3-e]+[B\le3-e]+[B\le s-1-e+f]-[B\le s-1-e].
+\]
+Only when both leading indicators are one could the expression
+be positive. Then \(t+e\le5\), so either \(f=e=0\) or \(t=4,e=1\)
+and \(B\le2\). In both cases the last two indicators cancel.
+
+Pitch one bounds \(P\) and the other pitches together bound \(G\).
+Alternatively, count lengths at least \(r\) and add the following
+ordinary and nonunit allowances for shorter genuine rows
+through the common pair, respectively.
+\[
+ \sum_{i=4}^{r-1}\min(i-1,n+1-i),\qquad
+ \max_{1\le b<n}\sum_{\substack{d\mid b\\d\ge2}}\sum_{i=4}^{r-1}
+ \min\bigl(i-b/d,2+\floor{N/d}-i\bigr)_+ .
+\]
+The second counts possible starts on each residue line for pair gap \(b\).
+
+For lower bounds \(p_0,p_1\) on ordinary counts through \(h\) and missing \(h\)
+respectively, take
+\[
+ p_0=(p-R(w,n-w;s))_+,\qquad
+ p_1=(p-S(n-w,\max(1,4-w)))_+ .
+\]
+Let \(X(0,w)=0\), and for \(m>0\) set
+\[
+ t=\max(3,w,\ceil{2\sqrt m}+w-2),\qquad
+ X(m,w)=\binom t2-\floor{(t+2-w)^2/4}+m .
+\]
+At least \(X(p_0,w)\) exterior pairs are covered by ordinary intervals
+through \(h\). Indeed the union has width at least \(t\) for \(m=p_0>0\)
+by counting endpoints. At actual width \(t'\) the expression with
+\(t'\) deducts an allowance for missing intervals. The two intervals
+attaining the extreme endpoints cover every pair in the union
+except possibly those straddling \(h\) and ending beyond the pivot.
+Each uncovered pair gives a distinct missing interval through \(h\)
+and the pivot. The expression is nondecreasing for \(t'\ge t\).
+Applying the same argument at the pivot to all ordinary intervals
+and adding the covered pairs incident to the pivot, we find that
+at most
+\[
+ D=\binom n2-X(p,0)-(\ceil{2\sqrt p}-2)_+
+\]
+board pairs lie in no ordinary member of \(\mathcal H\).
+
+\begin{lemma}\label{three:radial}
+At \(w=0\) take \(E=0\). At \(w>0\) let
+\[
+ E=\floor{N/4}+\sum_{1\le u\le N/3}\#\{d\mid u:1\le d<u\}
+       +\sum_u(u-1).
+\]
+The last sum is over positive integers \(u\) with \(u<w<2u\le N\) such that
+\[
+ p\le \max_{i\in\{0,N-2u\}}
+      \big((w-u)(n-i-w)+(2u-w)(i+u+1)\big).
+\]
+Then \(2C\le V_0(s)+D+E\).
+\end{lemma}
+
+\begin{proof}
+Assign rows through the root by first contact with the \(s\)
+sites of an omitter of \(h\). From slot \(x\) remove the rows with at least
+two deficient pairs incident to \(x\) relative to \(h\). By privacy
+the other endpoints are distinct and unavailable to the remaining
+rows of that slot. Applying Lemma~\ref{lem:sparse} on the reduced
+board shows that \(V_0(s)\) pays two units per removed row and
+one per remaining row. If a remaining row has a deficient pair
+in no ordinary member of \(\mathcal H\), privacy lets us charge
+its second unit to \(D\).
+
+Translate \(h\) to zero. In a row still unpaid, every deficient
+pair lies in an ordinary interval, which must miss zero by the
+AP trace condition. Thus \(w>0\) and all deficient pairs lie to
+the right of zero. If the row met both sides, the hull of zero
+and its nearest sites on either side would make these sites
+opposites. Taking the hull of zero, either nearest site and any
+site on the other side then forces every site onto this lattice
+and fills every gap. The row would be genuine. Since a deficient
+pair exists, all sites except the root are positive. Write \(Y\)
+for their set and \(u\) for its least site. A nondeficient pair
+in \(Y\) has gap at least \(u\), since its hull with zero has pitch
+at least \(u\).
+
+If \(Y\) is an AP of pitch \(d\), the hull pitch of any nondeficient
+pair is divisible by \(d\), since the first two positive terms
+of the hull lie in \(Y\). Such a pair exists at the contact, so
+\(d\mid u\). Consecutive pairs are deficient unless \(u=d\), which
+would make the row genuine. Hence \(x\), incident to at most one
+deficient pair, is an endpoint of \(Y\). Its pair with the site
+two steps away is nondeficient, forcing \(u=2d\). The first
+consecutive pair is private, allowing at most one row per \(d\),
+with \(4d\) on the board.
+
+Otherwise let \(d\) be the first gap of \(Y\) and \(b\) the last site
+of its first consecutive triple with unequal gaps. No ordinary
+member contains both \(u\) and \(b\), since its trace would contain
+that triple consecutively. Thus the pair is nondeficient. Hence
+\(b\) is a multiple of \(u\) by minimality of \(u\), and all
+intermediate multiples occur. The first gap is at most \(u\).
+Equality would force equal gaps through \(b\) since all preceding
+sites are consecutive multiples. Hence \(d<u\), and the deficient
+pair \(u,u+d\) determines the row. For \(b\ge3u\) the initial run
+contains \(2u\), so \(d\mid u\). For \(b=2u\) the extreme pair of the
+unequally spaced triple is likewise nondeficient, with gap at
+least \(u\). Thus the triple is \(u,u+d,2u\). Both consecutive pairs
+are deficient and covered by ordinary rows. Neither covering row
+contains all three sites, forcing \(u<w<2u\). At \(i=h\) the number
+of intervals through the pivot missing at least one extreme is
+\[
+ (i+w+1)(n-i-w)-(i+u+1)(n-i-2u).
+\]
+Maximizing this affine function of \(i\) on \([0,N-2u]\) gives the
+stated test. Each qualifying \(u\) allows at most \(u-1\) choices
+of \(d\). This accounts for the three terms in the allowance for
+unpaid rows.
+\end{proof}
+
+\subsubsection{Combining the counts}\label{three:mix}
+
+We first bound the crooked counts by the slots in the witness
+lists. Put \(V=V_0(s)\) and \(U=V_1(j)+V_2(a)\) with the initial
+\(V_i\). Add the multiset corrections of Section~\ref{sec:firstcontact}
+at \(q=2\) to obtain \(V',U'\) via \eqref{eq:rough}. Let \(A\) be
+the sum of \eqref{eq:first} at clip two on all three lists at
+minimum size \(r\), and \(Y\) the sum on the last two at minimum
+size \(s\). Here the pair sum \(D_2\) is at most \(N(n-2)+E(N)\)
+by the multiset estimate of Section~\ref{sec:firstcontact}.
+Empty lists contribute zero. Take ordinary discounts \(d,d_0,d_1\)
+equal to
+\[
+ D_{s+j+a}(p),\quad D_s(p_0),\quad D_{j+a}(p_1),
+\]
+setting \(d=d_1=0\) in (ii). When bounding \(y-\lambda\) in place
+of \(y\), restore the discounts in (ii) and increase the first
+and third subscripts by one to include the extra slot. Its
+extension need only be subtracted once.
+
+Let \(J_k\) bound the crooked rows of \(\mathcal H\) of size at least \(k\)
+and distance one. For \(k\ge5\) apply Proposition~\ref{labels:bound}
+at minimum four with witnesses from \(\F\). The first bound uses separate
+excesses and the elementary ordinary bound with witness ceiling raised
+to \(\max(s,\floor{n/6}+3)\). The second uses the joint excess at level
+one. For \(k=4\) use \(3n^2\), which exceeds the cost of all three
+lists. Put \(Q=(n-2)[r>4]\) to bound the crooked rows of
+\(\mathcal H\) below size \(r\) by their common pair. Then
+\begin{align*}
+ Z&\le V+U-d, & y&\le U-d_1,\\
+ 2Z&\le V'+U'-d+J_r+Q,&
+ 2Z&\le A+J_r+2Q,\\
+ 2C&\le V'-d_0+J_r+Q,&
+ 2y&\le\min(Y,U'-d_1)+J_s,\\
+ 2Z&\le V'-d_0+\min(Y,U'-d_1)+J_r+Q .
+\end{align*}
+Among crooked rows, \(\min(2,\delta)\) falls short of two only
+at distance one. Omitting sizes below \(r\) in \(A\) costs at most
+\(2Q\). Assign ordinary intervals by the same witnesses. Each
+occupied slot saves its extension in the corresponding
+first-contact estimate before minimization.
+
+For rows through the root we also have Lemma~\ref{three:radial}
+and \eqref{three:contact} with \(p_0\) replacing \(f\).
+Lemmas~\ref{lem:double} and \ref{lem:rates} have at most
+\(\binom N2-X(p_0,w)\) available pairs. Apply the first directly
+and, when \(r\ge5\), the second at \(k=\min(r,9)\) after setting
+aside at most \(Q\) rows.
+
+A second set of estimates uses the intrinsic triples.
+Let \(H\) bound their total number for an ordinary count of at least
+\(p\) as in Section~\ref{large:triple}. For \(k=r,s\) let \(T_k\) be
+the least price in Proposition~\ref{four:tariff} at sizes at
+least \(k\) and distance at least two. For rows at distance one
+use the least individual price \(f_k\) without correction at
+\(k=4,5\). At \(k\ge6\) put
+\[
+ f_k=\min\{T_k,\tbinom{k-1}2-\floor{(k-1)/2}\}.
+\]
+Use the correction \(b_k\) from Section~\ref{large:refund}
+with \(\lambda=f_k\) and minimum \(k\) on rows of size at least \(k\).
+For each tested \(r\le s\) we check \(f_r\le f_s\) and
+\(T_r\le T_s\). Put \(f=f_r\), \(e=f_s\), \(T=T_r\), \(L=T_s\).
+Then
+\begin{align*}
+ fZ&\le H+b_r+(f-2)Q,&
+ TZ&\le H+b_r+(T-2)Q+(T-f)J_r,\\
+ ey&\le H+b_s,&
+ Ly&\le H+b_s+(L-e)J_s,\\
+ eZ&\le H+b_r+b_s+(f-2)Q+(e-f)C,
+\end{align*}
+and
+\[
+ LZ\le H+b_r+b_s+(T-2)Q+(L-T)C+(T-f)J_r+(L-e-T+f)_+J_s.
+\]
+These inequalities follow by summing the prices, using at least
+two per row below size \(r\). For the last inequality charge the
+groups through and missing the root separately. The term \((T-f)J_r\)
+already refunds \(T-f\) per distance-one row in either group, so
+only the excess refund is needed for the second group.
+
+\begin{lemma}\label{three:range}
+The two cases of Section~\ref{three:broad} are impossible for
+\(n\ge106\).
+\end{lemma}
+\begin{proof}
+For \(106\le n\le999\) group the orders into intervals \([i,n]\)
+and pad each board to the largest order of its group. This
+preserves the thresholds. Let \(s_{\max}\) be the largest allowed
+\(s\) in the group and take \(B(i)\) as target. In both cases, for
+every \(4\le r\le s\le s_{\max}\) bisect the ranges \([p,q]\) of
+ordinary counts until the estimates
+give the target with the required reserve. At offset \(w\),
+combine \eqref{three:mode}, the bounds on short genuine rows
+and \(q\) to bound \(P,G\). We first apply the estimates independent
+of position. Either bound on one-deletion rows suffices if
+it excludes every offset. The following table counts groups
+of orders and final intervals of ordinary counts, combining
+both cases.
+\[
+\begin{array}{@{}rrr@{}}
+\toprule
+ n & \text{groups}&\text{intervals}\\\midrule
+106\text{--}151&31&31\,668\\
+152\text{--}249&33&54\,820\\
+250\text{--}450&30&43\,853\\
+451\text{--}699&22&42\,038\\
+700\text{--}999&15&85\,986\\
+\bottomrule
+\end{array}
+\]
+For larger orders use the reserve for \(\mathcal H\) from Section~\ref{three:broad}.
+\end{proof}

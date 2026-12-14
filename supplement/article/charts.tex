@@ -1,0 +1,124 @@
+\section{Certificates for finite bounds}\label{sec:charts}
+
+Each certificate combines inequalities valid in a given case.
+We first describe how to verify the resulting bound.
+
+\subsection{Weighted inequalities}
+
+Consider variables \(0\le x_i\le u_i\) satisfying
+\(\sum_i a_{ji}x_i\le b_j\). For a positive integer \(d\)
+and nonnegative integers \(w_j\),
+\begin{equation}\label{eq:dual}
+ d\left(c+\sum_i h_i x_i\right)
+ \le dc+\sum_j w_j b_j+
+ \sum_i u_i\left(dh_i-\sum_j w_j a_{ji}\right)_+ .
+\end{equation}
+Indeed, subtract the weighted left sides from the scaled objective
+and use \(x_i\le u_i\) or \(x_i\ge0\) according to the sign of
+each residual coefficient. Clear denominators by positive factors.
+For an objective \(p\card\F\) with \(p>0\), a right side strictly
+below \(dp(g+1)\) proves \(\card\F\le g\) for any integer \(g\).
+
+A \emph{chart} specifies a parameter range, an objective and a
+weighted list of inequalities. The parameters may include a range
+of pivots and a set of prescribed sites. Numerical optimization
+suggests the multipliers. Verification consists of deriving each
+inequality from the rules for its case and evaluating
+\eqref{eq:dual} by integer arithmetic, including every positive
+residual.
+
+\subsection{Private triples and their hulls}
+
+For each candidate row let \(x_R\) indicate membership in the
+family. For a non-AP triple \(t\) call its hull \(K_t=\langle t\rangle\)
+active if some actual row contains it. Let \(y_K\) indicate
+activity. Assign the triples weights \(w_t\ge0\), let
+\(d_K=\sum_{t:K_t=K}w_t\), and put \(D=\sum_Kd_K\).
+Given row values \(p_R\), define the gains
+\[
+ g_R=p_R-\sum_{\substack{t\subseteq R\\K_t\not\subseteq R}}w_t.
+\]
+For any class of candidates, with both row sums restricted to it,
+\begin{equation}\label{eq:activation}
+ \sum_{R\ {\mathrm{actual}}}p_R
+ \le D-\sum_K d_Ky_K+\sum_R g_Rx_R .
+\end{equation}
+A triple with active hull contributes nothing to the private
+sum. Every other triple contributes at most once by
+Lemma~\ref{lem:private}. We may omit an unused variable of
+nonpositive gain or increase the coefficient of a variable
+needed elsewhere.
+
+The indicators satisfy the following constraints.
+\begin{enumerate}
+\item Rows are incompatible if their intersection is empty
+or crooked. The indicators of pairwise incompatible rows sum
+to at most one. We may include one hull indicator in this sum
+if every listed row has a \emph{nonempty crooked} trace on the
+hull. Indeed a row containing the hull could not be a listed
+row. Its AP intersection with a listed row would have a crooked
+trace on an AP, which is impossible. An empty trace gives no
+such conclusion.
+\item A selected row or active hull activates every hull
+it contains. Its indicator is therefore at most the indicator
+of each such hull.
+\item Genuine members of length at least two have compatible
+residues. Each pair intersects, so their residues agree modulo
+the gcd of their pitches. For a period \(l\) choose a residue
+modulo \(l\) agreeing with every member whose pitch divides \(l\).
+Indeed, for each prime take the largest power prescribed by
+any member. The Chinese remainder theorem gives a simultaneous
+solution, which we reduce modulo the period. It need not have
+a representative on the board. The choice indicators sum to one.
+A row's indicator is at most the sum of the compatible choice
+indicators. This argument applies to any subset of the congruences.
+\item A row spanning a pivot in \([\alpha,\beta]\) starts
+at or before \(\beta\) and ends at or after \(\alpha\).
+If the pivot is the greatest of the row minima, some row starts
+there.
+\end{enumerate}
+
+\begin{samepage}
+\input{audit}
+\end{samepage}
+
+\subsection{Enumerating candidates}
+\begin{lemma}[Generating the rows]\label{lem:catalogue}
+For an AP \(A\) through prescribed sites, start with \(A\) and
+consider each AP containing \(A\) in turn. At each step retain
+the current sets and adjoin their unions with that progression.
+This gives all unions of such progressions. When the initial AP
+is a pair \(x,y\), it suffices to use the triple hulls through
+\(x,y\). Suppose a row contains the pair and at most \(k\) of
+its triples through the pair are intrinsic. Then the row is
+such a union with at most \(k\) extra sites.
+\end{lemma}
+\begin{proof}
+The first assertion follows by induction on the list of APs.
+For a pair \(x,y\) each other site \(z\) in the row either
+gives an intrinsic triple or lies in the hull of \(x,y,z\)
+contained in the row. In an AP the latter holds for every \(z\),
+so the triple hulls also generate every such AP.
+\end{proof}
+
+For a fixed \(h\in R\) draw an edge on \(R\setminus\{h\}\)
+for each intrinsic triple through \(h\). With at most
+three edges and at least four vertices, or at most four edges
+and at least five vertices, the average degree is below two.
+Some vertex has degree at most one. We may therefore take each
+other site in turn as a second contact, add at most one site to
+the unions in Lemma~\ref{lem:catalogue}, and count the
+intrinsic triples. Enumerate all permitted smaller sizes directly.
+Extra candidates only weaken the bound.
+
+The initial parameter ranges, including the possible pivots and
+residues, are determined independently of the certificate.
+Each successive range begins at the first uncovered integer.
+Splitting \([a,b]\) at \(v\) requires checking both \([a,v]\)
+and \([v+1,b]\), unless a part is empty or already excluded by
+a proved bound. In particular, a positive lower bound on a charge
+deduced from strictness still leaves that restricted case to
+check. We use an estimate at a corner of a box throughout the
+box only after bounding each term in the required direction.
+
+\input{color}

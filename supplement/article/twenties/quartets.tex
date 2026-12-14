@@ -1,0 +1,66 @@
+\subsection{Repeated triples among quartets}\label{twenties:quartets}
+
+Assume minimum size at least four in this subsection.
+
+\begin{lemma}\label{twenties:reserve}
+We have \(|\F|\le B-4\) at orders \(20\) to \(23\).
+\end{lemma}
+
+Suppose to the contrary that \(20\le n\le23\) and \(|\F|\ge M-4\).
+Retain \(q,\mathcal V\) and let \(\nu\) be the largest size of a
+linear subfamily of quartets as in Section~\ref{sec:repeat}.
+We first force many quartets, then bound their number by
+charging omissions of pairs and repeated triples.
+
+\paragraph{Quartets and small omitters}
+At \(20,21,22\) Lemma~\ref{five:quartet} gives \(2q\ge 2Q-11\), so
+\(q\ge43,36,27\) respectively. At \(23\) use~\eqref{eq:activation}
+with unit weights and price ten, reduced to four for quartets.
+The twelve pivots up to reflection give an upper bound of
+\(10M-181\) on the total price. Hence \(6q\ge181-40=141\) and \(q\ge24\).
+
+For \(20,21,22\) apply~\eqref{twenties:light} below with no triples.
+It requires no hypothesis on pair omitters. Each small row
+contributes at most \(15\), so at least \(29,29,25\) small rows
+respectively miss each site. At \(20\) this proves
+Lemma~\ref{twenties:reserve} by Proposition~\ref{repeat:bound}.
+
+At \(23\) the first line of~\eqref{twenties:root} gives \(11a_x+8b_x\ge184\),
+hence at least \(17\) small omitters per site.
+
+\subsubsection{Repetitions meeting in one site}
+
+We now treat orders 21 through 23. Apply Section~\ref{repeat:two}
+with correction~\eqref{repeat:cut} using \(29,25\) witnesses at
+\(21,22\) respectively. At \(23\) take the larger of the maximum
+quartet cost and the \(23\)rd largest quintuple cost, since
+\(a_x=0\) implies \(8b_x\ge184\). Alternatively, split according
+to whether \(a_x>0\), using the quartet maximum in that case
+and forbidding quartets missing \(x\) in the other. Here \(x\)
+is the common site of the repeated triples. Each test may use
+only exclusions of pairs of repeated triples proved earlier.
+
+With the two refinements at the end of Section~\ref{repeat:extra},
+\eqref{repeat:double} gives the integer bounds below. A chart may
+cover several pivots. Omit a pivot only if some support cannot
+have two quartet owners spanning it.
+\[
+\begin{array}{@{}crrr@{}}
+\toprule
+ n&21&22&23\\\midrule
+ \text{pairs}&917&1040&1248\\
+ \text{charts}&917&1040&1250\\
+ \text{upper}&212&233&255\\
+\bottomrule
+\end{array}
+\]
+Each chart enumerates the eligible rows and bounds \(s_A\) as
+above. The three upper bounds contradict the assumed family
+size. Thus no two members of \(\mathcal V\) meet in just one site,
+and Lemma~\ref{repeat:classes} gives
+\begin{equation}\label{twenties:classes}
+ q\le \nu+n-2 .
+\end{equation}
+
+\input{twenties/pair}
+\input{twenties/classes}

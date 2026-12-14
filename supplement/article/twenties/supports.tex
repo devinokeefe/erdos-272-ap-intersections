@@ -1,0 +1,121 @@
+\subsection{Charging omissions of a support}\label{twenties:support}
+
+Assume minimum size at least four. As before, small rows have
+size four or five, \(q\) counts quartets and \(\mathcal V\) consists
+of the triples repeated among quartets. Each is an AP by intersection.
+
+A lower bound on omissions will limit the degree of a support
+\(F\), either a pair or a member of \(\mathcal V\). Apply
+\eqref{eq:activation} with weight two on non-AP triples meeting
+\(F\) and one on the others. Put
+\[
+ o_F=\sum_{\substack{R\in\F\ \text{small}\\R\cap F=\varnothing}}
+       (p_R-f(R)),\qquad
+ p_R=\begin{cases}5&|R|=4,\\14&|R|\ge5.\end{cases}
+\]
+Set aside \(o_F\), which uses only unit weights. Let \(G_F\) be the
+sum of the remaining positive gains of actual rows less the
+costs of the active hulls. Since each quartet is priced nine
+units below the other rows, \(14N_0-D-G_F\ge b\) implies
+\begin{equation}\label{twenties:b}
+            9q+o_F\ \ge\ b+14(|\F|-N_0).
+\end{equation}
+
+For \(N_0=M-4\) the charts give the following bounds. When the
+support is an AP triple, assume that no other member of
+\(\mathcal V\) meets \(F\) in just one site. A dash means no cap.
+\[
+\begin{array}{@{}crrr@{}}
+\toprule
+ n&21&22&23\\\midrule
+ \text{pair, cap on }q&75&75&75\\
+ b&519&528&537\\\midrule
+ \text{AP triple, cap on }q&44&44&-\\
+ b&370&455&506\\
+\bottomrule
+\end{array}
+\]
+The last bound is \(562\) at \(M\), reduced by \(56\) for the four
+fewer rows.
+
+We test supports up to reflection and all pivots, except for AP
+triples at \(23\), where we test all supports and lower-half pivots.
+In the charts of Section~\ref{sec:charts} we cap the sum of
+retained quartet indicators as shown. Two quartets sharing a
+triple that would violate the condition on \(\mathcal V\) are
+incompatible.
+
+\paragraph{Omitting one site}
+Let \(a_x,b_x\) count quartets and quintuples missing \(x\),
+respectively. Give non-AP triples through \(x\) weight five
+and the others weight one. For \(23\le n\le26\) price rows at fourteen except
+quartets and quintuples missing \(x\), priced at three and six
+respectively. At \(27\) use fourteen throughout, setting aside
+at most fourteen per small row missing \(x\). Taking all \(x\)
+up to reflection and all pivots gives
+\begin{equation}\label{twenties:root}
+\begin{array}{ll}
+ 11a_x+8b_x\ge L_n+14(|\F|-M), &
+ (L_{23},L_{24},L_{25},L_{26})=(240,166,12,17),\\
+ 14(a_x+b_x)\ge30+14(|\F|-M), & n=27 .
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{twenties:labels}
+If \(T\in\mathcal V\) has \(d\) quartet owners on \(21\le n\le23\)
+sites, then
+\[
+\begin{array}{@{}crrrrr@{}}
+\toprule
+ d&2&3&4&5&\ge6\\\midrule
+ o_T\le&257-8(27-n)&10(n-6)+12&10(n-7)+13&14&0\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+The \(d\) sites extending \(T\) to quartets are its labels. Every
+omitter of \(T\) must meet each such quartet, so contains all
+labels. This gives the bounds at \(d\ge5\). A crooked quintuple
+gains at most ten. It contains at most four AP triples by
+counting midpoints. A four-term AP accounts for at most two
+further nonintrinsic triples, and two such APs would force the
+quintuple to be genuine.
+
+At \(d=4\) two distinct small omitters would intersect in exactly
+the four labels, which must then form an AP. Allow one quartet
+and \(n-7\) quintuples. At most two of the latter are genuine,
+since if there are two they extend opposite ends of the AP.
+
+At \(d=3\) let \(A\) consist of sites outside the labels occurring
+in at least two small omitters. Each extends the labels to a
+four-term AP by intersection. There are at most two choices,
+the two outer neighbors if the labels form an AP and at most
+one completion to their hull otherwise. Set \(a=|A|\).
+Allow \(a\) quartets and one quintuple on the labels and \(A\),
+the quintuple only for \(a=2\). Each site outside these sets and
+\(T\) occurs at most once among the omitters. Allow ten per such
+site. Only a genuine quintuple using just one such site may
+need four more. At most two do, since at \(a=2\) using one outer
+neighbor forces extension in that direction. Thus
+\[
+ o_T\le5a+14[a=2]+10(n-6-a)+8\le10(n-6)+12 .
+\]
+
+At \(d=2\) consider each label pair \(P\) on \(I_{27}\). Enumerate
+the possible sets \(A\) of sites outside \(P\) repeated in small
+omitters of \(T\), using the nine positions and hull constraints
+of Lemma~\ref{repeat:smalllinear}. For each \(A\) maximize the
+gain of compatible rows in \(P\cup A\) by the same recursion,
+including each set at its actual gain or skipping it. Add
+\(8(22-|A|)\) for sites outside \(T\cup P\cup A\). Each such site
+can be used only once, so this covers rows using two or more
+of them and quartets using one. For each \(z\) outside \(P\cup A\)
+add the largest positive excess over eight for a quintuple
+\(P\cup\{z,u,v\}\), \(u,v\in A\), containing the hulls of
+\(P\cup\{u\},P\cup\{v\}\), or zero if none qualifies. Ignoring
+\(T\) in this last step gives a maximum of \(238\), so \(257\)
+suffices. For \(n<27\) embed in \(I_{27}\) and subtract \(8(27-n)\),
+since at most \(n-5-|A|\) sites remain outside \(T\cup P\cup A\).
+\end{proof}

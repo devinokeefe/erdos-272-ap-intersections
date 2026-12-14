@@ -1,0 +1,1701 @@
+\section{Orders 80--999 with minimum size at least four}\label{sec:large}
+
+To prove Proposition~\ref{large:bound} for \(80\le n\le999\) we count
+private triples in rows far from an AP and available sites
+outside a longest AP in rows near one. Genuine members restrict
+both counts. We combine the bounds for each parameter range.
+Sections~\ref{large:triple} and~\ref{large:near} apply more generally.
+
+\subsection{Non-AP triples available to crooked rows}\label{large:triple}
+
+Let \(T\) count intrinsic triples in crooked rows. By privacy
+none repeats or lies in a genuine member. We bound the sum
+\[
+                       T+\rho P+\sigma(G-P)
+\]
+for nonnegative integer prices and any lower bound \(m\ge2\) on
+row size. To use only the ordinary pitch we omit nonunit genuine
+members from the calculation and set \(\sigma=0\).
+
+Write
+\[
+ D_3(h)=\binom h3-\floor{(h-1)^2/4},\qquad
+ F(k)=\floor{(k-1)_+^2/2}.
+\]
+Here \(D_3(h)\) counts non-AP triples in a progression of \(h\ge1\)
+sites, and \(F(k)\) counts those ending at the last of \(k+1\) sites.
+Put \(D=\floor{(n-1)/(m-1)}\), or \(D=1\) for the ordinary pitch
+alone. At each pitch all genuine members lie in a single residue
+class. These classes intersect pairwise, so by the Chinese
+remainder theorem they share an integer \(z_0\), possibly outside
+\(I_n\). At pitch \(d\) use coordinates \(z_0+dz\), extending the
+line to \(H=\ceil{n/d}\) sites if needed. In column \(z\) let
+\(k_z\) be the distance in these coordinates back to the earliest
+start of a member covering \(z\), or zero if none exists. The
+number of non-AP triples covered at this pitch is \(\sum_z F(k_z)\).
+
+\paragraph{Overlap of the grids}
+Still at this pitch, let \(Y_q\) count covered non-AP triples
+whose three coordinates are divisible by \(q\ge2\). Then
+\[
+ \frac1q\sum_z F\left(\floor{(k_z-q+1)/q}\right)
+ \ \le\ Y_q\ \le\ \theta_q\sum_z F(k_z),
+\]
+where
+\[
+ \theta_q=\max_{3\le i\le\floor{(H-1)/q}}
+ \frac{F(i)}{D_3(qi+1)-D_3(qi-q+1)},
+\]
+with an empty maximum taken as zero. For the lower bound assign
+each column to the last multiple at or before it. The span
+decreases by at most \(q-1\), and each multiple receives at most
+\(q\) columns. An assignment outside the line contributes zero.
+
+For the upper bound, a multiple with \(i=\floor{k_z/q}\ge3\)
+contributes \(F(i)\), and smaller values contribute nothing.
+In the \(q\) columns ending there, the interval realizing the
+span covers at least \(\sum_{b=0}^{q-1}F(qi-b)\) triples, which
+is the denominator. These blocks of columns are disjoint.
+
+A triple also covered at a larger pitch must lie on the grid of
+that pitch. We therefore discard the triples counted by any
+\(Y_q\) with \(q=e/\gcd(d,e)\), \(d<e\le D\). Divisibility makes
+it enough to keep the minimal factors, and a non-AP triple
+requires \(3q<H\). Call the resulting set \(Q\) and take its six
+smallest elements as \(Q_0\), or all if fewer. Bound the union
+above by three terms of inclusion-exclusion on \(Q_0\) and single
+terms for the rest. Writing \([A]\) for the least common multiple
+of a finite nonempty set, we retain at least
+\[
+ \alpha\sum_z F(k_z)+\sum_{A\in\binom{Q_0}2}Y_{[A]},
+\qquad
+ \alpha=1-\sum_{q\in Q}\theta_q-
+           \sum_{A\in\binom{Q_0}3}\theta_{[A]} .
+\]
+If \(\alpha<0\) give no credit at this pitch. Otherwise give
+each covered endpoint pair of span \(k\ge1\) the credit
+\[
+ w(k)=\alpha\Delta F(k)+
+ \sum_{A\in\binom{Q_0}2}
+ \frac{\Delta F(\floor{(k+1)/[A]}-1)}{[A]^2},
+ \qquad \Delta F(i)=F(i)-F(i-1).
+\]
+Round each summand down to a multiple of \(10^{-7}\).
+To justify the second term, for \(q=[A]\) interpolate the staircase
+\(F(\floor{(k-q+1)/q})/q\) linearly between the right endpoints
+of successive plateaus \((i+1)q-1,\ldots,(i+2)q-2\). The
+interpolant lies below the staircase, and its increments give the
+corresponding summand before rounding. The credits are nonnegative
+and nondecreasing. Each column contributes one credit per span
+\(1,\ldots,k_z\), so the total bounds the retained triple count
+from below.
+
+\paragraph{An upper bound for revenue less coverage}
+Take row price \(r=\rho\) for \(d=1\) and \(r=\sigma\) otherwise.
+We maximize total price less credit for covered pairs.
+Put \(t=m-1\), \(C(u)=\sum_{k=1}^u w(k)\), and
+\(V(k)=\mathbf1_{k\ge t}(r-w(k))_+\).
+The intervals on the line share a pivot. Write \(a,b\) for the
+maximum arm lengths and put \(h=a+b\). The two extreme intervals
+cover all pairs on each arm, including pairs with the pivot,
+at cost \(\sum_{i=1}^a C(i)+\sum_{i=1}^b C(i)\). Allow every
+interval of span at least \(t\) with the pivot as endpoint. For
+a pair straddling the pivot allow net revenue \(V(k)\) at span
+\(k\), since using that pair as endpoints incurs its credit.
+For fixed \(h\) balanced arms maximize the result. Indeed, summing
+\(V\) over \emph{all} endpoint cells requires a deduction for
+each arm of length \(a\) equal to
+\[
+ \sum_{i=1}^a\big(C(i)-\mathbf1_{i\ge t}\min(r,w(i))\big).
+\]
+The increments of this sum are nondecreasing, so balancing
+minimizes the combined deduction. It also maximizes the size
+\(\min(k+1,a+1,b+1,h+1-k)\) of every diagonal.
+
+For \(h\ge4t-5\) we may also subtract
+\(\sum_{k=2}^{t-1}(k-1)\min(w(k),V(k+t))\).
+For \(t\ge3\) take \(a\ge b\), so \(a\ge2t-2\). Each cell \((i,j)\)
+of span \(k<t\) straddling the pivot translates to a distinct
+cell \((i+t,j)\) in the rectangle. An absent image loses \(V(k+t)\),
+while a present one forces coverage of the original pair at
+cost \(w(k)\). If \(b<k-1\), the rectangle lacks \(k-1-b\) of the
+possible crossing cells of span \(k\). The diagonal at \(k+t\)
+has at most \(b+1\) positions before balancing and at least \(k\)
+afterwards. Its increase in revenue covers the deduction for
+these missing cells. For \(t<3\) the subtraction is empty.
+
+Maximize over \(0\le h<H\). Before the extra subtraction,
+increasing the balanced span from \(h-1\) to \(h\) adds
+\[
+ \mathbf1_{a\ge t}r-C(a)+\sum_{i=a+1}^h V(i),
+ \quad a=\ceil{h/2}.
+\]
+The credited triples are disjoint across pitches and none
+is intrinsic. Thus adding the pitch maxima to \(D_3(n)\)
+and rounding down gives the required upper bound. For example,
+at \(n=624\), \(m=16\), \(\rho=376\), \(\sigma=231\) the bound is
+\(53\,456\,454\). The single-pitch argument requires only a common
+pivot and exclusion of intrinsic triples counted in \(T\).
+We may thus include further intervals inside ordinary members
+provided they span that pivot and meet the same minimum length.
+
+\subsection{Sharing the one-deletion correction}\label{large:refund}
+In a crooked row with \(\delta=1\) fix a longest AP of length
+\(k\) as core and call the remaining site its label. We can raise
+the intrinsic lower bound to \(A(k)=\min\{\lambda,\binom k2-\floor{k/2}\}\)
+for an integer \(\lambda\ge0\) whenever this improves it. For
+rows of size at least \(m\) the positive excesses over the true
+counts sum to at most
+\[
+ \sum_{t\ge2}\sum_{d\ge1}4t\max_{\substack{
+       k\ge\max(m-1,t+2)\\(k+t-1)d<n}}
+ \left(A(k)-\#\{t\le i<j<t+k:\gcd(i,j)<t\}\right)_+.
+\]
+Take an empty maximum as zero. If the label is off the core
+lattice, an AP in the row containing the label and two core sites
+must be a triple with the label in the middle. Otherwise two
+consecutive core terms of the AP put the label on the lattice.
+This accounts for at most \(\floor{k/2}\) pairs, so no correction
+is needed. On the lattice of pitch \(d\), orient the label to the
+right at distance \(t\ge2\) from the core in lattice units.
+Its hull with a pair of core sites meets the gap precisely
+when the gcd of their distances to the label is less than \(t\).
+For \(t\ge k-1\) at most one pair has gcd this large, since it
+divides the difference of the distances. This explains the
+range of core lengths in the maximum.
+
+For fixed \(t,d\) and orientation, rows needing correction lie on
+one line by intersection. Their core ends \(u\) are distinct,
+since equal ends give a crooked intersection. For \(u'\le u-t\)
+the later core must reach \(u'+t\) to meet the earlier row. It
+starts at or after \(u'\), since otherwise the intersection
+contains \(u'-1,u',u'+t\) but misses \(u'+1\).
+
+Let \(u_0\) be the first end. At most \(t\) ends lie below \(u_0+t\).
+The rest strictly exceed \(u_0+t\) by the lower bound on core
+length. Two such ends cannot differ by \(t\) or more, since the
+later core would start beyond \(u_0+t\) and miss the first row.
+Thus the same bound holds for each group. Both orientations
+together give the factor \(4t\). Omit lengths for which the sieve
+bound \(U(k)\) in Proposition~\ref{four:tariff} covers \(A(k)\).
+
+
+\subsection{Combining the exceptions at deletion distances one and two}
+\label{large:two}
+
+A single correction can cover both deletion distances. After
+translation and division by the gcd of the differences, every
+row needing correction has span bounded independently of \(n\).
+
+At distance one use the price
+\[
+   f_1(k)=\min\{C',\binom k2-\epsilon\floor{k/2}\},\qquad
+   0\le C'\le100,\quad \epsilon\in\{0,1\},
+\]
+where \(k\) is the length of a longest AP. At distance two restrict
+the adjustment to an interval \(5\le a\le k\le b\le13\) and use
+\[
+\begin{split}
+ S_{kh}&=\#\{0\le i<j<k:\gcd(i+h,j+h)\ge h\},\\
+ f_2(k)&=k^2-\max\Big\{\floor{k/2}+1,\
+          \max_{2\le h<k}(S_{kh}+\mathbf1_{2h\ge k})\Big\}.
+\end{split}
+\]
+For other \(k\) make no adjustment at distance two. Use either
+price only if it improves the bound of Proposition~\ref{four:tariff}.
+We again bound the sum of positive excesses over the intrinsic counts.
+
+Scale a longest AP to \(0,1,\ldots,k-1\) and call the remaining
+sites labels. A label is aligned if it is integral in these
+coordinates. A triple is good if its hull lies in the row.
+At distance one include an aligned label \(-h\), \(2\le h<k\),
+or its reflection. Also include strict half-integers between
+\(0\) and \(k-1\) if \(\epsilon=0\). By the preceding argument these
+midpoints are the only unaligned labels that can occur in a
+good triple. An aligned label \(-h\) occurs in \(S_{kh}\) good
+triples. For \(k\ge22\) no adjustment is needed by
+Proposition~\ref{four:tariff}.
+
+At distance two, \(k^2\) triples contain a label. Up to reflection,
+the list below covers all cases with more than \(k^2-f_2(k)\) good
+triples among them.
+
+\begin{enumerate}
+\item Both labels are aligned. Choose the nearer to be \(-h\)
+and the other to be \(-r\) or \(k-1+r\), where \(2\le h<k\) and
+\(h\le r\le 2k-2\), omitting coincidences.
+
+Neither label can extend a longest AP by one term.
+If \(h\ge k\), no hull through a label contains two core terms,
+since these force step at most \(k-1\). Only a three-term AP
+through both labels can contribute, at most one by their order.
+If \(h<k\) and \(r\ge 2k-1\), a hull through the farther label and
+two core terms is again impossible. It would have to reach the
+core in at most two steps, since only the nearer label could
+intervene. Triples avoiding the farther label contribute
+\(S_{kh}\). A three-term AP through both labels requires the
+farther label to be \(-r\) and the core site to be \(r-2h\),
+forcing \(2h\ge k\). Thus the price already allows for this triple.
+
+\item Exactly one label is aligned, say \(-h\). Take \(2\le h<k\)
+and a strict half-integer between \(-h\) and \(k-1\) as second label.
+
+A hull through three aligned sites cannot use the other label.
+A good triple through the unaligned label must be an AP with
+that label as midpoint, since consecutive terms of its hull cannot
+both be aligned. At most \(\floor{k/2}\) endpoint pairs are possible.
+One more for odd \(k\) would force reflection symmetry on
+\(\{-h,0,\ldots,k-1\}\), whose first and last gaps differ.
+Thus to exceed the allowance the aligned label must contribute
+to a good triple of aligned sites, requiring \(h<k\), and the
+midpoint contribution must be positive.
+
+\item Both labels are unaligned. Use either two strict half-integers
+in \((-(k-1),2(k-1))\), or
+\[
+        i+r/3,\quad i+2r/3,\qquad
+        0\le i<i+r<k,\quad 3\nmid r.
+\]
+A hull using a label has no consecutive aligned terms, so has
+length at most five. At length four the terms alternate in
+alignment, forcing half-integers, or both labels are internal,
+giving the displayed thirds. At length five they alternate.
+Alternation gives step at most \((k-1)/2\), hence the stated range.
+
+It remains to consider rows in which all good triples using
+labels have hulls of length three. A single label contributes
+at most \(\floor{k/2}\) as midpoint and nothing unless it is a
+strict half-integer inside the core span. For labels \(x,y\) the
+possible third terms in the core are \(2x-y,2y-x,(x+y)/2\).
+If neither label is a half-integer, even all three possibilities
+fit the allowance. With exactly one strict half-integer \(x\),
+only \(2y-x\) can be integral. With two, only \((x+y)/2\) can be
+integral, so a positive excess requires both labels inside the span.
+\end{enumerate}
+
+Multiply each entry by its least common denominator. The gcd
+of differences is one since the core had consecutive integers
+before scaling. For \(x<y<z\) test whether the segment from \(x\)
+to \(z\) of step \(\gcd(y-x,z-x)\) lies in the row. This counts
+the good triples. Keep positive excesses, include reflections
+and translate the minimum to zero. For repeated entries retain
+the largest excess. An entry with a core that is not longest
+can only enlarge the bound.
+
+Group occurrences by the gcd \(e\) of their actual differences.
+At fixed \(e\) intersection puts them on one line. In units of
+that line their spans share an integer pivot. Put it at zero.
+Each entry admits an interval of integral shifts with zero in
+its closed span. Order the translates by decreasing excess,
+then by decreasing span. For any remaining tie put first the
+translate containing the largest site in the symmetric
+difference. Assign each translate to the first class in which
+its intersection with every earlier translate is empty or
+fails to be an AP. Start a new class if necessary. A legal
+family uses at most one translate per class.
+
+In each class let \(v_i\) be the largest excess among translates
+of span at most \(i\), taking an empty maximum as zero. At gcd \(e\)
+the board limits the span in line units, so this class
+contributes at most \(v_{\floor{(n-1)/e}}\).
+Summing over gcds and taking first differences bounds its
+total contribution by
+\[
+              \sum_{i\ge1}\floor{(n-1)/i}(v_i-v_{i-1}).
+\]
+This charge, summed over the classes, covers both deletion
+distances simultaneously.
+
+
+\subsection{A bound from the ordinary interval diagram}\label{large:pivot}
+
+For \(28\le n\le375\) suppose the minimum size is at least four
+and \(P\ge p>n\). Many ordinary intervals leave few positions
+for other rows. We bound \(C+G-P\) given lower and upper bounds
+on \(G-P\) and a uniform upper bound on the number of crooked
+rows through a site. The applications at smaller orders have
+minimum exactly four.
+
+\paragraph{The two regions of vacancies}
+The real spans share an integer \(c\). Reflect so that \(x=c\le y=n-1-c\).
+Place a dot at \((i,j)\) if \([c-i,c+j]\) is an ordinary member.
+In \([0,x]\times[0,y]\) there are at most \(D=(x+1)(y+1)-p\) vacant
+cells, so exclude \(D<0\). Both arms are positive. Cells with no
+dot weakly northeast of them form an upper set \(\mathcal T\).
+The other vacant cells represent intervals contained in ordinary
+members. We condition on \(t_0\le\card{\mathcal T}\le t\le D\).
+
+Choose the largest \(z\) for which the last \(w\) rows and last
+\(z\) columns form a rectangle in \(\mathcal T\), where \(w=\floor{zx/y}\).
+Call this the terminal rectangle. Then \(z<y\) since \(D<xy\).
+Put \(u=x-w\), \(v=y-z\).
+We have \((u,v)\notin\mathcal T\), for otherwise the rectangle
+could be enlarged by increasing \(z\) by one, which raises \(w\)
+by at most one.
+Thus some ordinary member contains \(I=[c-u,c+v]\).
+Every nonempty trace of a crooked row on \(I\) is therefore an AP.
+
+For a crooked row missing \(c\), its \emph{bracket} \((i,j)\) records
+the nearest sites \(c-i,c+j\) on either side. Both exist since the
+row spans the pivot. Take the downward closure of the brackets
+in positive coordinates. Each position in this closure forces
+a vacancy at \((i-1,j-1)\), since the corresponding interval misses
+a row whose bracket dominates the position. Let \(l\) count rows
+of the closure extending past \(v\) and \(h\) columns extending past \(u\).
+
+We proceed only if the area bound gives \(l<u\) and \(h<v\).
+The strips require \(l(v+1)\) and \(h(u+1)\) vacancies in
+\([0,u]\times[0,v]\), respectively, up to strip widths \(u,v\).
+This rectangle avoids \(\mathcal T\), so each strip costs at
+most the vacancy allowance less the terminal rectangle.
+Removing both leaves a downward closure on
+\[
+ l<i\le u,\qquad h<j\le v
+\]
+of size at most
+\[
+ M_0=\min\{(u-l)(v-h),D-t_0-l(v+1)-h(u+1)+lh\}.
+\]
+Discard choices with negative \(M_0\). Test all \(z\) with \(wz\le D\),
+using intervals \([t_0,t]\) covering \([wz,D]\) for each \(z\).
+
+At \emph{every} pitch the endpoint distances of genuine members
+avoid \([0,l-1]\times[0,v]\) and \([0,u]\times[0,h-1]\). Indeed, if
+\(l>0\) some bracket satisfies \(i\ge l\), \(j>v\), so a member in the
+first rectangle would miss its owner. The second follows by reflection.
+
+A pitch in \(\{2,3\}\) is active if a genuine member of that
+pitch lies in \(I\). Test all choices of active pitches and residues
+relative to \(c\). At each \(d\ge2\) maximize the number of endpoint
+pairs over one residue class. Exclude both forbidden rectangles
+and, for an inactive pitch in \(\{2,3\}\), all of \([0,u]\times[0,v]\).
+By intersection the residue agrees with that at each active
+prime dividing \(d\). To bound \(G-P\), sum the maxima, counting
+only pairs with \(i+j\ge3d\), \(-i\equiv j\) modulo \(d\) and
+endpoints in the chosen residue class.
+
+\paragraph{Prices at the removed sites}
+Assign crooked rows through \(c\) to \(c\). For a bracket in a
+removed strip, assign its owners to the nearest site on the
+corresponding side of the pivot. If both strips apply, choose
+either. Consider a left anchor \(a=c-i\), \(0\le i\le l\), including
+the pivot. For a right anchor interchange \(x,y\) and \(w,z\) and
+exchange the roles of the strips. The other sites of a row
+assigned to the left anchor lie among the \(A=x-i\) sites to its
+left and the \(y\) sites strictly to the right of \(c\).
+A pair there is deficient if the hull of its triple with \(a\)
+leaves the owner. Such pairs are private through \(a\) by
+Lemma~\ref{lem:private}.
+
+Give each deficiency weight one and an extra unit on signed
+nonzero integer multiples, relative to \(a\), of
+\[
+ (1,4),\quad (1,6),\quad (-1,2).
+\]
+Every assigned row contributes weight at least two even after
+we discard the following sites in \(I\) and all pairs using them.
+If \(a\) misses the active residue at \(2\), discard sites at
+distances divisible by four from the anchor. If it misses the
+active residue at \(3\), discard those at distances divisible by three.
+Neither rule applies outside the interval.
+
+Suppose the trace on \(I\) has at least three sites and pitch
+\(d\). An active prime at which \(a\) misses the residue cannot
+divide this pitch, since the trace meets a member of that prime
+pitch in \(I\). Thus sites at distances \(d,2d\) are retained.
+Extend the trace to the maximal consecutive \(d\)-run in the owner.
+Since the owner is crooked, at least one site lies outside this
+run. Call such sites marks. They lie outside \(I\) since the run
+contains the entire trace on \(I\), so both rules retain them.
+Each mark forms a deficiency with any immediate trace neighbor
+of \(a\). A finer step would insert a site between consecutive
+trace sites, and the original step would extend the run.
+
+Two marks suffice, as do trace neighbors on both sides.
+Otherwise translate \(a\) to \(0\) and rescale, reversing if needed,
+so the trace contains \(0,1,2\). In these coordinates write \(v\)
+for the unique mark. Unless the pair \(2,v\) is deficient, its
+hull with \(0\) has step two. A step below one inserts a site
+in \((0,1)\), and step one would join \(v\) to the run.
+Thus \(v\) is an even integer and the owner has no fractional sites.
+If the run contains \(-1\), the mark also gives a deficiency with
+\(-1\), since no finer step is possible. Otherwise the run is
+\(0,\ldots,b\) with \(v=-2\) or \(v=b+2\). The extra weights on the
+pair with site one cover \(-2,4,6\).
+For even \(v\ge8\) let \(p\) here denote the first of \(5,7,11\) not
+dividing \(v\). Such a \(p\) exists since \(v\le374<2\cdot5\cdot7\cdot11\).
+In the three cases \(v\) is at least \(8,10,70\), respectively, so
+\(p\le v-2\). The site at distance \(pd\) is retained since \(p\)
+is coprime to six and \(d\) survives. The pair \(p,v\) is deficient
+because its hull with \(0\) contains the missing site \(v-1\).
+
+For traces of at most two sites neither rule discards a site
+of the owner. Indeed, if \(a\) misses the active residue modulo
+\(q\in\{2,3\}\), the owner meets the active member in \(I\) at a
+second site \(y\). Then \(q\nmid(y-a)\) and this exhausts the trace.
+With the anchor at zero, scale a closest neighbor to \(1\) and
+take the consecutive integer run through \(0,1\). By minimality
+no AP through zero in the owner has step below one. The preceding
+argument now applies, using both neighbors if the run extends
+both ways. With just one mark the run has at least three sites
+by the minimum size assumption. This proves the claim.
+
+Return to the original coordinates. Let \(f,g\) count sites at
+the left and right ends of the board outside the union of
+ordinary members through \(a\). Then \(f\le w\), \(g\le z\), and
+\[
+      f(v+1)+g(u-i+1)\le t-wz .
+\]
+Indeed, \(f\) full rows and \(g\) columns restricted to rows \(i\)
+through \(x\) lie in \(\mathcal T\). Count their union outside
+the terminal rectangle. After discarding \(b_1,b_2\) sites on
+the two arms, respectively, there are at most
+\[
+ \begin{split}
+ f(A-b_1)-\binom{f+1}2+g(y-b_2)-\binom{g+1}2\\
+ {}+\min\{(A-b_1)(y-b_2),\,t-f-g-fb_2-gb_1\}
+ \end{split}
+\]
+units of weight before the extra weights. In a deficient pair
+on one side, the farther site must lie in an uncovered strip.
+Each mixed deficiency requires a distinct cell of \(\mathcal T\),
+separate from the \(f+g\) cells on the two axes based at \((i,0)\).
+We also exclude cells pairing a discarded site with a site in
+the opposite uncovered strip.
+
+For the extra weights count all multiples fitting the available
+arms. For a pair on one side require the farther site to be
+uncovered. For a deficient mixed pair at distances \(e,d\) to the
+left and right of the anchor, with \(d>i\), the rectangle weakly
+northeast of \((i+e,d-i)\) lies in \(\mathcal T\). Thus
+\((A+1-e)(y+i+1-d)\le t\).
+Maximize the total over \(f,g\), halve, round down and sum over
+anchors. For fixed \(f\) the expression is nondecreasing in \(g\)
+up to \(y-b_1-b_2-1\), since the mixed term loses at most \(1+b_1\)
+per step.
+
+Alternatively retain all sites and add a further unit for
+\((-2,3)\), \((-1,4)\), \((1,6)\) and \((3,4)\) under the same convention.
+Each row of size at least five now contributes at least three by
+Lemma~\ref{five:tariff}. If \(D_i\) denotes this second maximum at
+each anchor, at most \(\floor{(\sum D_i+Q)/3}\) rows are assigned
+to anchors, where \(Q\) bounds the assigned crooked quartets.
+Take \(Q=0\) if none occur and \(Q=n-2\) if they share a pair.
+If they share a site take \(Q=(l+h)(n-2)+\max_i\floor{D_i/2}\).
+All but at most one anchor form a pair with that site, so
+Lemma~\ref{lem:sparse} applies at each of them. We may also
+use the given bound on crooked rows through each site.
+
+\paragraph{The remaining brackets}
+The nearest sites at a remaining bracket \((i,j)\) are consecutive
+in the owner. Mark all sites outside their maximal run of spacing
+\(i+j\). Every owner has a mark. None repeats within a bracket,
+since the common AP would extend the run in at least one owner.
+A right mark at distance \(k\) from the pivot forces
+\((i,k)\in\mathcal T\) by the same argument with a covering
+ordinary interval. Reflect for left marks.
+
+Put \(a=u-l\), \(b=v-h\). Let \(R_i,C_j\) be the lengths of the full
+rows and columns of \(\mathcal T\) indexed by the remaining ranges,
+with means \(R,C'\). The lengths are nondecreasing and the
+corresponding widths of the bracket closure are nonincreasing.
+The sum inequality for oppositely ordered sequences bounds the
+number of marks by \(M_0(R+C')\). The cells in these rows and
+columns and the terminal rectangle are pairwise disjoint, so
+\[
+ R\le z,\quad C'\le w,\quad aR+bC'\le t-wz.
+\]
+Also \(t\ge(a+w)R+(b+z)C'-RC'\), since within the terminal
+rectangle the last \(w\) rows have length at least \(R\) and
+the last \(z\) columns length at least \(C'\). With \(A=\min(a+w,b+z)\),
+\(B=\max(a+w,b+z)\), this gives
+\[
+ R+C'\le
+ \begin{cases}
+ t/A& t\le A(B-A),\\
+ A+B-2\sqrt{(AB-t)_+}&\text{otherwise}.
+ \end{cases}
+\]
+Indeed, at fixed sum the product of the two remaining side
+lengths is largest when they are as nearly equal as possible
+within their individual bounds. Apply this after subtracting
+the right side of the area inequality from the full product.
+To bound the sum of terminal lengths over the remaining bracket
+closure by an integer \(K\), put \(J=t-wz\) and take the least of
+\(M_0(w+z)\), \(\floor{M_0J/\min(a,b)}\), the integer part of the product
+of \(M_0\) and the preceding bound and, for \(a\le b\),
+\[
+  \floor{M_0\min(J,az)/a}+
+  \floor{M_0(J-az)_+/b}+1.
+\]
+For the square-root expression one may round the subtracted
+radical down after scaling, giving a possibly larger upper bound.
+The last display maximizes the sum by increasing the variable
+of smaller coefficient first, allowing one for the two fractional
+parts together.
+For \(b<a\) exchange \((a,z)\) with \((b,w)\).
+
+For each active prime \(d\), if \(d\mid i+j\) then \(c-i\) must
+lie in the active residue class. Indeed, the trace on \(I\)
+has pitch \(i+j\) and meets the active member.
+With \(E=zb+wa\), \(J=t-wz\), \(L=w+z\) the sum of terminal lengths
+over admissible brackets, and hence the remaining crooked count,
+are bounded by the applicable integer parts of
+\[
+ \frac{3K+E+J+L}{4}\quad(2),\qquad
+ \frac{7K+2E+4J+4L}{9}\quad(3),\qquad
+ \frac{21K+15E+19J+22L}{36}\quad(2,3).
+\]
+Parentheses indicate the required active primes. We may always
+retain the earlier bound as well.
+
+Take \(d=2,3,6\), respectively. Translate the bracket indices
+by opposite amounts so that for each prime dividing \(d\) a zero
+sum modulo that prime requires both indices zero modulo it.
+Let \(F_i\) count admissible columns in one period of length \(d\)
+at row residue \(i\). For a fixed starting column put
+\(J_i=\max_{0\le h\le d}(dN_i(h)-hF_i)\), where \(N_i(h)\) counts
+admissible columns in the corresponding initial segment.
+On every cyclic segment of row residues of length \(r\) we have
+\[
+ d\sum F_i\le \alpha r+\beta,\qquad
+ d\sum J_i\le \gamma r+\eta ,
+\]
+with \((\alpha,\beta,\gamma,\eta)=(3,1,1,1),(7,2,4,4),(21,15,19,22)\).
+It suffices to check every starting residue in both coordinates
+and \(0\le r\le d\), since the surplus over a full period is
+nonpositive. In a row of bracket closure width \(A_i\) the
+admissible width is at most \((A_iF_i+J_i)/d\). For each positive
+integer level of \(R_i\) take the final segment of rows reaching
+it. At each level of \(A_i\) within this segment the qualifying
+rows are consecutive, so the first inequality applies. Apply
+the second to the whole segment. With at most \(z\) such segments
+and \(b\) levels of \(A_i\) per segment, the row contribution
+times \(d^2\) is at most
+\(\alpha\sum R_i A_i+\beta zb+\gamma\sum R_i+\eta z\).
+Adding the transposed bound gives the three formulas.
+
+Limit the nonunit genuine count by its given upper bound and discard
+choices incompatible with its lower bound. Add this count to
+the bounds for anchored and remaining crooked rows and maximize
+over the choices above. If the area estimate does not establish
+the required strip widths, use \(10^9\), valid by the private
+triple count and Lemma~\ref{lem:stock}. For instance, at \(n=80\)
+the sole restriction \(p=1307\) gives \(C+G-P\le1822\), proving
+the bound for \(1307\le P\le1358\).
+
+
+\subsection{Several deletions}\label{large:near}
+
+Suppose the minimum size is at least \(m\ge2u+2\) and there are
+at least \(p\) ordinary members. For crooked rows with
+\(\delta\le u\) and size at most \(H\) we bound both their number
+and their total deletion cost. In each row choose a longest
+AP as core and call the remaining sites labels. Their count
+with multiplicity is the total deletion cost.
+Fix a core pitch \(d\le(n-1)/(k-1)\), where \(k=m-u\) bounds core
+length from below. Put
+\[
+ T=\ceil{n/d},\quad b=\min(d,n-(k-1)d),\qquad
+ t_i=2+\max_{\substack{i<q\le u+1\\q\mid d}}
+                   \floor{u/(q-1)},
+\]
+with an empty maximum taken as zero. At most \(b\) residue lines
+support a core of the required length, each with at most \(T\) sites.
+
+\paragraph{Common blocks and exceptions}
+Rows sharing \(t_1\) consecutive core sites have disjoint labels.
+A shared label would either extend the core at step \(d\) or
+give intersection step \(d/q\), requiring
+\((t_1-1)(q-1)>u\) extra sites between the shared terms. Likewise
+an ordinary member containing \(t_1\) core terms contains no label
+of that row.
+
+For ordinary members we may use \(t_i\) instead if we first
+omit rows with a label of reduced denominator \(q\mid d\),
+\(2\le q\le i\), in core coordinates. Among rows on a fixed
+line with disjoint label sets, at most
+\(J_i=T\sum_{2\le q\le i,\,q\mid d}\varphi(q)\) rows are lost,
+since the totient counts the residue classes of that denominator.
+Use \(i=1\) and each divisor \(i\le u+1\) of the pitch.
+
+Call a collection sharing \(t\) consecutive core sites a
+\emph{clique}. First take \(t=t_1\), so that labels are disjoint
+within each clique. For \(k\ge2t_1-3\) we may also use edge
+cliques, taking \(t=2\) and allowing \(e\) exceptional rows per
+clique, where \(e\) counts the prime divisors of \(d\) up to \(u+1\).
+Indeed, each core through the edge \([a,a+d]\) extends at least
+\(t_1-2\) steps on one side. Grouping by side gives two
+collections, each with disjoint labels. A shared label would
+require an intersection of step \(d/q\), \(2\le q\le u+1\), forcing
+both rows to carry \(a+d/f\) for some prime \(f\mid q\). At most
+two rows carry this label for each \(f\), one from each group.
+Removing one of each such pair leaves disjoint labels. In
+cliques of the first kind put \(e=0\).
+
+\paragraph{Pricing a clique}
+After removing up to \(e\) exceptional rows from a clique,
+let \(X,Y\) bound the remaining row and label counts. Initially
+both bounds are \(n\) by disjointness. For \(L\ge m\) at least
+\(p_L=p-S(n,m)+S(n,L)\) ordinary members have length at least
+\(L\), by the stock bound on shorter intervals. With \(t'=t_i\) and
+\[
+             L=\max(m,t'd,n-(k-t')d),
+\]
+each of these intervals contains at least \(t'\) terms of every
+core. If it contains a core endpoint, omitting \(k-t'+1\) terms
+at the other end would cost more than \(n-L\) sites. Strictly inside
+the span its length suffices, and it cannot miss the whole span.
+
+Put \(E=n-N\) for the least \(N\) with \(S(N,L)\ge p_L\), taking \(E=n\)
+if \(p_L\le0\). Thus at most that many sites lie outside the union
+of the long ordinary intervals. After at most \(J_i\) further
+discards every remaining label lies outside this union. Hence
+\[
+                 X\le E+J_i,\qquad Y\le E+uJ_i.
+\]
+For \(i=1\) there are no further discards. The two exterior pieces
+bound the number of distinct label sites on each residue line,
+across the whole pitch even before removing the exceptional
+rows, by \(v=\min(T,1+\ceil{E/d})\), or \(v=0\) when \(E=0\).
+
+A second estimate uses cuts. Take
+\(L=\max(m,t'd)\), \(P'=p_L\), \(w=(t'-1)d\), \(r'=(k-t')d+1\).
+Require \(k\ge2t'-1\), \(P'>0\), and for edge cliques also
+\(P'>S(2w,L)\). The ordinary members of length at least \(L\)
+share a point \(c\) and have union \([a_0,b_0]\). Consider only
+these intervals when defining the cuts of
+Section~\ref{labels:locations}, using width \(w\) in place of \(d\).
+On a board of length \(N\) put \(D(N,P',w)=N\) unless
+\(2w<N+1\) and \(P'>w(N+1-w)\), in which case put
+\[
+ D(N,P',w)=N-2w-\floor{\sqrt{4(P'-w(N+1-w))-1}}.
+\]
+This bounds the number of cuts. Identifying any \(j\) cuts
+successively with their neighbors toward the common point gives
+\(P'\le\floor{(N+1-j)^2/4}+wj\). At a right cut only ends just
+before and at the cut merge, with at most \(w\) duplicated starts.
+Earlier identifications keep the sides of a pending cut separate
+and map starts nondecreasingly with increments at most one,
+preserving this bound. Reflect for a left cut. Inverting up to
+the first forbidden \(j\) gives the displayed bound.
+
+Call a core of span \([A,R]\) \emph{far} if \(R-w<a_0\) or \(A+w>b_0\).
+Call a label in \([a_0,b_0]\) interior, including the endpoints.
+Every exterior label is a cut since no interval reaches it.
+After the discards, each row with a nonfar core has a label
+at a cut. If all intervals start by \(R-w\) and end at or beyond
+\(A+w\), the length and endpoint tests give at least \(t'\) core
+terms in each. All labels are then exterior. Otherwise reflect
+if needed so \(R-w<\max a\)
+over their starts. Then \(A+w\le R-w<c\). Intervals starting
+by \(R-w\) contain at least \(t'\) core terms. At least one exists,
+so interior labels lie to the right of \(c\). The smallest such
+label \(x\) is a cut with witness \(R\). An interval ending before \(x\) sees
+no label and must hit the core. An interval ending at or beyond
+the label contains it and must start after \(R-w\).
+
+Far cores in a clique cannot occur on opposite sides.
+A far left core ends below \(a_0+w\) and a far right core starts
+above \(b_0-w\). For cliques of the first kind the common
+block spans at least \(w\), impossible since \(b_0-a_0\ge L-1\ge w\).
+For edge cliques \(b_0-a_0\ge2w\) separates the spans.
+
+If there is a far core, reflect to put all far cores on the left.
+Their minimum length gives \(a_0\ge r'\) and \(P'\le S(n-r',L)\).
+On the board starting at \(r'\) the number of possible interval
+ends is at most
+\[
+ B'=\floor{(n+1-r'+\sqrt{(n+1-r')^2-4P'})/2}
+\]
+by the endpoint rectangle. Discard intervals starting before
+\(a_0+w\), losing at most \(wB'\). The rest miss all far cores.
+Delete one distinct cut label per nonfar row. This loses at
+most \(wD(n-r',P',w)\) distinct intervals, since cuts below \(r'\)
+leave the intervals unchanged.
+
+If \(Q=P'-w(B'+D(n-r',P',w))>0\), at least this many distinct
+intervals survive on the compressed board of \(N\) sites.
+One has length at most \(N-j\) for the least \(j\ge0\) with
+\(\binom{j+2}2\ge Q\), by counting longer intervals.
+Every far row meets this interval at a distinct surviving label.
+Indeed, choose an original interval with this image. The deleted
+labels belong to nonfar owners, so every far owner's contact
+survives. Restoring one site per nonfar row, including deletions
+below \(r'\), bounds the count after discards by \(n-j\).
+Use \(n\) for \(Q\le0\). Take the larger of the far-core bound,
+when applicable, and \(D(n,P',w)\) for a clique without far cores.
+Add \(J_i\) to bound \(X\).
+
+\paragraph{A bound on all labels when \(P'>S(n-r',L)\)}
+Now no core is far. We can count even the labels not selected as
+cuts. Write
+\[
+ A'=c-a_0+1,\quad B'=b_0-c+1,\quad E'=n+1-A'-B'.
+\]
+Suppose interior labels occur on both sides of the common point.
+For a right interior label we have \(R\ge c+1\), since the core
+of a row with a left interior label satisfies \(A+w>c\) and both cores
+share a block of span at least \(w\). With only a common edge
+use \(R\ge c+1-w+d\). An interval ending at a right interior
+label contains the first such label of that row. Hence it starts
+after \(R-w\), leaving at most \(w\) starts, or \(2w-d\) for edge
+cliques. Reflect for left labels. Deleting the resulting
+rows and columns of the endpoint rectangle and the exterior
+coordinates gives \(D(n,P',w)\) as before, replacing \(w\) by
+\(2w-d\) for edge cliques.
+
+Suppose instead that all interior labels lie on one side, say
+the right. Let \(L'\) count them and select the smallest in each
+row having one. Starting a new block at each selected cut
+partitions the \(B'\) end columns into consecutive nonempty blocks.
+Let \(B_0\) be the first block size and \(K\) the largest. Then
+\(L'\le B'-B_0\) and \(\ceil{L'/u}\le B'-K\), since labels are
+distinct and each selected cut accounts for the labels
+of one owner. Put \(x=(r'-a_0)_+\). For this refinement require
+\(8P'>(n+1+w)^2\), which implies \(A'>w\) by the endpoint rectangle.
+
+Order the selected cuts from left to right. Use the running
+maxima of their witnesses, valid by nesting of right tails.
+Let \(q_i\) be \(R_i-w+1-a_0\) capped at \(A'-w\), using the successive
+maxima as the indexed witnesses. Starts are at most \(c\), leaving
+only \(A'\) possibilities, so the cap only weakens their lower
+bounds. Core length bounds the parameters below by \(x'=\min(x,A'-w)\).
+The number of starts per column is at most \(w+q_1\) in the first
+block, \(w+q_{i+1}-q_i\) in intermediate blocks and \(A'-q_{\mathrm{last}}\)
+in the last. Weighting these bounds by the block sizes gives
+\[
+ P'\le wB'+x' B_0+(A'-w-x')K.
+\]
+For \(B_0=K\) replace \(K\) by \(B'-j\) for each \(j\le L'\) to
+recover the cut bound, including the \(E'\) exterior coordinates.
+This also holds without interior labels by the endpoint rectangle.
+Otherwise \(B_0+K\le B'\). If \(2x\ge A'-w\), the preceding upper
+bound is at most \((A'+w)B'/2\), contradicting the required
+lower bound. Thus the coefficient of the largest block is
+larger than that of the first, and
+\[
+ P'\le (A'-x)(B'-j)+(w+x)j
+                     \qquad(0\le j\le B'-K).
+\]
+Take \(j=\ceil{L'/u}\). Since \(E'+x\ge r'\), for every nonnegative
+integer \(i\) through \(j+E'+x-r'\) we get
+\(P'\le\floor{(n+1-r'-i)^2/4}+(w+x)i\).
+Indeed, use \(i\) in place of \(j\) up to \(j\), then keep the
+rectangle fixed. Inverting this cut inequality gives
+\[
+                E'+L'\le r'-x+uD(n-r',P',w+x).
+\]
+With \(M'=n+1-r'\) this case requires \(M'^2\ge4P'\).
+Use the estimate only if \(M'>2(w+r')\) and
+\(P'>(w+r')(M'-w-r')\). By differentiation the smaller real root
+\(M'-2v'-2\sqrt{P'-v'(M'-v')}\) is then convex in \(v'=w+x\).
+The cut bound is its floor. Maximize the real bound at
+\(x=0,r'\), adding \(u-1\) to the integer bound at each endpoint
+to allow for rounding before multiplication. Take the largest
+applicable bound, including the case of labels on both sides,
+and restore \(uJ_i\) labels.
+Finally add \(e\) to \(X\) and \(ue\) to \(Y\) and use \(Y\le uX\).
+
+
+\paragraph{From one clique to several lines}
+To sum over lines at a fixed pitch, write
+\[
+ c=\floor{(T-t+1)/(k-t+1)},\quad
+ f=\min\{c,2+\floor{(t-2)/(k-t+1)}\},\quad W=\min(T,H-1).
+\]
+Shorten each core on the right by \(t-1\) sites. Cliques now
+correspond to common points. Mark the least remaining right
+endpoint and remove all shortened cores containing it. This
+partitions a line into at most \(c\) cliques, since the marks
+are at least \(k-t+1\) sites apart. If we restrict the procedure
+to original cores through \(y\), the first mark is at least
+\(y-t+1\) and all but the last lie below \(y\), so \(f\) cliques suffice.
+
+For a fixed label the shortened cores with \(t=t_1\) are disjoint.
+Thus its multiplicities on one line and overall are bounded by
+\[
+ \pi=\floor{(T-t_1+1)/(k-t_1+1)},\qquad
+ \gamma=\min\{b\pi,\floor{(n-(t_1-1)d)/(k-t_1+1)}\}.
+\]
+For \(k\ge2t_1-3\) we can further limit the number of edges
+shared by owners of a fixed label, even for cliques of the
+first kind. Suppose two owners of label \(x\) share the edge
+\([a,a+d]\). At intersection pitch \(d/q\) we have \(x-a=id/q\) with
+integer \(i\) not divisible by \(q\), since otherwise the core would
+extend. Between \(\min(0,i)\) and \(\max(q,i)\) inclusive lie at
+most \(u\) nonmultiples of \(q\), each requiring a label. It
+suffices to test \(-(u+1)q\le i\le (u+2)q\).
+Let \(D\) count distinct offsets \(id/q\) passing this test over
+\(2\le q\le u+1\) dividing \(d\). Each offset fixes the edge,
+which occurs at most twice by the grouping by side above.
+Counting edges with one extra copy per offset therefore gives
+the additional bounds \(\floor{(T-1+D)/(k-1)}\) and
+\(\floor{(n-d+D)/(k-1)}\), respectively.
+
+Let \(F(a,l,r_0)\) bound the row count when cliques have at most
+\(a\) rows, the cores lie on \(l\) lines and each owner uses at least
+\(r_0\) labels outside those lines. Take zero for \(al=0\). Put
+\[
+ g=\min(\gamma,l\pi),\qquad w=fa,\qquad
+ D'=2\min\{(u-r_0)w,(u-r_0)a+(t-1)g\}+u(g-1).
+\]
+Among \(M'\) owners at most \(M'u(g-1)/2\) pairs share a label.
+The number of incidences of labels in cores is at most \(M'\)
+times the displayed minimum. Indeed, at most \(w\) cores contain
+a given site. Shortening reduces this bound to \(a\) and loses
+at most \((t-1)g\) incidences per core.
+Each line has at most \(ca\) rows, so at most \(M'(ca-1)/2\) pairs
+lie on the same line. Every other pair shares a label or has
+a label in the opposite core. Thus \(M'\le\min(lca,ca+D')\).
+For \(M'\ge w\) at most \((w-1)M'-\binom w2\) pairs of cores
+intersect, by counting earlier neighbors at each left endpoint.
+Every other pair again requires a label, so
+\[
+             M'^2-(2w-1+D')M'+w(w-1)\le0.
+\]
+Take the smaller of the first bound and the larger root rounded
+down, allowing at least \(w\) in the root estimate to cover
+smaller collections. This defines \(F\).
+
+Write \((A,B)\) for bounds of \(A\) rows and \(B\) labels.
+For cliques together with additional rows use
+\(Q(i,j)=(iX+j,iY+uj)\), indexed by the two counts in that order. Take
+componentwise minima of simultaneous bounds and componentwise
+maxima over alternatives. Set
+\[
+ \begin{gathered}
+ h=\min(H,\min(W,v)+u),\qquad V=\min(v,2W-t),\\
+ z=\min(X,e+h),\quad Z=\min(X,e+V),\quad B=\max(z,Z).
+ \end{gathered}
+\]
+A clique is large if it has more than \(z\) rows. A row whose
+core misses the core union of a large clique needs a label
+in that union. Otherwise, after the exceptional rows are
+removed, it must meet the clique in more than \(h\) distinct
+labels. Yet the row has at most \(H\) sites and at most
+\(\min(W,v)\) of its core sites can be clique labels, since
+\(v\) bounds their number on each residue line.
+
+In any clique at most \(Z\) rows use a label in a fixed such union,
+an interval of at most \(2W-t\) sites on one line. This follows
+by disjointness of labels after removing the exceptional rows.
+Hence the core unions of cliques larger than \(B\) meet pairwise
+and share a site. At most \(f\) cliques cover all rows whose
+cores contain that site. Removing them leaves no clique larger
+than \(B\), since the argument applies to every subcollection
+sharing a block. On \(l\) lines we therefore have the bounds
+\[
+        Q(cl,0),\qquad Q(f,F(B,l,0)).
+\]
+Let \(U(l)\) be their componentwise minimum, including the following
+refinement when applicable.
+
+For \(t=f=2\) and \(B>z\), concatenate the lines. Among the core
+unions of large cliques mark the least right endpoint and remove
+all unions containing it. Repeat until none remain. The chosen
+intervals are disjoint witnesses \(I_1,\ldots,I_j\) and the marks
+meet all large unions. Removing rows whose cores contain a mark
+leaves at most \(A=F(z,l,0)\) rows. For \(j\le1\) this gives \(Q(2,A)\).
+For \(j\ge2\) each row of a witness clique uses a label in every
+other witness interval, so \(j\le u+1\). Each such interval has
+more than \(h\ge W\) sites, since an opposite clique needs this
+many distinct labels there after removing exceptions. Here
+\(h\ge W\) follows from \(V>h\).
+
+Cut just after the first mark. The cores crossing the cut form
+one edge clique, possibly empty. Rows whose cores lie wholly on
+one side use a label in a fixed witness interval on the other,
+giving \(Q(1,F(B,l,0))\). When \(j=2\), cores ending at the
+first mark form a clique missing \(I_2\), and cores through the
+second miss \(I_1\) and need at most two cliques. Counting the
+crossing clique separately also gives \(Q(1,3B+A)\).
+For \(j\ge3\), cores through any mark after the first miss the
+preceding interval, and those through the first miss \(I_3\),
+by the bound on core length. This gives \(Q(0,2(u+1)B+A)\).
+We may weaken \(Q(1,a)\) to \(Q(0,X+a)\) when combining estimates.
+
+Besides \(U(b)\) we have bounds according to the number of lines
+with large cliques. With none use \(Q(0,F(z,b,0))\). With one use
+\(U(1)+Q(0,F(\min(z,Z),b-1,1))\), since every other owner uses a
+label on that line. With at least two, a witness on another
+line bounds each clique by \(Z\) rows, giving \(Q(0,F(Z,b,0))\).
+This case requires \(Z>z\).
+
+Finally, if \(c=1\), each line is a clique. On each line discard
+the exceptions and then further rows until \(e\) are removed or
+the line is empty. On \(l\) lines with at most \(a\) remaining rows
+each, if every owner can use at most \(j\) labels to hit the cores
+on those lines, the number of remaining rows is at most
+\[
+             D(a,l,j)=\min\{la,(2j+1)a+u(l-1)\}.
+\]
+Take zero for \(al=0\). Indeed, among \(M'\) rows at most \(M'(a-1)/2\)
+pairs lie on the same line. There are at most \(M'ja\) incidences
+of labels in cores, and each label occurs at most \(l\) times.
+If a line retains more than \(z-e\) rows, its original clique
+was large, so every owner on another line uses a label in its
+original core union. Splitting off such a line if one exists
+gives the additional row bound
+\[
+ be+\max\{D(z-e,b,u),\ X-e+D(\min(X-e,V),b-1,u-1)\}.
+\]
+At each pitch take the better bounds from the two kinds of
+cliques when both are available. The label count lies between
+the row count and \(u\) times that count. Summing the resulting
+bounds over pitches gives both estimates claimed.
+
+
+\subsection{Counting intervals on a residue line}\label{large:centers}
+
+Recall \(W_q(\mathcal A)=\sum_{R\in\mathcal A}\min(q,\delta(R))\).
+Assume \(r\le b\), \(s\le u\), with the two upper bounds in
+nondecreasing order. Consider a subfamily of minimum size
+at least \(k\ge4\) with at least \(p\) ordinary members and \(W_q\)
+at least \(w\). Using witnesses from the original family, we show
+how this charge forces vacancies on each nonunit line.
+
+\paragraph{The center}
+Fix a nonunit pitch \(d\ge2\) occurring among the subfamily's
+genuine members and put \(T=\ceil{n/d}\). The rows of this pitch
+lie on one line with intersection \(J=\{\ell,\ell+d,\ldots,R\}\)
+of size \(z\). A pivot \(c\) of the family satisfies \(\ell\le c\le R\).
+Reflect so \(\ell\le n-1-R\). The line has \(a=\floor{\ell/d}\),
+\(b'=\floor{(n-1-R)/d}\) sites to the left and right of the
+center, respectively. Put \(\tau(t)=\binom{t_++1}2\).
+Some member starts at \(\ell\) and some ends at \(R\), so
+\(a+z,b'+z\ge k\). Excluding intervals that are too short leaves
+the following number of possibilities.
+\[
+ A=(a+1)(b'+1)-\tau(k-z)
+   \le \bar A(z)=\floor{(T+2-z)^2/4}-\tau(k-z).
+\]
+For \(z\ge\max(1,2k-T)\) the right side is nonincreasing by
+first differences. Let \(B'\) count the vacancies among these
+\(A\) possibilities.
+
+For rows hitting \(J\) use Section~\ref{sec:choosing}. One bound
+pairs each first contact with an omitter list of size \(u\).
+For a second bound take the larger estimate in the following
+two cases. If \(J\) meets every row through size \(b\), use \(Y(z)\).
+At most \(S(d-1,k)\) ordinary members miss \(J\), as each must lie
+in the gap containing \(c\). Thus the block bound can also use
+the simultaneous saving of Lemma~\ref{lem:blocks} for the other
+ordinary members. Otherwise pair \(J\) with a disjoint witness
+of size at most \(b\), padding its list to \(b\).
+
+In the latter case fix \(x\in J\). Every ordinary member through
+\(x\) meets the witness. For \(c\le x\), summing over right endpoints
+shows that at most \(\sum_{t=c}^{x-1}\min(c+1,(t+2-k)_+)\) ordinary
+members miss \(x\). Reflect if \(x<c\). Let \(p_x\) be \(p\) less this
+sum. At most two cross pairs at \(x\), using the nearest witness
+site on either side, suffice to support all ordinary intervals
+through \(x\). With width \(h\) from \eqref{eq:block} and \(H'=h+r_1\)
+as in \eqref{eq:square-save}, the saving at this site is at least
+\[
+           \bigl(\ceil{\sqrt{(4p_x-H'^2)_+}}-H'\bigr)_+
+\]
+by the two-pair case of that estimate. Ordinary intervals
+constrain the pairs at \(x\) even if used at other sites, so the
+savings add over \(x\). Minimize their sum over \(\ell\le c\le R\).
+For fixed \(z\) use only lists that fit. In both cases the tests
+use simultaneous savings only from minimum size five.
+For \(z>\min(k,18,n-k-u)\) use only \(\bar A(z)\).
+
+\paragraph{Missing the center}
+A row missing \(J\) has nearest contacts on the chosen line at
+\[
+ x=\ell-di,\qquad y=R+dj,\qquad h=(y-x)/d=z-1+i+j,
+\]
+with \(1\le i\le a\), \(1\le j\le b'\), since it must meet both
+extremal members. It misses the \(h-1\) intervening sites on the
+line. Thus
+\[
+ f=ij-\tau(k-z)+\tau(k-z-i)+\tau(k-z-j)-\tau(k-z-i-j)\le B'.
+\]
+Here inclusion-exclusion counts intervals of the required
+length on the line containing the center but lying inside
+the open gap. Shrinking this gap one site at a time gives
+\(h\le\max(z,k)+B'\) upon reaching \(J\). For \(h>k\) the gap interior
+is a missing interval, different for each pair. Hence at most
+\(B'\) realized pairs have \(h>k\).
+
+Fix the contacts. Let \(v\) be the largest divisor of \(d\) coprime
+to \(h\), and put \(D=dh/v\), \(K=(x+D\Z)\cap I_n\), of size \(t\).
+For any AP through \(x,y\) contained in an owner of this pair,
+the lcm of its pitch and \(d\) is \(dh\), since the contacts are
+consecutive on the line. Thus its pitch is a multiple of \(D\).
+Sites outside \(K\) are therefore private among the owners.
+A genuine member through both contacts also makes its sites
+outside \(K\) unavailable to every owner.
+\begin{enumerate}
+\item Of the intervals on the line through both contacts,
+including those too short, at most \(Q=B'-f+\tau(k-h-1)\)
+are absent, since their cells are disjoint from the \(f\)
+cells. Counting full rows of the endpoint rectangle shows
+that the union of actual intervals extends at least
+\(L=(a-i-\floor{Q/(b'-j+1)})_+\) sites left of \(x\) if \(L>0\).
+Exchange arms to define \(L'\) on the right. Exactly every
+\(h\)-th site from \(x\) on the line lies in \(K\), leaving at least
+\[
+              U=h-1+L-\floor{L/h}+L'-\floor{L'/h}
+\]
+unavailable sites outside \(K\), including the intervening sites.
+\item All ordinary intervals through \(x,y\) contain the pivot \(c\).
+At least
+\[
+ N=p-S(n,k)+(x+1)(n-y)-\tau(k-(y-x)-1)
+\]
+are members, by counting endpoint choices and subtracting the
+short intervals. If \(N>0\) the endpoint product gives union length
+at least \(y-x-1+\ceil{\sqrt{4N}}\). Set \(E\) equal to \(n\) minus
+this bound, taking \(E=n\) for \(N\le0\). Owner sites outside \(K\)
+lie outside the union.
+
+Only for \(E\) may we increase \(p\) by the ordinary coverage
+credit of Section~\ref{large:box}. Each additional interval
+through the contacts lies in a member through both, so the
+supporting trace is still an AP containing \(x,y\).
+\end{enumerate}
+
+Take \(S'=(k-2-q)_+\) and the nonnegative correction \(\pi\) in
+\eqref{eq:reserve} at gap \(v\) and reserve \(S'\). The charge of
+this group is bounded by the least of the applicable quantities
+\begin{equation}\label{large:group}
+ (n-2-U-S'+\pi)_+,\qquad E+R_q(v)\ (E<n),\qquad
+ q\floor{\frac{\min(E,n-t-U)}{k-t}}\quad(t<k).
+\end{equation}
+The first two bounds follow from Lemmas~\ref{lem:grid} and
+\ref{lem:support}. The gap reduces to \(v\) because intersections
+through the contacts and the terminal layers after removing
+private sites lie on \(K\). Thus we count layers in units of \(D\)
+at gap \(v\). In the first estimate count the available sites
+and the reserve before removing private sites.
+
+The second bound requires nonempty ordinary support. Every
+supporting trace then lies on \(K\), so Lemma~\ref{lem:support}
+counts repeated selections only on \(K\). The last estimate uses
+the \(k-t\) distinct private sites each row needs outside \(K\).
+
+\paragraph{Combining gaps}
+At fixed \(h\) distinct groups have disjoint lattices \(K\), since
+a shift \(d(i-i')\) divisible by \(D\) requires \(h\mid i-i'\).
+Compare two groups. In the group with parameter \(E\), at most
+\(\min(t_{\max},\floor{E/D}+2)\) owners meet the other lattice,
+of size at most \(t_{\max}=\ceil{n/D}\). These contacts are private
+and lie in two exterior intervals of combined length at most \(E\).
+Every remaining owner in one group meets every remaining owner
+in the other at a distinct site in the common exterior, outside
+both lattices. Hence at most one group has charge greater than
+\[
+         q\bigl(\min(t_{\max},\floor{E/D}+2)+\floor{\sqrt E}\bigr).
+\]
+Indeed, otherwise the remaining counts for two groups would
+have product greater than \(\sqrt{E_1E_2}\ge\min(E_1,E_2)\).
+Cap each bound accordingly and replace a smallest capped bound
+by the largest uncapped bound. In decreasing order the resulting
+bounds dominate the charges for any exceptional group. Sum all
+bounds for \(h\le k\) and the \(B'\) largest remaining bounds to
+estimate the charge of rows missing \(J\).
+
+\paragraph{A bound for each pitch}
+The bounds for missing and hitting \(J\) must sum to at least \(w\).
+One may replace \(B'\) by any upper bound on \(B'\). Given an
+allowance \(B_0\), count how many terms from gaps larger than
+the minimum size are needed to reach the required charge. The
+count for \(B_0\) bounds \(B'\) from below when \(B'\le B_0\).
+
+Maximize \(A-B'\) subject to these tests, allowing zero for an
+absent pitch. If \(M'\) is the greatest bound at earlier positions,
+only \(B'\le A-M'-1\) can improve it. Testing an intermediate
+allowance can refine the lower bound on vacancies. Consider
+\(\ell\) in decreasing order. We may stop when
+\((a+1)(T-z-a+1)-\tau(k-z)\le M'\), since \(2a\le T-z\).
+
+Alternatively, to avoid enumerating positions, count vacancies
+\(B_0\) from \(\bar A(z)\) instead. Both arms have at least
+\[
+       a_0=\ceil{\frac{T-z-\sqrt{((T-z)\bmod 2)+4B_0}}{2}}
+\]
+sites by the endpoint product. At gap \(h\), both \(x,n-1-y\)
+are at least \(x_0=\max(0,d(a_0-h+z))\). If they fit, take
+\(x=x_0\), \(y=x_0+dh\) to minimize the ordinary endpoint product.
+Allow \(h-z\) positions and use \(U=h-1\). Omit the last estimate
+in \eqref{large:group} except for the weaker bound
+\(q\floor{E/(k-t_{\max})}\) when \(k>t_{\max}\).
+Omit the saving for a disjoint witness at the center.
+Feasibility is nondecreasing in \(B_0\), so bisection suffices.
+With either test, summing the losses from \(S(T,k)\) over all
+nonunit pitches gives the total reduction in the stock bound.
+
+
+\subsection{A common site in the short rows}\label{large:root}
+
+Take \(m\) at least four and at most the minimum row size, with
+\(m\le L\le s\le u\). We may assume the upper bound on omitter
+size is strictly less than the board size. Choose \(h\) common
+to all rows below size \(L\) and having an omitter of size at
+most \(u\). Any site common to the prefix just before \(s\) works.
+Let \(C_h\) count crooked rows through \(h\). We bound \(P+C_h\) and
+\(G-P\) at the
+\emph{same} \(h\), so each count constrains the other. For
+nonnegative integers \(i,j\) put
+\[
+ R(i,j;t)=ij-\tau(t-1)+\tau(t-1-i)+\tau(t-1-j)-\tau(t-1-i-j),
+\]
+where \(\tau(v)=\binom{v_++1}2\) as in Section~\ref{large:centers}.
+This counts pairs
+\(0\le a<i\), \(0\le b<j\) with \(a+b+1\ge t\).
+
+Orient a line through \(h\) with \(a,b\) sites to the left and
+right so that the genuine intervals share a point \(w\) steps
+to the right, allowing \(w=0\). Members omitting \(h\) have
+length at least \(L\). Thus the counts
+through \(h\) and avoiding \(h\) are bounded respectively by
+\[
+             R(a+1,b-w+1;m-w),\qquad R(w,b-w+1;L).
+\]
+The increment in their sum from \(w\) to \(w+1\) is
+\((b-w-L+1)_+-(w-L+1)_+-(a+1-(m-1-w)_+)_+\), nonincreasing.
+For \(d\ge2\) take \(a=\floor{h/d}\), \(b=\floor{(n-1-h)/d}\).
+Maximize over both orientations, finding an optimal
+\(0\le w\le b\) by bisection. For a line missing \(h\) use
+\(S(\ceil{n/d},L)\) instead. Sum the larger bounds over nonunit pitches.
+
+For ordinary rows enumerate \(w\) and put \(Q=R(a+1,b-w+1;m-w)\).
+To bound the count through the site together with \(C_h\), set
+\[
+ V=u(n-2)-\binom u2,\qquad
+ W=\binom{n-1}2+\floor{a/4}+\floor{b/4}
+                         +2\floor{\min(a,b)/2}.
+\]
+Counting first contacts with an omitter by Lemma~\ref{lem:sparse}
+gives \(C_h\le V\). Let \(X\) count pairs exterior to \(h\) covered
+by ordinary members through \(h\). They cannot be deficient, so
+Lemma~\ref{lem:double} gives \(2C_h+X\le W\). If \(Y>0\) ordinary
+intervals through \(h\) have maximum arm lengths \(A,B'\), then
+for \(0\le\theta\le1\),
+\[
+       Y-\theta X\le (A+1)(B'-w+1)-\theta\binom{A+B'}2 .
+\]
+The extreme intervals cover all pairs on either side. The
+leftmost also covers cross pairs reaching at most \(w\) to the
+right. Each uncovered cross pair costs a distinct absent
+interval, offsetting the missing deduction.
+
+For \(i=1,2,3,4\) take \(R_i\) to be the maximum of zero and
+\[
+       8(A+1)(B'-w+1)-i\binom{A+B'}2
+                    \quad(0\le A\le a,\ w\le B'\le b).
+\]
+By convexity along diagonals of constant \(A-B'\) the maximum
+lies on the boundary. With either arm fixed, increments in
+the other equal eight times the opposite dimension minus \(i(A+B')\).
+Use the first nonpositive increment or compare endpoint values
+if the sign never changes. Combining the estimates gives
+\[
+       8(Y+C_h)\le\min\{8(Q+V),\ \min_i(R_i+iW+(8-2i)V)\},
+\]
+also valid for \(Y=0\). Divide by eight, round down, add the
+bound for intervals avoiding \(h\), and maximize over both
+orientations and all \(w\). Finally maximize each estimate
+and their sum over \(0\le 2h\le n-1\).
+
+
+\paragraph{Keeping the position of the common site}
+For \(r\le b<L\) let \(h\) be the unique common site through size
+\(b\). The prefix has lost its common pair but retains this site.
+Every row below size \(L\) contains \(h\). Partition the crooked
+rows into \(\mathcal X,\mathcal Y\) according as they contain or
+omit \(h\), with counts \(X,Y\).
+
+Suppose the minimum is at most \(m'\). A smallest row contains
+\(h\), so every row of \(\mathcal Y\) must meet one of its other
+sites. Each such site has an omitter of size at most \(b\)
+containing \(h\). Ordering these sites gives successive blocks
+for \(W_q(\mathcal Y)\) with parameters
+\[
+             (e,a,d)=(i,1,b-1),\qquad 1\le i<m',
+\]
+in the notation of Section~\ref{sec:choosing}, with \(e\) exclusions
+starting with the common site. Use minimum size \(L\) and take
+the smaller of \eqref{eq:basic-block} and \eqref{eq:block} in
+each block. We may pad the lists and allow unused blocks.
+
+Let \(Q_4\) bound the number of crooked quartets, taking zero for
+\(m\ge5\). If two quartets share \(t\in\{1,2\}\) sites besides \(h\),
+also try the first \(t\) blocks followed by \((t+1,3-t,3-t)\)
+for the two differences, and take the smaller estimate.
+More generally we can choose a minimum row and a witness of
+size at most \(b\) whose intersection size \(z\) satisfies the
+bound in Section~\ref{sec:choosing}. Both contain \(h\).
+For \(\mathcal Y\) use the first \(z-1\) blocks followed by
+\((z,m'-z,b-z)\). Maximize over \(1\le z\le\min(m'-1,b-2)\).
+
+If \(b=4\), either all quartets have disjoint parts outside \(h\),
+giving \(Q_4=u\) by a shortest omitter, or the two-quartet
+estimate applies, maximizing over \(t\). If \(r\ge5\), use \(Q_4=1\)
+when there is at most one quartet. With two or more use both
+the two-quartet estimate and \(Q_4=n-2\), since the quartets
+share a pair and Lemma~\ref{lem:sparse} applies. The trivial
+bound \(Q_4=n^2\) is always available.
+
+Choose an integer \(c\) common to all real spans. Reflect so
+that \(h\le c\) and use the same position on every line.
+For pitch \(d\), residue \(z\) between \(0\) and \(d-1\) and
+\(x\le c\) put
+\[
+ \begin{split}
+ i&=\floor{(x-z)/d},\quad j=\ceil{(c-z)/d},\quad
+ H=1+\floor{(n-1-z)/d},\\
+ N_{d,z}(x,t)&=R(i+1,H-j;t-j+i).
+ \end{split}
+\]
+Use zero for \(i<0\) or \(j\ge H\). This counts intervals of length
+at least \(t\) spanning \([x,c]\). Every row shorter than \(L\)
+contains \(h\), so the number of members of pitch \(d\) on this
+line is at most
+\[
+ N_{d,z}(c,L)+
+   \mathbf1_{h\equiv z\bmod d}
+       \bigl(N_{d,z}(h,m)-N_{d,z}(h,L)\bigr).
+\]
+For \(G-P\) require the residues \(z\) to agree with one integer
+modulo \(\gcd(6,d)\). Maximize separately under this constraint,
+sum over \(d\ge2\) and maximize over the six choices of that
+integer, as justified by the Chinese remainder theorem in
+Section~\ref{large:triple}. For \(P\) bound the count through
+the site by \(N_{1,0}(h,m)\) and the count avoiding \(h\) by
+\(O=N_{1,0}(c,L)-N_{1,0}(h,L)\) for this choice of \(h\).
+
+For a sharper price at \(h\), let
+\[
+   D(a,b)=\binom{a+b}2-\floor{a/2}-\floor{b/2}-\min(a,b)
+\]
+count exterior pairs not forming an AP triple with the root.
+Only these pairs can be deficient. If at least \(y>0\) ordinary
+members contain \(h\), put \(w=c-h\). The same argument using
+missing endpoint pairs gives coverage of at least
+\[
+    D(A,B')-(A+1)(B'-w+1)+y
+\]
+such pairs by genuine members. Minimize over \(A\ge0\),
+\(B'\ge w\), \(A+B'<n\) with \(R(A+1,B'-w+1;m-w)\ge y\).
+Take the maximum with zero and use zero for \(y=0\). Subtract
+from \(D(h,n-1-h)\) to obtain \(Z\). At the root \(h\) the
+number of deficient pairs is at most \(Z\).
+
+Use \(X\le V\) as above and \(2X\le Z+\beta\) from
+Lemma~\ref{lem:double}, with \(\beta\) as defined there.
+Set
+\[
+ \Gamma=\floor{(n-1)/3}+3\floor{(n-1)/4}+2\floor{(n-1)/6}.
+\]
+By Lemma~\ref{five:tariff} crooked rows of size at least five
+contribute at least \(2+\min(2,\delta)\) each, at total cost at most
+the number of deficient pairs used plus \(\Gamma\). Thus for \(m\ge5\)
+\[
+             3X,\quad 2X+W_2(\mathcal X)\ \le Z+\Gamma.
+\]
+At \(m=4\) add \(Q_4+\beta\) and \(2Q_4+\beta\), respectively, on the
+right. Crooked quartets contribute \(2\) each with one total
+allowance \(\beta\) by Lemma~\ref{lem:double}. Their deficient
+pairs are disjoint from those of larger crooked members through \(h\).
+
+For \(n\le200\) and \(m\ge6\) also use Lemma~\ref{six:root}.
+For \(6\le m\le7\) take \(d=m-2\), and use
+\(R=Z+\Gamma_m(n)\) with the augmented list at seven.
+We have \(2X+(m-4)W_2(\mathcal X)\le R\).
+For \(m\ge8\) take \(k=\min(9,m)\), \(d=k-3\),
+\(R=Z+\Gamma_k(n)\), giving \(dW_2(\mathcal X)\le R\).
+Either way
+\[
+              X\le\floor{R/d},\qquad
+   2X+W_2(\mathcal X)\le\floor{3R/d},
+\]
+by comparing coefficients for \(\min(2,\delta)=1,2\).
+
+We maximize nonnegative linear combinations of these estimates
+and the bounds on \(P,G-P\). For ordinary count \(P\) take
+\(y=(P-O)_+\), allowing the largest \(P\) for each \(y\).
+We may also use \(4X\) to bound \(2X+W_2(\mathcal X)\). The total
+charge on crooked rows can take either of the forms
+\[
+     qX+W_q(\mathcal Y)
+     \qquad\text{or}\qquad
+     q(2X+W_2(\mathcal X))+4W_q(\mathcal Y).
+\]
+For a row of size at least \(L\) use the smaller of its charges
+in the two classes. Below \(L\) only the \(\mathcal X\) charge is
+possible. Another option at \(n\le200\), \(m\ge5\) is
+\(W_2(\mathcal X)+W_2(\mathcal Y)\). Put \(k=\min(9,m)\).
+For the first term use \((k-3)W_2(\mathcal X)\le Z+\Gamma_k(n)\)
+from Lemma~\ref{six:root} without augmenting the list, and
+also apply the block \((0,1,u)\). Maximize over all \(c,h\) and
+all applicable alternatives for the quartets.
+
+
+\subsection{Combining the bounds for orders 80--999}\label{large:box}
+
+\paragraph{Thresholds and genuine stocks}
+We need the cost of discarding short genuine rows. The following
+bounds also hold on larger boards. Let \(m,m'\) bound the minimum
+row size from below and above, respectively, and suppose
+\[
+                    a\le r\le b,\qquad L\le s\le u .
+\]
+Take the three upper bounds in nondecreasing order. Rows shorter
+than \(a\) share a pair. For \(m\le k\le a\) let \(\pi_k\) and \(\nu_k\)
+bound the ordinary and nonunit genuine counts below size \(k\),
+respectively, where
+\[
+\begin{split}
+ \pi_k&=\sum_{j=m}^{k-1}\min(j-1,n+1-j),\\
+ \nu_k&=\max_{1\le t<n}
+   \sum_{\substack{d\mid t\\ d\ge2}}
+   \ \sum_{\substack{m\le j<k\\t/d<j\le H_d}}
+          \min(j-t/d,H_d+1-j),\qquad H_d=\ceil{n/d},\\
+ S_*(n,k)&=\sum_{2\le d\le(n-1)/(k-1)}S(H_d,k).
+\end{split}
+\]
+The common pair at distance \(t\) spans \(t/d\) gaps on its line.
+A length-\(j\) interval containing it has at most \(j-t/d\) possible
+starts and the line allows at most \(H_d+1-j\). Adding the stocks
+for longer rows gives
+\[
+        P\le S(n,a)+\pi_a,\qquad
+        G-P\le \min\{S_*(n,m), S_*(n,a)+\nu_a\}.
+\]
+For any \(k\ge m\), even without \(k\le a\), the number of ordinary
+rows of size below \(k\) is at most \(S(n,m)-S(n,k)\).
+
+\paragraph{Charges from the witnesses}
+Apply Section~\ref{sec:choosing} with two witnesses of sizes
+at most \(m',b\) or a single witness of size at most \(m'\).
+For any subfamily of minimum size at least \(k\) keep the original
+witnesses and use minimum \(k\) in the pair formulas. We can also
+bound just the charge through a fixed pair or a fixed site.
+
+In \eqref{eq:basic-block} use the larger correction in
+Lemma~\ref{lem:grid} at zero reserve. For \(k\ge5\) take the smaller
+of \eqref{eq:basic-block} and \eqref{eq:block}, applying any
+simultaneous saving to the latter by Lemma~\ref{lem:blocks}
+before comparing the bounds.
+
+Suppose two witnesses meet in \(J\) and a third witness misses
+\(J\) and has size at most \(b\). For rows meeting \(J\) use the
+intersection and the third witness as lists. For the rest use
+the two differences. Assign ordinary rows likewise according
+to whether they meet or miss \(J\).
+
+For \(b<L\) put the unique site common through size \(b\) first.
+Each other site has an omitter of size at most \(b\) through
+the common site. Whether using one witness or two of sizes
+at most \(m',b\), use minimum \(k\) in the first block. Rows in
+later blocks miss the common site, so use minimum \(L\) there
+for \(k\le a\). Retain the length bound \(k\) throughout for the
+simultaneous saving.
+
+For \eqref{eq:block} allow room for the lists, the exclusions
+and at least \(k\) further sites. A simpler bound
+uses the ordered sites of a smallest row and the first term of
+\eqref{eq:first}, with \eqref{eq:rough} applied to two copies
+of every possible gap from 1 to 999.
+
+For the correction tables take the first \(n'\) at least \(n\) in
+\[
+      95,\ 110,\ 130,\ 150,\ 180,\ 210,\ 245,\ 270,\ 325,\
+      380,\ 450,\ 530,\ 700,\ 999 .
+\]
+Embed \(I_n\) in \(I_{n'}\) and exclude the \(n'-n\) extra sites.
+The two available sizes in Lemma~\ref{lem:blocks} and the
+widths \(h\) are unchanged. Only the range of gaps can grow.
+The same holds for the single-gap and support corrections in
+Section~\ref{large:centers}.
+
+\paragraph{Small classes with few intersection sizes}
+Given \(W_q\ge w\) on a subfamily, test two rows of size
+\(t\), \(4\le t\le30\), as witnesses. An intersection size
+\(2\le z\le t-2\) giving an upper bound below \(w\) by
+Section~\ref{sec:choosing} is impossible even outside the
+subfamily. Require
+\(\max(t,b)+\max(t,u)+k\le n\).
+
+If all these sizes are forbidden, meeting in at least \(t-1\)
+sites is an equivalence relation on these rows. Indeed, two
+successive such intersections force at least \(t-2>1\) sites
+common to the first and last rows. The Gram matrix for all
+the incidence vectors at this size is
+\[
+           I+(t-2)\operatorname{diag}(J_1,\ldots,J_e)+J ,
+\]
+where \(J_i\) and \(J\) are the all-ones matrices on each class
+and on the whole collection, respectively. Positive definiteness
+implies linear independence, giving at most \(n\) rows.
+
+For rows of size \(t\) with \(\delta\ge j\), \(j\ge2\), any two
+distinct rows meet in an AP of size at most \(t-j\). If only
+intersection size one remains, the bound \(n\) still holds.
+If only sizes at most two remain, put \(h=(2t-3)^2\). For
+\(h>n\) the number \(d\) of such rows satisfies
+\[
+                    d\le \floor{n(h-1)/(h-n)}.
+\]
+Indeed, twice the Gram matrix minus \(3J\) has rank at most \(n\),
+since the incidence matrix sends the all-ones vector to \(t\)
+times the all-ones vector. The diagonal entries are \(2t-3\)
+and the off-diagonal entries are \(\pm1\).
+Cauchy--Schwarz on the nonzero eigenvalues
+gives \(d^2h\le n(dh+d(d-1))\).
+
+When \(t<a\), all rows of size \(t\) share a pair. Thus the class
+\(\delta\ge j\) with \(j\ge2\) has at most one member if every
+remaining intersection size is below two.
+
+Still assuming \(t<a\), suppose all intersection sizes
+\(2,\ldots,t-2\) are forbidden. If there are more than
+\(\max(t+1,u)\) rows of size \(t\), they share a \((t-1)\)-set \(K\).
+Indeed, write two as \(K+x,K+y\), where \(+\) adjoins a site.
+Any row of this size missing part of \(K\) lies in \(K+\{x,y\}\)
+and contains both \(x,y\). If one exists, the only rows of this
+size containing \(K\) are \(K+x\) and \(K+y\). All rows of this size
+would then lie in a set with just one more site, a contradiction.
+Thus \(K\) is common.
+
+A row avoiding \(K\) must contain every additional site, so
+\(K\) meets all rows through size \(u\). Apply Lemma~\ref{lem:witness}
+to \(K\) and add a block with two of the additional sites as
+singleton lists for rows missing it. Include ordinary rows.
+If this gives a bound below \(w\), the count at size \(t\) is at
+most \(\max(t+1,u)\).
+
+\paragraph{When several prefix classes occur}
+For \(6\le t\le\min(30,b)\) group sites as in Lemma~\ref{six:smalllevels}
+by their supports among members through size \(b\). Suppose
+two distinct rows of size \(t\) with \(\delta\ge j\) have a
+distinguished intersection \(J\), meaning that it contains
+several classes. Put \(z=\card J\), so \(2\le z\le t-j\). Choose
+a class of inclusion-maximal support among them, of size \(i\),
+\(1\le i<z\). Every class meeting \(J\) lies in it since both
+rows have size at most \(b\).
+
+Order these \(i\) sites first in \(J\). For a contact there take
+an omitter of the whole class of size at most \(u\), or at most
+\(b\) if \(i>1\) since no nonsingleton class is common through
+that size. By maximality and distinctness of supports, each
+later site has an omitter of size at most \(b\) through the
+initial class. The \(i\) exclusions leave at most \(b-i\) places.
+Thus the blocks \((e,a',b')\) with \(e\) prior exclusions are
+\[
+  (\ell,1,v)\ (0\le\ell<i),\qquad
+  (\ell,1,b-i)\ (i\le\ell<z),\qquad
+  (z,t-z,t-z),
+  \qquad v=\begin{cases}u&i=1,\\ b&i>1.\end{cases}
+\]
+The last block uses the two differences for rows missing \(J\).
+Assign all ordinary rows likewise. Require \(t+u+k\le n\) and
+maximize over \(i\). Exclude \(z\) as a distinguished intersection
+size if this maximum or the ordinary two-witness bound is below
+\(w\). Once all \(z>2\) are excluded, use the maximum in
+Lemma~\ref{six:smalllevels} at level \(t\). If \(z=2\) is also
+excluded, use \(u+(t-1)(b-1)\).
+
+\paragraph{Further coverage and nonunit losses}
+Let \(p\) bound \(P\) from below. The rows of size at least \(k\),
+\(m\le k\le a\), include at least \(p_k=(p-\pi_k)_+\) ordinary
+members. Given \(W_q\ge w\) on these rows, apply
+Section~\ref{large:centers} with this ordinary lower bound or
+any smaller one. Add \(\nu_k\) to the sum over pitches to bound
+\(G-P\). For fixed \(k\) take the least bound at each pitch.
+
+For \(q=2\) use Lemma~\ref{six:holes} on rows of size at least
+\(k\) with minimum \(\min(k,9)\) within its stated range, requiring
+\(p_k>0\) and positive charge. For \(5\le k\le9\), \(n\le200\) and
+\(8p_k>(n+1)^2\) we can also use Lemma~\ref{five:marks}.
+Discard ranges of vacancy counts for which the upper bound on
+\(W_2\) is below \(w\). Use the common-site refinement with
+\(k'=\min(L,9)\) if \(k'>k\). Let \(H_0\) be the resulting lower
+bound on vacancies, or zero if no test applies. At most
+\(\binom k2\) cells correspond to intervals through the common
+pivot of length below \(k\). Hence at least
+\[
+         h_0=(H_0-\binom k2)_+
+\]
+additional ordinary intervals of length at least \(k\) through
+the pivot lie in ordinary members, impossible if
+\(p_k+h_0>S(n,k)\). These intervals cover triples and, at
+pairs they contain, exclude their own sites as private labels.
+They need not be members or meet every member. We can use \(h_0\)
+for additional vacancies in Section~\ref{large:corner-section} even at
+a different size cutoff for one-deletion rows.
+
+Apply Section~\ref{large:triple} to genuine rows of size at
+least \(k\), adjoining the extra ordinary intervals. Their triples
+were already covered, so none is intrinsic in any row counted in
+\(T\), even a shorter row. At a nonunit pitch \(d\) with at most
+\(U_d\) members, bound the contribution at price \(\sigma\) by that
+at any \(\sigma'\in[0,\sigma]\) plus \((\sigma-\sigma')U_d\).
+We test an integer price by bisection and the endpoints as needed.
+
+Alternatively, sum the support functions of Lemma~\ref{six:pitch}
+with the same nonunit adjustment. The two methods count different
+sets of covered triples, so minimize over complete sums without
+mixing methods across pitches. To recover the original charge
+\(\rho P+ \sigma(G-P)\), allow for short rows and deduct the
+extra ordinary contribution by adding
+\[
+               \rho(\pi_k-h_0)+\sigma\nu_k .
+\]
+
+
+\paragraph{Checking integral combinations}
+For orders \(n_0,\ldots,n\) embed each board in \(I_n\). Suppose
+\(P\in[p,p']\) and \(G-P\in[g,g']\). The variables are the
+nonnegative excesses \(P-p,G-P-g\) and the crooked row counts
+in classes
+\[
+           (t,j)=\bigl(\card R,\min(5,\delta(R))\bigr).
+\]
+Treat each \(m\le t\le30\) separately. For \(t\ge31\) split only
+at \(a,L\), representing each class by its least size. Include
+\(1\le j\le\min(t-2,5)\), allowing empty classes.
+The following inequalities bound these variables.
+
+\begin{enumerate}
+\item Bound the excesses by \(p'-p,g'-g\), respectively. Apply
+the preceding charges to all rows or to those of size at
+least \(k\). Rows shorter than \(a\) can be charged at a common
+pair, and those shorter than \(L\) at a common site. For a single
+site use the first term of \eqref{eq:first} with \(i=0\), \(t=u\)
+and the rough correction, or either block estimate with
+\((e,a,d)=(0,1,u)\). At a common site with an omitter,
+Section~\ref{large:root} bounds the crooked count through that
+site jointly with \(P,G-P\). This includes all crooked rows below \(L\).
+\item From size \(k\ge5\) use Proposition~\ref{labels:bound},
+optionally strengthened by Lemma~\ref{large:corners}. For
+sizes \(k\) through \(H\) apply Section~\ref{large:near} to the
+subfamily of rows of size at least \(k\). This bounds the number
+or total deletion cost of crooked rows with \(\delta\le v\),
+\(2\le v\le4\), \(k\ge2v+2\). Take \(H<31\) or \(H=n\).
+The subfamily contains at least \(\max(0,p-S(n,m)+S(n,k))\)
+ordinary rows. Use this lower bound also when witnesses from
+the full family bound charges on the subfamily, unless the
+stronger \(p_k\) is available.
+\item Charge the intrinsic lower bounds of Proposition~\ref{four:tariff}
+at \((t,j)\) against the triple bound, using the uniform entries
+from size 31 onward. The one-deletion and simultaneous corrections
+may raise individual entries. Alternatively, from size \(k\)
+use one price for \(j=1\) and another for \(j\ge2\), allowing total
+excess \(E(n',k,p_2,p_1)\) from Section~\ref{six:catalogue} for
+prices \(p_1,p_2\) on a board of order \(n'\ge n\) with at most
+120 sites. Embedding
+preserves shapes, intersections and intrinsic counts. Taking
+the maximum of a proposed price and the individual lower bound
+cannot increase its positive excess over the true count.
+The clipped prices in Section~\ref{large:two} are constant
+from size 31 onward, and those in Section~\ref{large:refund}
+are nondecreasing. Thus the least size in each class suffices.
+\item Use the small-class bounds and Lemma~\ref{five:marks}
+where applicable. For the latter select rows of size at least
+\(k\). Assume a common site through size \(k'-1\) only when \(k'\le L\).
+\end{enumerate}
+
+In a nonnegative integral combination of these inequalities
+move the contributions of \(p\) and \(g\) to the right. A negative
+right side \(D\) excludes the range by nonnegativity. Otherwise
+let \(v\) be the least coefficient, including those on both
+excesses. For \(v>0\) summing the variables gives
+\[
+                 \card\F\le p+g+\floor{D/v}.
+\]
+An upper bound of \(B(n_0)\) suffices to exclude strictness at
+every order in the range.
+
+If the test excludes strictness under \(W_q\le w-1\) on rows
+of size at least \(k\), every strict family in the current ranges
+satisfies \(W_q\ge w\) on this subfamily. Retain this lower bound
+and all earlier hypotheses.
+
+
+\begin{proposition}\label{large:bound}
+For \(80\le n\le999\) every legal family of minimum size at
+least four has at most \(B(n)\) members.
+\end{proposition}
+\begin{proof}
+Suppose the bound fails. By Lemma~\ref{lem:common} there is
+no common point. A site common below size \(s\) has a shortest
+omitter of size \(s\). Lemma~\ref{lem:bridge} gives the following
+upper bounds on \(s\), with some slack to group orders.
+\[
+\begin{array}{@{}crrrrrr@{}}
+\toprule
+ n &80\text{--}129&130\text{--}140&141\text{--}151&
+       152\text{--}379&380\text{--}575&576\text{--}999\\\midrule
+ u &15&16&17&29&33&\floor{\sqrt{4n-1}}\\
+\bottomrule
+\end{array}
+\]
+For \(152\le n\le249\) the same lemma also excludes any range
+with \(L\ge28\).
+
+For each group of orders \(n_0,\ldots,n\) we check that the
+bound \(u\) at the largest order holds throughout. Use the
+largest board and target \(B(n_0)\). Initially the actual minimum
+and \(r,s\) lie in \([4,u]\), and \(P,G-P\) in \([0,n^2]\). Impose the
+ordering of the first three parameters and both stock bounds
+of Section~\ref{large:box} at each step. Each restriction uses
+the hypotheses before shortening the ranges, so no joint
+monotonicity is needed.
+
+A split at \(v\) in any of the five integer ranges retains both
+the part through \(v\) and the part from \(v+1\). Before any
+conditional inference we may also separate two consecutive
+orders. For the smaller order keep the ranges and recompute
+the stock bounds on its board. For the larger use its own
+target. Otherwise, test an integral combination directly or
+infer a lower bound on \(W_q\) as above. An empty range or a
+contradiction ends the branch.
+
+One further test applies Section~\ref{large:pivot} with ordinary
+lower bound \(p\), the current bounds on \(G-P\) and the block
+\((0,1,u)\) at \(q=1\) as an upper bound through any site. To
+bound the number of quartets first test the lower bound \(m\)
+on the minimum size, then \(a\) for a common pair or \(L\) for a
+common point. Check that adding \(p'\) to the result gives at most
+the target.
+
+For example, the first test on \(350,351\) treats \(s\le7\) and
+\(P\le15\,485\). The respective upper bounds for ordinary and
+nonunit genuine rows are \(15\,485,20\,089\). Ordering the sites of
+a smallest member bounds the number of crooked rows by
+\[
+  7\cdot349-\binom72+
+   \sum_{i=1}^6\left(6(349-i)-\binom62\right)=14\,770.
+\]
+Adding the three bounds gives \(50\,344\), less than \(B(350)=61\,163\).
+
+The calculation uses \(357\,168\) integral combinations. The last
+two columns count direct exclusions and deductions of lower
+bounds on \(W_q\), respectively.
+\[
+\begin{array}{@{}crrr@{}}
+\toprule
+ n&\text{intervals}&\text{direct}&\text{conditional}\\\midrule
+80\text{--}102&23&35641&29738\\
+103\text{--}151&26&45930&46926\\
+152\text{--}200&25&32540&29747\\
+201\text{--}249&25&25302&19935\\
+250\text{--}349&50&31995&23576\\
+350\text{--}479&65&16073&3051\\
+480\text{--}999&109&16571&143\\\midrule
+\text{total}&323&204052&153116\\
+\bottomrule
+\end{array}
+\]
+There are also \(175\) applications of Section~\ref{large:pivot}.
+The certificates specify only partitions, choices of tests
+and coefficients. The computer verification reconstructs
+the inequalities in integer arithmetic, checks that the
+partitions cover the prescribed orders and confirms that
+every branch ends in an exclusion.
+\end{proof}

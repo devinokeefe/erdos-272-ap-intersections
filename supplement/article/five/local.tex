@@ -1,0 +1,116 @@
+\subsection{A common site among the quintuples}
+
+For \(l>5\) in the distinguished case, let \(x,y\) count crooked
+rows containing and omitting \(h\), respectively, with charges
+\(W_x,W_y\) at clip two. Rows omitting \(h\) have size at least
+\(l\). The first star bounds \(W_x\), or \(x\) at clip one.
+The remaining blocks bound \(W_y\), as do those after the first
+star in the alternative assignment when two repeated progressions
+meet in one or two sites.
+
+\paragraph{Position and covered pairs}
+Fix a common pivot \(c\) of the spans and reflect if necessary
+so that \(h\le c\). Let \(D(a,b,t)\) count pairs of arm lengths
+from zero through \(a,b\), respectively, with sum at least
+\(t-1\), taking zero for \(a<0\) or \(b<0\). At pitch \(d\) put
+\(j=\ceil{(c-h)/d}\) and \(b=\floor{(n-1-h)/d}-j\).
+The line through \(h\) admits at most
+\[
+ R_d=D(\floor{h/d},b,5-j),\qquad
+ O_d=D(\floor{(c-h)/d}-1,b,l-\mathbf1_{d\nmid c-h})
+\]
+genuine members containing and missing \(h\), respectively. The
+first count allows both extensions of the compulsory segment
+from \(h\) to \(h+jd\). The second requires a start strictly
+after \(h\), minimum length \(l\) and one compulsory gap across
+\(c\) if the pivot lies off the line. Since members of one pitch
+share a residue line, either this line contains \(h\) or all
+members of this pitch have the larger minimum. For \(d\ge2\)
+take the larger of \(R_d+O_d\) and the maximum over lines subject
+only to minimum length \(l\) and the pivot condition.
+
+Put \(R=R_1,O=O_1\). For ordinary counts between \(L,H\), require
+\(R+O\ge L\) and lower \(H\) to \(\min(H,R+O)\). At least
+\((L-O)_+\) ordinary intervals contain \(h\) and at least
+\((L-R)_+\) miss it. Apply the ordinary saving separately to
+the first star and the later blocks, with minimum lengths five
+and \(l\), respectively.
+
+By Lemma~\ref{five:tariff},
+\[
+ 2x+W_x \le D_*=\binom{n-1}{2}+\Gamma_5.
+\]
+For \(\Gamma_5\) sum the premiums in \(T_5\), each multiplied
+by \(\floor{(n-1)/b}\) for the larger absolute coordinate \(b\).
+For each sign this coordinate after scaling is at most the
+distance to the corresponding endpoint.
+
+We reduce \(D_*\) by counting pairs away from the root covered
+by ordinary members through \(h\). Put \(v=c-h\) and
+\(p=(L-O)_+\). For \(p=0\) subtract zero. Otherwise let
+\(a,b\) be the greatest left and right extensions from \(h\)
+among these members. The two extremes cover every pair on each
+arm, and each member extending both ways adds a distinct
+endpoint pair. Thus we can subtract the minimum of
+\[
+ \binom a2+\binom b2+p-(b-\max(v,4)+1)_+
+            -\mathbf1_{v=0}(a-3)_+
+\]
+over \(a,b\ge0,\ b\ge v,\ a+b<n,\ D(a,b-v,5-v)\ge p\).
+The last two subtractions allow intervals with endpoint \(h\).
+A covered pair cannot be deficient at \(h\), by intersection.
+Write \(D_1\) for the reduced bound.
+
+If no two repeated progressions meet in one or two sites,
+\[
+ 4x\le D_1+
+ \sum_{j=3,6,8,10,12}\floor{(n-1)/j}
+   +n-4+\#\{\text{four-term APs through }h\}.
+\]
+The sum pays the optional premiums of Lemma~\ref{five:tariff}.
+Allow one exceptional quintuple per four-term AP through \(h\)
+plus \(n-4\) repetitions as before. Maximize the AP count over \(h\).
+
+In addition to \(y\le W_y\) and \(2y\le W_y+J_l\), use
+\[
+ x\le W_x,\quad 2x\le W_x+J_5,\quad
+ 3x\le D_1,\quad 4x\le D_1+J_5,\quad
+ 4C\le D_1+W_y+J_5+2y.
+\]
+The last inequality follows by adding \(2C=W_x+W_y+J_5\)
+and \(2x\le D_1-W_x\), then adding \(2y\) to both sides.
+This bounds \(C\) at each position. We may omit a position
+if another has no smaller \(R,O\) or nonunit ceilings and
+no larger \(v\). Decreasing \(v\) only weakens the deduction
+for covered pairs by expanding the endpoint choices and
+allowing more one-sided intervals.
+
+\paragraph{A position-independent bound}
+In \eqref{six:mainprice} take \(7\le t\le l\) and prices \(p,q\)
+with debit \(E(n,t,p,q)\) on crooked rows omitting \(h\).
+For crooked rows through \(h\) use \(f\ge4\) when \(\delta=1\)
+and \(f\ge6\) otherwise. At size five this follows from the
+triple count above, since a quintuple requiring two or more
+deletions contains no four-term AP. From size six up, the
+catalogue of Section~\ref{six:catalogue} is empty at cutoff six.
+
+We can charge the discount for one deletion either on all
+rows or only from size \(l\) up. For \(a=0\) or \(p-q\) put
+\(A=p-4-a,\ B'=p-6\). Let \(C_0,W_0\) bound \(x,W_x\)
+by the first star of width \(u\) without ordinary saving. Put
+\[
+ R_0=\max_{0\le w\le W_0}\left[
+ (2A-B')\min\left\{C_0,w,\floor{(D_*-w)/2}\right\}
+ +(B'-A)w\right].
+\]
+We check \(2A\ge B'\). At \(w=W_x\) the minimum bounds \(x\),
+and \(2x-W_x\) counts rows through \(h\) with \(\delta=1\).
+It follows that the sum of \(f\) on crooked rows is at least
+\[
+ pC-aJ_5-(p-q-a)J_l-E(n,t,p,q)-R_0 .
+\]
+Indeed \(R_0\) covers \(A(2x-W_x)+B'(W_x-x)\), the possible
+shortfall on rows through \(h\). Apply \eqref{six:iterate}
+with \(v'=p,\ T=M_5\), both discounts on the \(J\)'s and the
+displayed total debit. We use \(t\le11\) and the price pairs
+in Section~\ref{sec:six} for that \(t\).

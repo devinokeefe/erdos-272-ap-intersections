@@ -1,0 +1,46 @@
+\subsection{The graph of the triples}\label{twenties:links}
+
+\paragraph{Short omitters through order 22}
+The estimate used for quartets requires only minimum size at
+least three. For a site \(h\) let \(t_h\) count triples through \(h\) and let
+\(\mathcal O_h\) consist of the rows of size at most five missing
+it, including triples. Price each row at \(15\). Give each non-AP
+triple weight five if it contains \(h\) and one otherwise. Set
+aside the gains of \(\mathcal O_h\) and reduce retained triple
+gains by ten in \eqref{eq:activation}. Restoring these terms
+gives, for \(n=20,21,22\),
+\begin{equation}\label{twenties:light}
+ 15|\F|\le D_n+10t_h+\sum_{R\in\mathcal O_h}(15-f(R)),
+ \qquad (D_{20},D_{21},D_{22})=(2447,2774,3149).
+\end{equation}
+The calculation covers every \(h\) up to reflection and all pivots,
+using \(13,11,11\) pivot intervals in the three orders respectively.
+
+\paragraph{Five disjoint pairs}
+Return to the strict family of minimum size three. Choose \(h\)
+common to all \(t\ge5\) triples. Let \(E\) be the graph on \(I_n\setminus\{h\}\)
+with edges \(uv\) for triples \(huv\). If it is a matching, then
+\(5\le t\le u=\floor{(n-1)/2}\). Each omitter of \(h\) hits all \(t\)
+edges, so only at \(t=5\) can it have size at most five. It then
+chooses exactly one site from each edge. At most ten such rows
+occur by Lemma~\ref{repeat:words}. For \(20\le n\le22\) this
+contradicts~\eqref{twenties:light}, since \(D_n+10u+150<15M\).
+At \(n=23\) delete the \(t\) triples and apply \eqref{twenties:root}.
+With \(a_h,b_h\) counting quartets and quintuples missing \(h\),
+we obtain
+\[
+                11a_h+8b_h\ge240-14t.
+\]
+The right side is positive even at \(t=u\), ruling out more
+than five edges. For \(t=5\) it exceeds \(80\), the maximum
+contribution of ten quintuples.
+
+\paragraph{Common sites}
+If only \(h\) is common to the triples,
+Lemma~\ref{three:shortlinks} applies since matchings are
+excluded through order \(23\). Otherwise a pair is common.
+Then \(t\le n-2\) and at \(20\le n\le22\) each site of this pair
+has an omitter of size at most five by~\eqref{twenties:light},
+since \(D_n+10(n-2)<15M\). Thus Lemma~\ref{three:shortstar}
+applies at all eight orders. Both cases contradict strictness,
+proving Proposition~\ref{twenties:bound}.

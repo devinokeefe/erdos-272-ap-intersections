@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,enumitem}
+\usepackage[margin=27mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{xcolor,microtype}
+\definecolor{inklink}{RGB}{20,66,107}
+\usepackage[colorlinks,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,
+  bookmarksnumbered,bookmarksdepth=3,pdfusetitle,pdflang={en-US}]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  \z@{.23\linespacing\@plus.2\linespacing}{-.45em}{\normalfont\itshape}}
+\makeatother
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathcal F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\DeclarePairedDelimiter{\card}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlength{\emergencystretch}{12pt}
+\setlength{\aboverulesep}{.30ex}
+\setlength{\belowrulesep}{.42ex}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title[Arithmetic progression intersections]{A sharp bound for families with\\
+  arithmetic progression intersections}
+\author{Devin O'Keefe}
+\date{14 December 2026 (preprint, version~1)}
+\thanks{Independent Researcher. This article is licensed under CC BY 4.0.}
+\hypersetup{pdfauthor={Devin O'Keefe},pdftitle={A sharp bound for families with arithmetic progression intersections},
+  pdfsubject={Erd\H{o}s Problem 272},
+  pdfkeywords={extremal set theory, arithmetic progressions, computer-assisted proof}}
+\keywords{Extremal set theory, arithmetic progressions, computer-assisted proof}
+\subjclass[2020]{Primary 05D05, Secondary 11B25}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Let \(t(n)\) be the largest size of a family of subsets of \(n\)
+consecutive integers in which any two distinct members intersect
+in a nonempty arithmetic progression. We prove that
+\(t(n)=1+\binom n2+\lfloor(n-1)/4\rfloor\) for every \(n\ge1\).
+This answers Erd\H{o}s Problem~272 and confirms Yang's conjecture
+that Szab\'o's construction is optimal. The computer-assisted proof
+counts triples contained in exactly one member and uses short
+members to restrict the possible intersections. We also show
+that every such family of size \(t(n)-o(n^2)\) differs by
+\(o(n^2)\) members from the family of all triples through some
+point. For \(n\ge14\,400\), the maximum without a common point
+is \(1+\binom n2\).
+\end{abstract}
+\maketitle
+\tableofcontents
+\clearpage
+
+% Identify the current section on both sides throughout the paper.
+\let\amssection\section
+\renewcommand{\leftmark}{\rightmark}
+\renewcommand{\section}[1]{%
+  \amssection{#1}%
+  \edef\currentsection{\thesection}%
+  \expandafter\sectionheading\expandafter{\currentsection}{#1}}
+\newcommand{\sectionheading}[2]{\markboth{}{\textsc{#1.\enspace #2}}}
+
+\input{intro}
+\input{basic}
+\input{join}
+
+\addtocontents{toc}{\protect\addvspace{4pt}}
+\input{grids}
+\input{prices}
+\input{roots}
+\input{tariff}
+\input{labels}
+\input{labelsplus}
+\addtocontents{toc}{\protect\addvspace{4pt}}
+\input{bridge}
+\input{infinite}
+\input{star}
+\addtocontents{toc}{\protect\addvspace{4pt}}
+\input{charts}
+\input{initial}
+\addtocontents{toc}{\protect\addvspace{4pt}}
+\input{pairs}
+\input{teen}
+\input{repeat}
+\input{five}
+\input{twenties}
+\input{three}
+\addtocontents{toc}{\protect\addvspace{4pt}}
+\input{six}
+\input{four}
+\input{large}
+\addtocontents{toc}{\protect\addvspace{4pt}}
+\input{stability}
+
+\let\section\amssection
+\markboth{}{\textsc{Arithmetic progression intersections}}
+\input{sources}
+\end{document}

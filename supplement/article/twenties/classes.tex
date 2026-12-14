@@ -1,0 +1,41 @@
+\subsubsection{The number of quartet owners}
+
+The quartet lower bound and \eqref{twenties:nu} give
+\(q\ge24>\nu\), so some triple repeats. Let \(d\) be the maximum
+number of quartets containing any triple, and choose \(T\)
+attaining it. If \(d\ge5\), Lemma~\ref{twenties:labels} gives
+\[
+ 9q+o_T\le 9(n+18)+14 .
+\]
+At \(21,22,23\) the resulting bounds \(365,374,383\) contradict
+the AP triple prices. The quartet counts already satisfy the
+required caps, and no other repeated triple meets this one
+in just one site.
+
+For \(d\le4\) use the classes of Lemma~\ref{repeat:classes}.
+A class of \(a\) owners and \(b\) triples needs at most
+\(\min(a-1,b(d-1))\) deletions for linearity. Either keep one
+owner in all or process the triples successively, retaining
+at most one owner of each. Here \(b\le3\). With three classes
+each has at most four owners, all exterior, so \(b\le2\).
+
+For \(d=2\) there are at most six repeated triples in total, so
+six deletions suffice and \(q\le26\). Otherwise one or three
+classes cost at most nine deletions. Two classes of at most
+six owners each cost at most ten. If one class has seven or
+more owners, the other has at most three by the proof of
+Lemma~\ref{repeat:classes}, giving at most \(9+2\) deletions.
+Hence \(q\le31\).
+
+At \(21\) this contradicts \(q\ge36\). For \(22,23\) Lemma~\ref{twenties:labels} gives
+\[
+\begin{array}{@{}crr@{}}
+\toprule
+ &22&23\\\midrule
+ 9q+o_T\text{ at }d=2&\le9\cdot26+217&\le9\cdot26+225\\
+ 9q+o_T\text{ at }d=3,4&\le9\cdot31+172&\le9\cdot31+182\\
+\bottomrule
+\end{array}
+\]
+All entries fall below the respective AP triple prices \(455\) and \(506\),
+proving Lemma~\ref{twenties:reserve}.

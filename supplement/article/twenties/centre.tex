@@ -1,0 +1,157 @@
+\subsection{A common pair and one prescribed triple}\label{twenties:centre}
+
+A pair common to the quartets simplifies the counts in
+Section~\ref{sec:four}. A common triple further restricts the
+labels. We use these restrictions both to treat minimum size
+four and to allow for the deletion of up to four triples.
+
+\begin{lemma}\label{twenties:commonpair}
+Suppose \(24\le n\le27\), the legal family \(\mathcal H\) has minimum
+size at least four and \(|\mathcal H|\ge M-4\). Suppose some pair
+\(K\) is in every quartet. Then \(n\ge25\), and at \(25\) and \(26\)
+there are at least fifteen quartets. No pair is common to all
+small rows. If a triple \(F\) is common to all quartets and there
+are at least two quartets, some quintuple meets \(F\) without
+containing it.
+\end{lemma}
+
+\begin{proof}
+By the proof of Lemma~\ref{five:pair}, \(q\le n-2\) and at most
+six quartets are genuine. At \(24\) this gives
+\[
+ 15|\mathcal H|<1892+1481+594+9\cdot22+3\cdot6=4183<15(M-4).
+\]
+For \(q\le14\) at \(25,26\) the respective bounds are
+\[
+\begin{aligned}
+ 15|\mathcal H|&<2156+1611+621+9\cdot14+3\cdot6=4532,\\
+ 15|\mathcal H|&<2444+\max(1739+578+9\cdot14+18,\,
+                            1561+648+12\cdot14+18)=4905 .
+\end{aligned}
+\]
+Both bounds are below \(15(M-4)\).
+
+Remove the quartets. Let \(w\) be the total weight of the crooked
+quintuples as in Lemma~\ref{five:pair}, one for each with a core
+and two for each without. Their total discount from fifteen is at
+most \(3w\), so at \(25,26,27\)
+\[
+     15|\mathcal H|<15q+3w+C_n,\qquad
+     (C_{25},C_{26},C_{27})=(3767,4183,4521).
+\]
+Here \(C_n\) sums the columns for \(D\) and \(\Phi\) on the remaining
+family. Even \(w\le 2(n-2)\) would give less than \(15(M-4)\).
+Each pair has weighted degree at most \(n-2\), so two pairs
+cannot account for all crooked quintuples. In particular, no
+pair is common to all small rows. The last claim follows as
+well. Quintuples containing \(F\) use a fixed pair in \(F\), and
+quintuples missing \(F\) use the labels of two fixed distinct
+quartets through it.
+\end{proof}
+
+\paragraph{Two extensions}
+We extend two parts of Lemma~\ref{four:lower} without changing
+their conclusions. As in Section~\ref{four:lists}, retain rows
+from size \(k=5\) but use all members as witnesses. The first
+opposing list still has length \(s\).
+\begin{enumerate}
+\item At \(27\) in part (ii) drop only the two upper bounds, on
+the number of quartets and the number owning any one triple.
+Keep the lower bound of two quartets and the partial-intersection
+hypothesis. Without a common triple use the matching and
+incident-edge cases of D with allowance \(n-2\) for the latter.
+Otherwise let \(F\) be the common triple, necessarily an AP.
+Part (ii) covers \(q\le4\). For \(5\le q\le n-3\) use D with
+\(Q=q,\ A_0=2\). The subsequent opposing lengths are
+\(4,4\) or \(5,3\), and every row in the last block must contain
+all \(q\) labels. These lengths follow by ordering the sites
+met by a quintuple meeting \(F\) partially before the others.
+\item At \(25,26,27\) extend part (iii) to \(r=5\) and \(q\ge15\).
+A pair of the prescribed triple \(T\), say \(K\), lies in every
+quartet. If a quartet misses the third site \(y\) of \(T\), take
+\(Q=n-2,\ A_0=6\) and order \(K\) as in D. Use \([1\,;\,1,4]\)
+at the second site unless the two sites occur in identical
+collections through size five at \(s=5\), when we use
+\([1\,;\,1,5]_6\). Finish with \([2\,;\,1,2]\) because a row
+avoiding \(K\) must contain \(y\) and at least one of the two
+sites outside \(K\) in the chosen quartet.
+
+If all quartets contain \(T\), then \(F=T\) is an AP. Take
+\(Q=n-3,\ A_0=2\) and use the three stars of case T with opposing
+lengths \(s,4,4\). For bounds requiring an omitter at every
+site we may again relax the size limit from five to nine
+at \(s=5\).
+\end{enumerate}
+
+\paragraph{Common labels}
+When the quartets share a triple, the new cases in these two
+extensions require at least \(a=5,15\) quartets \(F\cup\{x\}\)
+respectively. All retained rows must be compatible with the
+same labels \(x\) and a pivot \(c\) common to all spans, including
+those of the quartets. Put
+\[
+\begin{aligned}
+ \Lambda&=\{x\in I_n\setminus F:c\text{ lies in the span of }F\cup\{x\}\},\\
+ \Lambda_R&=\{x\in\Lambda:R\cap(F\cup\{x\})\text{ is a nonempty AP}\}.
+\end{aligned}
+\]
+For each AP triple \(F\) apply Section~\ref{four:graph} at
+\(k=i=5\) without restricting \(h\). Discard candidates \(R\) with
+\(|\Lambda_R|<a\), even genuine ones. In \(\mathcal A_R\) keep only
+\(S\) with \(|\Lambda_R\cap \Lambda_S|\ge a\). For actual \(R\) all
+retained genuine members survive because the intersection of
+the two label sets contains every actual label. Thus the rank
+tests and Lemma~\ref{four:colors} still apply. Maximizing over
+\(F\) bounds the retained one-deletion count \(J\).
+
+The finite tests of Section~\ref{four:finite} cover \(s=5\) in
+the first extension and \(5\le s\le8\) in the second, for all
+indicated orders, pivots up to reflection and all six residues.
+Only some totals require the common label test. For each such
+\(t\) find a bound \(J\le j\) sufficient for exclusion by the
+ordinary tests, retaining \(L\le j\). Group these requirements
+by \(n,c\) and residue, minimizing \(j\) and the floors \(p,g,t\)
+separately. If the bound at these floors is at most the
+minimum \(j\), it suffices for the whole group. Otherwise
+subdivide and check each part. This excludes all cases.
+
+\paragraph{Strict families of minimum four}
+Let \(24\le n\le27\) and suppose \(\F\) is strict of minimum size
+four. Then~\eqref{twenties:root} gives \(s\le5\). At \(24,25,26\)
+we have \(q\ge23,20,20\) respectively by Lemma~\ref{five:pair}.
+Thus \(r=4\) is excluded by Lemma~\ref{four:lower}(i). For
+\(r=s=5\) the quartets share a pair, impossible through \(26\)
+by Lemma~\ref{five:pair}. At \(27\) we have \(q\ge2\), since for
+\(q=1\) deleting the quartet allows the \(q=0\) bound of that lemma.
+Lemma~\ref{twenties:commonpair} supplies the required partial
+intersection whenever the quartets have a common triple.
+The first extension now gives a contradiction. Together with
+Proposition~\ref{five:bound} and Lemma~\ref{twenties:reserve}
+this settles minimum size at least four.
+
+\paragraph{One prescribed triple}
+Now let \(\F\) be strict of minimum size three, with \(t\) triples
+and \(\mathcal H\) the remaining rows. We claim \(t\ge5\). Through
+order 23 this follows from Lemma~\ref{twenties:reserve}. At the
+remaining orders fix a triple \(T\) and suppose \(t\le4\). Then
+\(|\mathcal H|\ge M-4\). A site common to \(\mathcal H\) would
+let us augment \(\mathcal H\) by its singleton and all incident
+pairs, contradicting Lemma~\ref{lem:common}. By~\eqref{bridge:triple}
+each site has an omitter in \(\mathcal H\) of size at most \(u\),
+with \(u=7\) at \(24\) and \(u=8\) at \(25,26,27\).
+
+The thresholds \(r,s\) of \(\mathcal H\cup\{T\}\) satisfy
+\(4\le r\le s\le u\). For \(r=4\) apply Lemma~\ref{four:lower}(iii).
+Otherwise a pair of \(T\) lies in every quartet. Lemma~\ref{twenties:commonpair}
+gives \(n\ge25\) and \(r=5\), since \(r\ge6\) forces a pair in all small
+rows. For \(q\le14\) it forces \(n=27\), so part (iii) applies directly.
+For \(q\ge15\) use the second extension. In every case
+\(|\mathcal H|\le B-4\), a contradiction.
+
+The triples share a site. Otherwise take a minimal subcollection
+with empty intersection. Each triple misses a distinct site
+common to all the others, so the subcollection has at most four
+members, hence exactly four by Lemma~\ref{teen:centre}. They form
+all triples on four sites. By the same lemma a fifth triple must
+meet each of their six pairwise intersections. It therefore uses
+at least three of the four sites, repeating one of the triples.

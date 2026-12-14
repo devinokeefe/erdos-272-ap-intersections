@@ -1,0 +1,39 @@
+\subsection{A pair common to the short rows}
+
+\begin{lemma}\label{five:palette}
+On a set of \(N\) integers, a legal family whose rows share a
+fixed pair and have sizes from \(a\) through \(b\) has at most
+\(N+e\) members, with the following values.
+\[
+\begin{array}{@{}crrrrr@{}}
+\toprule
+(a,b)&(4,5)&(4,6)&(5,5)&(5,6)&(6,6)\\\midrule
+e&3&12&0&6&0\\
+\text{tuples}&26&68&18&60&42\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Charge each row having a private site to one such site.
+In every remaining row \(R\), each site outside the pair
+lies in an intersection of \(R\) with another row through the
+pair. Send the pair affinely to \(0,D\), where
+\(D=\operatorname{lcm}(1,\ldots,b-1)\). The intersection has
+pitch \(D/j\) for \(1\le j<b\). Thus the site has integral
+coordinate \(u\in[-(b-2)D,(b-1)D]\) and \(R\) contains the
+progression from \(\min(0,u)\) to \(\max(D,u)\) of pitch
+\(\gcd(u,D)\).
+
+List in lexicographic order the increasing tuples of lengths
+\(a,\ldots,b\) containing the pair and satisfying these hull
+conditions. The last line of the table gives their counts.
+For each list we verify a partition in which distinct tuples
+in the same part intersect in a set with unequal successive
+gaps. Thus each part supplies at most one row. We also verify
+that all but \(e\) parts have distinct labels, each a coordinate
+common to its tuples. Charge each occupied labeled part to
+the corresponding board site, unused by the private charges.
+Only the unlabeled parts can contribute to the excess over
+the number of sites.
+\end{proof}

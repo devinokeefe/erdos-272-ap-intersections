@@ -1,0 +1,119 @@
+\subsection{No common site in the triples}\label{three:none}
+
+Take an inclusion-minimal collection of triples with empty
+intersection. Each misses a distinct site common to the others.
+Thus there are four triples forming the faces of a four-set, or
+three with disjoint nonempty pairwise overlaps. In the latter
+case any two overlap sizes sum to at most three. This gives
+the following list, with distinct letters for distinct sites
+and strings for sets.
+\[
+\begin{array}{@{}ccl@{}}
+\toprule
+  &\text{witnesses}&\text{contact pairs used below}\\\midrule
+ 1&abx,\ acy,\ bcz&ab,\ ac,\ bc,\ az,\ by,\ cx\\
+ 2&abx,\ aby,\ xyz&xy,\ ax,\ bx,\ ay,\ by,\ az,\ bz\\
+ 3&abc,\ abd,\ acd,\ bcd&ab,\ ac,\ ad,\ bc,\ bd,\ cd\\
+\bottomrule
+\end{array}
+\]
+
+Assign each member, including each witness, to its first
+contact in \((a,b,x)\), \((a,x,b)\) or \((a,b,c)\) respectively.
+Choose a witness missing each contact but containing an earlier
+site whenever the contact is not first. Deleting earlier sites
+and padding gives second lists of lengths \(3,2,2\). The seven
+slots allow at most \(7n-25-D_7(f)\) crooked rows if \(f\) ordinary
+members occupy them. They allow at most \(21\) genuine triples,
+since a pair admits at most three completions.
+
+For \(74\le n<1000\) use only ordinary members of size at least
+four in \eqref{three:discount}. Since \(f-D_7(f)\) is
+nondecreasing, Lemma~\ref{lem:stock} gives
+\[
+ |\F|\le 7n-4-D_7(S(n,4))+
+ \sum_{d=1}^{\floor{N/3}} S(1+\floor{N/d},4).
+ \tag{T2}\label{three:empty-stock}
+\]
+For these orders the minimum of \(B\) minus the right side of
+\eqref{three:empty-stock} is \(29\), attained at \(n=74\).
+For \(n\ge1000\) omit the discount and bound each summand by \(N^2/(4d^2)+N/d\).
+Summing \(1/d^2\) through five and integrating the tail gives less than
+\(5/3\). The sum of \(1/d\) through \(N\) is at most \(2\sqrt N\).
+Including \(7n-4\) gives at most
+\[
+ N^2(5/12+2/\sqrt N+8/N)<N^2/2.
+\]
+
+\paragraph{Orders \(28\le n\le73\)}
+Now include ordinary triples in \(f\) and count genuine triples
+with the longer genuine members. A genuine candidate must meet
+each witness \(T\) and cannot contain \(T\) if \(T\) is crooked.
+At each pitch and residue count eligible segments of length
+at least three spanning each pivot. Add one at each start and
+subtract one just past each end to obtain the counts in pivot
+order. Maximize over pivots for each witness and take the
+least bound on each line. Each active residue must meet a
+chosen witness. From \(S(n,3)\) we may also subtract the size
+of the union of endpoint rectangles for intervals containing
+a crooked witness, since all such intervals span the pivot.
+Apply these tests with one, two or three witnesses. A single
+witness with ordinary and nonunit bounds \(f_*\) and \(g_*\)
+is excluded if
+\[
+ f_*+g_*+7n-25-D_7(f_*)\le B.
+\]
+
+Among the remaining witnesses enumerate the first configuration
+with \(a<b<c\) and \((a,b,c)\le(N-c,N-b,N-a)\) lexicographically by
+reflection, the second with \(a<b\), \(x<y\) and \(a+b\le N\), and
+the third with \(a<b<c<d\). At each common pivot count ordinary
+segments eligible for every witness. Repeat on each nonunit
+line with \(l=12\), requiring residue agreement with all genuine
+witnesses. Keep the earlier bounds whenever stronger.
+
+For the crooked count reserve one unit per crooked witness.
+Every remaining trace on the displayed sites hits all witnesses
+and contains no crooked one. Thus it contains a listed pair
+unless it is \(xyz\) in the first case. Order the pairs and assign
+each trace to the first pair it contains. For each pair let \(U\)
+be the union of all undisplayed sites and the traces assigned
+to it. With that pair as core \(Q\), the sparse bound charges
+\(\card U-2\) for a nonempty class and zero otherwise. Minimize
+the total recursively over subsets of pairs already used.
+
+For \(xyz\) take \(U=I_n\setminus\{a,b,c\}\). If two or more rows have
+this trace, each contains \(Q\), the AP hull of \(xyz\), by intersection.
+Lemma~\ref{lem:sparse} gives \(\max(1,\card U-\card Q)\) if \(Q\subseteq U\)
+and one otherwise. For a placement-independent bound allow all patterns
+of genuine witnesses and charge \(n-6\) for this trace.
+
+Ordinary intervals can reduce these charges. Let \(J\) be the
+union of a nonempty collection of actual ordinary intervals
+through a core \(Q\). Each crooked owner has an AP trace on \(J\).
+Its traces on the individual intervals agree on the span of
+\(Q\), so all have the same pitch dividing the pitch \(d\) of \(Q\).
+Extend their union to a maximal run in the owner and charge
+a site outside the run, hence outside \(J\). Two owners charging
+the same site must have incomparable pitches under divisibility.
+Otherwise their intersection on the span of \(Q\) has the coarser
+pitch and connects the site to the coarser run. With \(w(d)\)
+the largest antichain size among divisors of \(d\), the class
+costs at most \(w(d)\card{U\setminus J}\), still allowing one in
+the exceptional class. Compute \(w\) by testing divisor subsets.
+
+The inclusion-maximal ordinary members determine \(J\) for each
+class. Their right endpoints increase with their left endpoints.
+Consider left endpoints in increasing order up to the pivot.
+For each, try every eligible right endpoint exceeding the previous
+maximum, in descending order, and also allow no new maximum.
+Deduct one ordinary slot per skipped endpoint. Each chosen
+interval contributes to the unions of all classes whose cores
+it contains. Contained intervals need no separate choice.
+Neither the ordinary nor the crooked bound can increase.
+Stop a branch when their sum with the nonunit bound is at
+most \(B\). At \(n=28\) the one-witness test leaves \(7\,081\,901\),
+\(503\,085\) and \(5669\) placements respectively, counting both
+orientations at a tie. Only \(476\,286\), \(115\,345\) and \(116\)
+placement-pivot pairs require the interval recursion. Exhaustive
+enumeration excludes all cases.

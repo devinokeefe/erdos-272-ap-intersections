@@ -1,0 +1,122 @@
+\subsection{Exhausting the distinguished case}
+
+Fix an interval \(L\le P\le H\) of ordinary counts. Start with
+nonunit ceilings \(A_d=S(\ceil{n/d},5)\) and lower bounds
+\(g,w,v=0\) on \(G',W,C\), respectively. As in
+Section~\ref{sec:six}, let \(b'\), initially zero, be a lower
+bound on the number of extra covered ordinary intervals of length
+at least five through the common pivot of the spans. Initially
+leave \(J_5,J_6\) unrestricted. We combine the following tests
+by taking maxima of lower bounds and minima of upper bounds.
+\begin{enumerate}
+\item Let \(W_0,C_0,E\) denote the initial contact bounds on
+\(W,C\) and \(2C-J_6\), respectively. Omit unavailable bounds.
+Apply Proposition~\ref{labels:bound} to \(J_5,J_6\) with original
+minimum five, omitter bound \(u\) and floors \(L,g\). The same
+calculation at length \(l\) bounds \(J_l\). When \(l>5\),
+both \(J_5,J_6\) also bound this count. Use levels one and four
+as in Section~\ref{sec:six}, requiring \(L>0,\ 4(l-2)<n\)
+for level four at length \(l\), and similarly for five and six.
+\item With overbars denoting upper bounds, require
+\[
+\begin{aligned}
+ v&\ge M_5-H-\sum_{d\ge2} A_d,\qquad
+ w\ge\max\{v,2v-\overline J_5\},\\
+ v&\le C_0,\quad w\le W_0,\quad 2v\le E+\overline J_6,\\
+ g&\ge M_5-H-\min\left\{C_0,W_0,
+      \floor{(W_0+\overline J_5)/2},\floor{(E+\overline J_6)/2}\right\}.
+\end{aligned}
+\]
+Here \(E\) bounds \(2C-J_6\) directly. It need not give a
+corresponding improvement in \(W_0\), since \(J_5-J_6\)
+is unknown.
+\item Raise \(b'\) by Lemma~\ref{six:holes} at \(L,w\).
+Subtract ten to allow for shorter intervals, since at most
+ten of lengths one through four contain the pivot. Exclude
+the case if \(L+b'>S(n,5)\).
+
+For \(l>5\) apply both common-site bounds. In the first,
+lower \(H,A_d\) at each position as above and discard positions
+where the ceilings cannot supply \(g\) or the contact bounds
+cannot supply \(w\). For the local bound \(C_*\) on \(C\)
+require \(M_5\le C_*+H+\sum_{d\ge2}A_d\). Each remaining
+position gives \(G'\ge M_5-H-C_*\) and
+\(C\ge M_5-H-\sum_{d\ge2}A_d\). Update \(g,v\) by the minima
+over these positions. The local ceilings apply only within
+this test.
+
+\item For \(8L>(n+1)^2\), Lemma~\ref{five:marks} gives upper
+bounds \(U,V\) on \(W,W+2C\), respectively, with common-site
+threshold \(\min(9,l)\). Update \(W_0\) by \(U\) and require
+\(w+2v\le V\). When updating \(g\) also use
+\(C\le\min\{\floor{(V-w)/2},\floor{(V+\overline J_5)/4}\}\).
+At an exact ordinary count the final check may use the lemma's
+vacancy bound with the current lower bounds on \(W,C\), again
+subtracting ten.
+\item When \(w>0\), tighten the \(A_d\) by Lemma~\ref{five:native}
+with \(k=b=5\), omitter threshold \(u\) and parameters \(L,w,d,b'\).
+The case is impossible whenever \(g>\sum_{d\ge2} A_d\).
+\end{enumerate}
+
+For \(34\le n\le79\) we start with the following ranges for \(s\).
+\[
+ \{5\},\quad [6,7],\quad[8,10],\quad[11,s_{\max}],
+ \qquad
+ s_{\max}=\begin{cases}
+ 13&n\le60,\\14&61\le n\le70,\\15&71\le n.
+ \end{cases}
+\]
+These ranges suffice by Lemma~\ref{lem:bridge}. Split the ordinary
+counts into intervals of at most 64 values. Initially use only the
+distinguished blocks for the contact bound and omit \(E\) until
+splitting by repeated progressions. Where applicable take the
+weaker common-site estimate over the two repetition cases.
+
+At each stage iterate at most eight times. On wider intervals we
+may omit refinements or group vacancy counts. Bisect first to at
+most 16 ordinary counts, then to single values of \(s\), then to
+at most four ordinary counts. At each subdivision repeat the tests,
+retaining the bounds on \(G',W,J_5\), covered intervals and
+individual nonunit counts. Now distinguish whether two repeated
+progressions meet in one or two sites.
+
+For each remaining case test every integer span pivot \(c\) up
+to reflection. Restrict individual pitch ceilings and \(H+b'\)
+accordingly, first with unrestricted residues and then, if needed,
+in the six phases of Section~\ref{sec:six}. Apply
+Lemma~\ref{five:chart} with genuine threshold five to bound \(J_6\)
+when \(2C-J_6\) is bounded and \(J_5\) in both cases. For each
+group use tuples \((L,L+b',g,A_2,\ldots)\), omitting dominated
+tests as in that section. Recompute the integer bounds after each
+improvement. We may regroup the remaining cases by ordinary count
+and repeat the coloring.
+
+With unrestricted residues use at most four colorings per branch
+for \(J_6\) and three for \(J_5\). In each phase the successive
+limits on the number of colorings per branch for \(J_6,J_5\) are
+\[
+           (4,5),\quad(5,7),\quad(6,6),\quad(0,8).
+\]
+After the second pair of limits treat the remaining ordinary
+counts individually.
+
+Orders 35 and 36 start with 377 and 363 cases, respectively,
+and use 2192 and 1314 applications of Lemma~\ref{five:chart}
+over all pivots. At order 37 there are 489 cases before fixing
+the pivot, including 238 with two repeated progressions meeting
+in one or two sites. At pivot 18 the six phases eliminate all
+481 cases left by the unrestricted tests. This pivot uses 356
+applications of Lemma~\ref{five:chart}. Order 48 has 37 initial
+cases and 22 applications over all pivots. Every case is excluded.
+
+\begin{proof}[Conclusion of Proposition~\ref{five:bound}]
+Through order 33 the occupancy estimates and quintuple bounds
+suffice. For \(34\le n\le36\) the size-six estimate forces every
+family with \(m\ge5\) and at least \(B\) members to have \(m=r=5\)
+with a distinguished intersection. On \(37\le n\le79\) sites
+a strict family with \(m=5\) has \(5\le r\le s\). The argument
+for a common pair through size six excludes \(r\ge7\). Setting
+aside the quintuples excludes \(r=6\) and \(r=5\) without a
+distinguished intersection. The last calculation excludes all
+remaining cases.
+\end{proof}

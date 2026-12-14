@@ -1,0 +1,417 @@
+\section{Repeated triples in four-element rows}\label{sec:repeat}
+
+In a legal family call a four-element row a \emph{quartet} and a row
+of size four or five \emph{small}. Let \(\mathcal V\) consist of the
+triples occurring in at least two quartets. As intersections of
+quartets they are APs. We force two to meet in exactly one site,
+then bound the family using their positions. The stronger bound
+at order 20 leaves room for four smaller rows. We reuse the
+two-triple bound at orders 21--23 and the nine positions from
+Lemma~\ref{repeat:smalllinear} at order 27.
+
+\begin{proposition}\label{repeat:bound}
+On \(15\le n\le20\) suppose a legal family of minimum size at least
+four has at least \(42\) quartets and each site is omitted by at least
+\(n+7\) small rows, with the latter requirement increased to \(29\) at
+\(n=19,20\). Then \(|\F|\le B\) for \(n\le19\) and \(|\F|\le B-4\) for \(n=20\).
+\end{proposition}
+
+\subsection{A subfamily with no repeated triple}
+
+A subfamily of quartets is \emph{linear} if no two share a triple.
+Let \(\nu\) be the maximum size of a linear subfamily and \(q\) the
+total quartet count.
+
+\begin{lemma}\label{repeat:classes}
+Suppose \(n\ge15\) and no two members of \(\mathcal V\) meet in just one
+site. Then \(q\le \nu+n-2\).
+\end{lemma}
+
+\begin{proof}
+On \(\mathcal V\), sharing at least two sites is transitive. Indeed,
+two pairs of the middle triple must meet, and a one-site
+intersection is excluded. Each equivalence class has a common pair.
+Otherwise two triples sharing a pair and a third missing part of
+that pair would give three AP triples on four sites. Only the two
+inner sites could be midpoints, each at most once. A pair has at
+most three AP completions, so a class consists of \(d\le3\) triples
+with union \(A\) of size \(d+2\). Distinct classes have disjoint unions.
+
+Call a quartet containing a triple of the class an \emph{owner}.
+It uses the common pair and either two completions (an internal
+owner) or one completion and a label outside \(A\) (an exterior
+owner). Labels within a class are distinct, since a repeated
+label would itself complete the pair to a triple in the class.
+Thus there are at most \(n-2-d+\binom d2\le n-2\)
+owners. No quartet owns two classes.
+
+Choose two owners per class. For any two classes, at least two
+of the four chosen owners have a label in the opposite union.
+Otherwise two on one side and one on the other would avoid the
+opposite union. To meet the latter owner the first two would have
+to repeat a label. Since each label belongs to at most one other
+union, for \(l\) classes we get \(2\binom l2\le2l\), so \(l\le3\).
+
+At \(l=3\) equality holds for every choice. All owners are exterior,
+with labels in other classes. In a class of at least three owners,
+replacing one of the two chosen owners preserves the count in
+each opposite union. Thus its labels lie in a single opposite
+union. Each class has at most five owners. Since each triple has
+at least two owners and each owner contains just one triple of
+the class, \(2d\le5\). This reduces the maximum union size to
+four and hence the maximum owner count to four.
+
+Retaining one owner per class and all nonowners gives a linear
+subfamily. This costs at most nine deletions for three classes
+and at most ten for one or two classes with \(a\le6\) owners
+in the largest. If \(a\ge7\), two owners of the largest class avoid the
+opposite union, if any. All opposite owners have labels in the
+intersection of these two quartets, so there are at most three.
+Hence \(a+1\) deletions suffice, enough unless \(a=n-2\). Then \(d=3\)
+and all internal owners occur. Save one deletion by keeping an
+exterior owner and the internal owner with the other two
+completions. They share only the common pair.
+\end{proof}
+
+\begin{lemma}\label{repeat:words}
+If five mutually disjoint pairs are given, at most ten members of a
+legal family choose one site from each pair and no others.
+\end{lemma}
+\begin{proof}
+Represent the choices by words in \(\{0,1\}^5\). Index the sites of
+each chosen set in increasing order by \(0,\ldots,4\). All
+its AP triples lie in one of \(27\) lists, each comprising one
+triple \(01j\) with \(2\le j\le4\), one triple \(i34\) with
+\(0\le i\le2\) and one of
+\[
+ \{024,123\},\qquad \{023\},\qquad\{124\}.
+\]
+Indeed, for each midpoint the endpoints pair in reverse order,
+each at most once. Allow a four-set only if both consecutive
+triples are listed. Permuting coordinates gives 590 distinct
+patterns of allowed three- and four-sets.
+
+Exchange choices within pairs so that one word is \(00000\).
+Complementary words give disjoint sets, so we may choose at most
+one word from each of the other fifteen complementary pairs.
+For each chosen word a single pattern must allow all its sets of
+three or four coordinates of agreement with other words.
+Discard a partial choice if any word lacks such a pattern or
+if fewer than eleven words are attainable. None of the
+\(110\,351\) partial choices examined reaches eleven.
+\end{proof}
+
+\begin{lemma}\label{repeat:projection}
+Take a nonempty linear collection of \(v\) quartets. Suppose every site
+is omitted by some small set hitting all these quartets. If the maximum
+pair degree \(K\) in the collection is at most four, then \(v\le20\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(\{x,y\}\) covers the quartets. If one site suffices,
+pairing it with the sites of its small omitting set gives
+\(v\le5K\). Otherwise, delete \(x\) from each quartet containing
+\(x\) but not \(y\) to form a system \(X\) of triples, and define
+\(Y\) symmetrically. Each system has maximum degree at most four
+and no repeated pair. Every triple in either meets all triples
+in the other. Thus one triple allows at most \(12\) opposite
+triples. Two disjoint triples allow at most nine, one per
+cross pair. Two intersecting triples allow at most four through
+their common site and one per pair across their differences.
+
+If both systems have size at least five, each has size at most
+seven. Indeed, if \(|X|\ge8\), two triples of \(Y\) meet at some
+\(z\), since five disjoint triples admit no three-site cover.
+At most four triples of \(X\) miss \(z\). The others have disjoint
+remainders, forcing every triple of \(Y\) through \(z\), contrary
+to the degree bound. Combining the cases gives
+\begin{equation}\label{repeat:cross}
+ |X|+|Y|\le14 .
+\end{equation}
+At most four more quartets contain both sites.
+
+Without a two-site cover, each site \(i\) has two omitting quartets
+meeting in \(a=1\) or \(2\) sites. Deleting \(i\) from the quartets
+through it leaves triples with no repeated pair. Each uses a
+common site of the omitters or a distinct pair between their
+differences, giving site degree \(d_i\le4a+(4-a)^2\le13\).
+
+Write \(p_{ij}\) for the pair degrees. In each quartet \(R\),
+\[
+ v=3+\sum_{i\in R}d_i-\sum_{\{i,j\}\subset R}p_{ij},
+\]
+since each other quartet contributes once and \(R\) contributes
+\(-2\) to the difference. To rule out larger collections, weight
+each occupied site by \(u_i\) from
+\((0,0,2,3,3,4,4,4,6,6,7,7,7)\) indexed by \(d_i=1,\ldots,13\),
+and put \(w_i=d_i u_i\). For some \(R\) we have
+\[
+ \sum_{i\in R}d_i u_i^2+
+ 2\sum_{\{i,j\}\subset R}\frac{w_i w_j}{p_{ij}}
+ \le v\left(\sum_{i\in R}u_i\right)^2 .
+\]
+Indeed the left sides sum to at most \((\sum_i w_i)^2\), which by
+Cauchy's inequality is at most the sum of the right sides.
+
+For \(v\ge21\) enumerate the possible degree lists on \(R\) up to
+permutation, requiring \(v_0=\sum_{i\in R}d_i-3\ge21\). Setting
+all six pair degrees to one gives \(v=v_0\). Raising one from
+\(r\) to \(r+1\), \(1\le r\le3\), decreases twelve times the
+difference (left minus right) by
+\[
+ \frac{24w_iw_j}{r(r+1)}-12\left(\sum_{i\in R}u_i\right)^2 .
+\]
+For a lower bound subtract the largest positive decreases, up to
+\(v_0-21\) of them, ignoring dependencies. The minimum remaining
+scaled difference is \(912\) over \(1275\) cases, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{repeat:smalllinear}
+Under the omission and order hypotheses of Proposition~\ref{repeat:bound},
+\(\nu\le23\).
+\end{lemma}
+
+\begin{proof}
+First we bound the number of small rows missing \(x\) and
+containing a fixed pair \(P\) by \(n+2\). Normalize \(P\) affinely
+to \(\{0,6\}\). Each coordinate outside the pair repeated among
+these rows has its hull with \(P\) in two distinct rows, so the
+hull has at most four sites. The set
+\(S\) of these coordinates lies in
+\[
+ \{-12,-6,-3,2,3,4,9,12,18\}
+\]
+by placing \(P\) in APs of lengths three and four. Outside \(P\)
+each corresponding hull lies in \(S\). At most \(n-3-|S|\)
+rows use a nonrepeated coordinate. For the rest list the two-
+and three-subsets \(D\) of \(S\) containing each site's hull outside
+\(P\). Require \(P\cup(D\cap D')\) to be an AP for any two selected
+entries. Over all \(S\) the maximum number of compatible entries
+minus \(|S|\) is at most five, proving the bound. The full list
+has \(21\) possible \(D\). To verify the maximum, omit the first
+entry or select it and omit all incompatible entries, then
+repeat on the shorter list.
+
+Take a largest linear subfamily. By Lemma~\ref{repeat:projection}
+we may assume \(K\ge5\). Choose \(x,y\) of pair degree \(K\). The \(K\)
+disjoint remainders force every quartet to meet \(\{x,y\}\).
+Define \(X,Y\) as before, so \(\nu=K+|X|+|Y|\).
+
+At \(K=5\) at most ten small rows miss the pair by
+Lemma~\ref{repeat:words}. If both systems have at least two
+triples, each has at most nine by the cover count, allowing
+\(5+4=9\) for two intersecting triples. Otherwise suppose
+\(|Y|\le1\). Of the small rows missing \(x\), at least two contain
+\(y\). Deleting \(y\) leaves distinct sets of size at most four
+meeting every triple of \(X\). If these sets overlap in \(j\le3\)
+sites, the same count gives \(|X|\le5j+(4-j)^2\le16\).
+
+At \(K\ge6\) all small rows missing \(x\) contain \(y\). By the pair
+bound no further site is common to them. A site of degree at
+least five in \(X\) would belong to them all, since after deleting
+\(y\) they cannot meet five disjoint remainders. Likewise degrees
+in \(Y\) are at most four. Apply~\eqref{repeat:cross} if both
+systems are nonempty. If \(Y\) is empty, two small rows missing
+\(x\) overlap even after deleting \(y\), since there are more such
+rows than available sites. Thus \(|X|\le4j+(4-j)^2\le13\) for
+\(1\le j\le3\). By symmetry the same holds with the systems
+interchanged. Now \(K\le\floor{(n-2)/2}\le9\) gives the result.
+\end{proof}
+
+Under the hypotheses of Proposition~\ref{repeat:bound} two triples
+of \(\mathcal V\) must therefore meet once. Otherwise
+Lemma~\ref{repeat:classes} gives \(q\le23+n-2\le41\).
+
+\subsection{Two prescribed repetitions}\label{repeat:two}
+
+Assume all rows have size at least four.
+Fix \(T,U\in\mathcal V\) with \(T\cap U=\{c\}\). For \(A=T,U\),
+call \(z\) a label of \(A\) if \(A\cup\{z\}\) is a quartet.
+Every row disjoint from \(A\) contains every label of \(A\), since
+it meets each of these quartets. We use two labels at a time,
+without limiting the number of owners.
+
+\paragraph{A charge at the intersection}
+Use the count in Section~\ref{sec:charts}. Each intrinsic
+triple is private by Lemma~\ref{lem:private}. Give each row
+value \(p\).
+Weight only non-AP triples meeting both \(T,U\), assigning
+\(\alpha\) to those through \(c\) and \(p/2\) to the others. The
+following columns give the choices of weights, the last used
+only above order 20.
+\[
+\begin{array}{@{}crrrr@{}}
+\toprule
+ p &2&6&8&10\\\midrule
+ \alpha&1&2&2&2\\
+ \beta&0&0&1&2\\
+\bottomrule
+\end{array}
+\]
+For \(\beta>0\) choose a small row \(O\) missing \(c\). Add weight
+\(\beta\) to every non-AP triple through \(c\) whose other sites
+lie one in \(O\) and one outside \(O\). Do not use this weight for
+hull activation. To estimate the resulting decrease in gain,
+for each \(R\) containing \(c\) join sites of \(R\setminus\{c\}\)
+forming an intrinsic triple with \(c\) in \(R\). If the edge count
+\(b_R\) satisfies \(b_R<p/\alpha\), deduct \(\beta e_R\) from the
+gain, where \(e_R\) is the minimum size of a nontrivial edge
+cut, capped at \(5-b_R\) for \(p=10\).
+
+Since \(R\) meets \(O\), at least this many edges cross the cut
+defined by \(O\) unless \(R\setminus\{c\}\subseteq O\). In that
+case \(J=R\setminus\{c\}\) is an AP by intersection. To pay for
+the extra weights and restore the deductions in these exceptional
+cases, add \(\beta I\), where \(I\) bounds from above the minimum
+over available \(O\) of
+\begin{equation}\label{repeat:cut}
+ \#\{\text{non-AP triples through }c\text{ crossing }O\}
+ +\sum_{\substack{J\subseteq O,\ J\ {\mathrm{AP}},\ |J|\ge3\\
+                  b_{J\cup\{c\}}<p/\alpha}} e_{J\cup\{c\}} .
+\end{equation}
+For \(p=8\) we may use \(I=5(n-6)+10\). The first term bounds
+the number of crossing triples. With at most three edges, the
+minimum cut is zero on five or more vertices, at most one on
+four and at most two on three. Five sites have at most four
+AP triples by the proof of Lemma~\ref{repeat:words} and at
+most two AP four-sets. Indeed two such four-sets share three
+sites, whose smallest gap gives the pitch of both. Thus they
+are the two length-four windows of a five-term AP.
+For a sharper bound list all \(O\)
+of size four or five missing \(c\) and use the \(j\)th largest
+cost if at least \(j\) of them occur.
+
+\paragraph{Rows missing a prescribed triple}
+For each \(A=T,U\) let \(m_A\) count crooked rows disjoint from
+\(A\). Choose a pair \(P\) of its labels. In such a row call a site
+\(z\) private if the hull of \(P\cup\{z\}\) is absent. No other
+row through \(P\) can use it. Let \(\mathcal W\) consist of all
+unions of APs through \(P\) disjoint from \(A\), including \(P\)
+itself. Write \(C_P\) for their union. Partition the crooked
+sets in \(\mathcal W\) into \(k_P\) classes of pairwise incompatible
+sets. In order of size and then binary index, assign each set
+to the first available class, starting a new one if needed.
+Every row counted by \(m_A\) without private sites lies in a class
+by Lemma~\ref{lem:catalogue}.
+At most \(n-5\) sites can be private. Put
+\[
+ s_A=\min(n-3,\ n-5+k_P-m_A).
+\]
+This slack is nonnegative. Truncate all lower bounds on it at \(n-3\).
+\begin{enumerate}[label=(\roman*)]
+\item Mark all sites of actual AP rows missing \(A\). Marks
+outside \(P\) cannot be private, so \(s_A\) is at least the mark
+count minus two. More generally, a genuine row \(R\) containing
+\(P\) excludes all its sites from private use and gives
+\(s_A\ge |R\setminus A|-2\).
+\item If an actual row \(R\) misses \(C_P\), each row missing \(A\)
+needs a different private site in \(R\setminus A\). Thus
+\(s_A\ge n-5+k_P-|R\setminus A|\), where we may drop \(k_P\).
+Independently, if \(C_P=P\), each crooked row missing \(A\) needs
+at least two private sites, so \(s_A\ge\ceil{(n-5)/2}\).
+\item With \(r_A\) quartet owners of \(A\), we have \(s_A\ge r_A-3\).
+For \(m_A\ge2\) all labels occur in at least two rows through \(P\),
+so none can be private. For \(m_A\le1\) use \(r_A\le n-3\).
+\item Given an actual ordinary interval \(R\) of length at least
+six, repartition just the crooked unions meeting \(R\) in a
+nonempty AP. Denote the smaller of \(k_P\) and the new class
+count by \(k'\). Let \(L\) count sites \(z\) outside \(P\cup A\) for
+which some \(W\in\mathcal W\) of size at least three missing \(z\)
+gives a set \(W\cup\{z\}\) with \(z\) private and nonempty AP
+trace on \(R\). Every possible sole private site is counted,
+since deleting it leaves the union of the hulls present in
+the row.
+Put \(u=|R\setminus A|-2\) if \(P\subset R\) and zero otherwise.
+If \(b\) rows use private sites they need at least \(2b-L\) of
+at most \(n-5-u\), so \(m_A\le k'+\floor{(n-5-u+L)/2}\).
+\end{enumerate}
+
+\paragraph{Combining the charges}
+For each \(A\) choose one pair \(P\) of distinct labels, writing
+\(z_{A,P}\) for its indicator and requiring both owners to occur.
+Every retained row missing \(A\) must contain that pair. For a
+retained row \(R\) we may exclude choices incompatible with \(R\)
+through either owner. Then \(x_R\) plus the sum of the excluded
+indicators for \(A\) is at most one. Each actual AP missing \(A\)
+forces marks on all its sites. A bound \(s_A\ge b_P\) conditional
+on \(R\) occurring, with \(0\le b_P\le b\), gives
+\[
+ \sum_P b_P z_{A,P}+b x_R\le s_A+b .
+\]
+For an unconditional bound the sum with coefficients \(b_P\)
+alone is at most \(s_A\).
+
+In~\eqref{eq:activation} retain all genuine rows and possible
+quartet owners of \(T,U\) even at nonpositive gain, and all other
+positive-gain rows meeting both \(T,U\). Write \(g_R\) for the gain
+after the cut deduction. The omitted crooked gains total at most
+\(p(m_T+m_U)\). Thus
+\begin{equation}\label{repeat:double}
+\begin{split}
+ p|\F| &\le D+\beta I+2p(n-5)+G,\\
+ G&=\sum_R g_R x_R-\sum_H d_H y_H
+ +p\sum_{A\in\{T,U\}}\left(\sum_P k_P z_{A,P}-s_A\right).
+\end{split}
+\end{equation}
+To enumerate gains through \(c\), use Lemma~\ref{lem:catalogue}
+or sum over subsets as in Section~\ref{twenties:prices}.
+A positive-gain crooked row avoiding \(c\) and hitting both triples
+has at most one intrinsic triple through each pair in
+\((T\setminus\{c\})\times(U\setminus\{c\})\) that it contains,
+since two would exhaust its value. Thus for each such pair the
+row is a union of APs through the pair with at most one extra
+site. Record the pair with that site if their hull is absent,
+counting each triple only once.
+
+Apply~\eqref{eq:dual} with these rules and those of
+Section~\ref{sec:charts}, requiring at least two owners for each
+of \(T,U\). We may forbid a further repeated triple \(W\) if it
+forms with \(T\) or \(U\) a pair excluded earlier up to reflection.
+In that case we treat quartets meeting in \(W\) as incompatible.
+
+\paragraph{Two refinements}\label{repeat:extra}
+At orders 20 through 23 we use two further bounds on \(s_A\) under
+the hypotheses of Section~\ref{repeat:two}, including minimum size
+at least four. For the chosen pair \(P\) let \(j\) count crooked rows
+missing \(A\) with no private sites. These are compatible crooked
+unions in \(\mathcal W\).
+\begin{enumerate}[label=(\roman*)]
+\item Let \(W\) be the union of all APs through \(P\) in rows missing
+\(A\), including \(P\). Then \(W\in\mathcal W\), and \(j\) is at most
+the number of classes represented inside \(W\). At most \(n-3-|W|\)
+sites are private, since none lies on a complete AP through \(P\)
+in these rows. If \(W=P\), each crooked row missing \(A\) needs two
+or more private sites. To bound \(m_A\), add the available site
+count to the class count (halve the site count, rounding down,
+if \(W=P\)) and maximize over \(W\).
+\item If a row \(R\) containing \(P\) is genuine or hits \(A\), no
+private site of a crooked row missing \(A\) lies in \(R\). If
+\(j>0\), a further site outside \(R\) is unavailable, since \(R\)
+cannot contain a distinct crooked union occurring as a row.
+If \(j=0\), the full allowance \(k_P\) contributes to the slack.
+Thus \(s_A\ge |R\setminus A|-2+[k_P>0]\), truncated at \(n-3\).
+\end{enumerate}
+More generally, to obtain
+\(\sum_P b_P z_{A,P}+\lambda x_R\le b+s_A\) it suffices to
+bound \(s_A\) below for each \(P\) by \(b_P-b\) unconditionally and
+by \(b_P+\lambda-b\) when \(R\) occurs.
+
+\begin{proof}[Proof of Proposition~\ref{repeat:bound}]
+As shown above, some pair of repeated triples meets in one
+site. Maximizing the integer bounds from \eqref{repeat:double}
+over all such unordered AP pairs up to reflection gives
+\[
+\begin{array}{@{}crrrrrr@{}}
+\toprule
+ n &15&16&17&18&19&20\\\midrule
+ \text{pairs}&281&337&440&515&649&748\\
+ j\text{ available in \eqref{repeat:cut}}&22&23&24&25&29&29\\
+ \text{upper bound}&109&124&141&158&176&191\\
+\bottomrule
+\end{array}
+\]
+The third row gives the guaranteed number of small omitters at
+\(c\). Through order \(19\) and at order \(20\) we use the same inequality,
+allowing both refinements of \(s_A\) at \(20\). The resulting bounds
+are \(B\) through order \(19\) and \(B-4\) at order \(20\).
+\end{proof}

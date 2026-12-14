@@ -1,0 +1,1036 @@
+Matched 299 files to SHA256SUMS
+Input inventory SHA256 07f46dbe6ca856b067e7af3345ffb81c2ca8b19b2e54d012b1e51e5f93126199
+Certificate streams 92 bytes 70770288
+Manuscript 54 files, 262 labels, 823 references, 8 bibliography items
+Declared proof order 28 blocks, 154 direct inputs, no cycles
+Checked the printed case table, the final bound statements and the seven large intervals
+Omitter thresholds and reserve transfers checked.
+Checked 443 file references, 42 documented commands and 13 stage interfaces
+Consistency checks passed.
+teen {'files': 45, 'compressed': 13465156, 'records': 5804, 'terms': 2491294}
+twenties {'files': 14, 'compressed': 28431060, 'records': 4882, 'terms': 4068801}
+five {'files': 26, 'compressed': 26231100, 'records': 648, 'terms': 2366187}
+large {'files': 7, 'compressed': 2642972, 'records': 323, 'terms': 357168}
+Compressed file inventory verified.
+Python 3.12.3 linux
+rustc 1.99.0 (b940084d7 2026-09-28)
+Plan four five large six three twenties pairs teen initial common bridge infinite star with at most 3 concurrent stages
+START five
+START large
+START four
+[five] Certificate rows20.xz
+[five] Tariffs 20 triples 1050 integer gains [425]
+[five] Certificate rows21.xz
+[five] Tariffs 21 triples 1230 integer gains [476]
+[five] Certificate rows22.xz
+[five] Tariffs 22 triples 1430 integer gains [519]
+[five] Certificate rows23.xz
+[five] Tariffs 23 triples 1650 integer gains [563]
+[five] Certificate rows24.xz
+[five] Tariffs 24 triples 1892 integer gains [1480]
+[five] Certificate rows25.xz
+[five] Tariffs 25 triples 2156 integer gains [1610]
+[five] Certificate rows26.xz
+[five] Tariffs 26 triples 2444 integer gains [1738, 1560]
+[five] Certificate rows27.xz
+[five] Tariffs 27 triples 2756 integer gains [1764]
+[five] Certificate rows28.xz
+[five] Tariffs 28 triples 3094 integer gains [1381]
+[five] Certificate rows29.xz
+[five] Tariffs 29 triples 3458 integer gains [1558]
+[five] Certificate rows30.xz
+[five] Tariffs 30 triples 3850 integer gains [1698]
+[five] Certificate rows31.xz
+[five] Tariffs 31 triples 4270 integer gains [1896]
+[five] Certificate rows32.xz
+[five] Tariffs 32 triples 4720 integer gains [1640]
+[five] Certificate rows33.xz
+[five] Tariffs 33 triples 5200 integer gains [1793]
+[five] Certificate rows34.xz
+[five] Tariffs 34 triples 5712 integer gains [1756]
+[five] Certificate rows35.xz
+[five] Tariffs 35 triples 6256 integer gains [2273]
+[five] Certificate rows36.xz
+[five] Tariffs 36 triples 6834 integer gains [2208]
+[five] Certificate rows37.xz
+[five] Tariffs 37 triples 7446 integer gains [2151]
+[five] Certificate rows38.xz
+[five] Tariffs 38 triples 8094 integer gains [2517]
+[five] Certificate rows49.xz
+[five] Tariffs 49 triples 17848 integer gains [5213]
+[five] Quintuple crossings 5379 signatures 1653
+[four] Intrinsic triples 199 finite cases, 28 global tables, 803378 search nodes
+[four] Short margins 525 378 240 30 258 75 50 20 19 6
+[four] Private-site terminal check 5795 7 2
+[four] Columns: n k cases graph_cases boxes calls max_initial_colors
+[five] Four triples 234 rows. Three or more at 280 cores
+[five] Quintuple triple patterns 54 ordered 171
+[five] Degree lists 12588931, bounds [62240, -33007, -252223, -327744, -216943, -151931, -229616], pooled 166833
+[five] Certificate prices28.xz
+[five] Quintuples 28 supports 61 bands [1, 0, 61, 6] rules 183851 margins [21, None, 1, 18]
+[five] Certificate prices29.xz
+[five] Quintuples 29 supports 65 bands [4, 0, 76, 7] rules 241615 margins [15, None, 6, 18]
+[five] Certificate prices30.xz
+[five] Quintuples 30 supports 70 bands [1, 0, 62, 15] rules 258112 margins [13, None, 1, 18]
+[five] Certificate prices31.xz
+[five] Quintuples 31 supports 75 bands [2, 0, 74, 39] rules 405081 margins [7, None, 1, 18]
+[five] Certificate prices32.xz
+[five] Quintuples 32 supports 80 bands [2, 0, 72, 47] rules 464472 margins [1, None, 1, 18]
+[four] Transversal 24 4 4 4 120 3551 243
+[five] Certificate prices33.xz
+[five] Quintuples 33 supports 85 bands [3, 2, 89, 56] rules 615966 margins [1, 1, 1, 1]
+[five] Fixed pair 4 5 shapes 26 labelled parts 16
+[five] Fixed pair 4 6 shapes 68 labelled parts 26
+[five] Fixed pair 5 5 shapes 18 labelled parts 14
+[five] Fixed pair 5 6 shapes 60 labelled parts 26
+[five] Fixed pair 6 6 shapes 42 labelled parts 24
+[four] Passed 24 4 3 3 87 12811 243
+[four] Passed 24 5 0 0 0 0 0
+[four] Transversal 25 4 5 5 154 6669 286
+[four] Passed 25 4 3 3 90 11293 286
+[four] Passed 25 5 0 0 0 0 0
+[large] Certificate lower.xz
+[large] Passed 80 102 {'combinations': 65379, ('centers', 0): 7576, ('implications', 3): 22044, ('implications', 2): 118, 'pivots': 120, 'ranges': 23}
+[four] Transversal 26 4 5 5 149 3573 300
+[five] Distinguished 34 352 3197
+[four] Passed 26 4 3 3 87 15500 308
+[four] Passed 26 5 0 0 0 0 0
+[four] Transversal 27 4 5 5 146 4125 332
+[five] Distinguished 35 377 2192
+[four] Passed 27 4 3 3 83 13570 345
+[four] Passed 27 5 2 2 39 665 0
+[four] Pair 27 5 5 5 90 1879 0
+[five] Distinguished 36 363 1314
+[four] Passed 28 4 11 11 269 3251 381
+[four] Passed 28 5 11 10 237 3501 0
+[four] Passed 28 6 0 0 0 0 0
+[four] Passed 29 4 11 11 272 4087 409
+[large] Certificate inner.xz
+[large] Passed 103 151 {'combinations': 158235, ('centers', 0): 22250, ('implications', 3): 53720, ('implications', 2): 694, 'pivots': 175, 'ranges': 49}
+[four] Passed 29 5 11 10 250 3008 0
+[four] Passed 29 6 0 0 0 0 0
+[five] Distinguished 37 489 1656
+[five] Supplementary weights 6 cutoff 15 roots 24606
+[five] Retained 38 115 114
+[four] Passed 30 4 11 11 234 2549 0
+[four] Passed 30 5 11 10 208 1244 0
+[four] Passed 30 6 0 0 0 0 0
+[five] Distinguished 38 450 873
+[four] Passed 31 4 19 16 358 3540 0
+[four] Passed 31 5 19 11 261 2687 0
+[four] Passed 31 6 0 0 0 0 0
+[five] Retained 39 196 991
+[large] Certificate nearby.xz
+[large] Passed 152 200 {'combinations': 220522, ('centers', 0): 34278, ('implications', 3): 71040, ('implications', 2): 1093, 'pivots': 175, 'ranges': 74}
+[four] Passed 32 4 19 16 318 2483 0
+[four] Passed 32 5 19 11 227 1267 0
+[four] Passed 32 6 0 0 0 0 0
+[five] Distinguished 39 452 647
+[four] Passed 33 4 19 16 355 2859 0
+[five] Retained 40 134 534
+[four] Passed 33 5 19 11 249 1424 0
+[four] Passed 33 6 0 0 0 0 0
+[five] Distinguished 40 446 481
+[four] Passed 34 4 19 16 443 2446 0
+[large] Certificate middle.xz
+[large] Passed 201 249 {'combinations': 265759, ('centers', 0): 44640, ('implications', 3): 77970, ('implications', 2): 3736, 'pivots': 175, 'ranges': 99}
+[four] Passed 34 5 19 11 296 690 0
+[four] Passed 34 6 0 0 0 0 0
+[five] Retained 41 290 718
+[four] Passed 35 4 19 16 563 2509 0
+[four] Passed 35 5 19 11 382 534 0
+[four] Passed 35 6 0 0 0 0 0
+[five] Distinguished 41 522 523
+[five] Retained 42 201 368
+[four] Passed 36 4 19 16 514 2096 0
+[four] Passed 36 5 19 11 316 264 0
+[four] Passed 36 6 0 0 0 0 0
+[five] Distinguished 42 408 342
+[four] Passed 37 4 19 14 1309 2309 0
+[five] Retained 43 271 425
+[five] Distinguished 43 541 389
+[five] Retained 44 181 176
+[five] Distinguished 44 306 182
+[four] Passed 37 5 28 17 677 5489 0
+[four] Passed 37 6 0 0 0 0 0
+[large] Certificate center.xz
+[large] Passed 250 349 {'combinations': 321330, ('centers', 0): 52037, ('implications', 3): 77970, ('implications', 2): 9248, 'pivots': 175, 'ranges': 149, ('centers', 1): 10667}
+[five] Retained 45 234 258
+[five] Distinguished 45 365 149
+[four] Passed 38 4 19 13 975 1904 0
+[five] Retained 46 231 208
+[five] Distinguished 46 295 73
+[four] Passed 38 5 28 16 586 2368 0
+[large] Certificate west.xz
+[large] Passed 350 479 {'combinations': 340454, ('centers', 0): 54244, ('implications', 3): 77970, ('implications', 2): 9248, 'pivots': 175, 'ranges': 214, ('centers', 1): 11511}
+[four] Passed 38 6 16 6 216 2296 0
+[five] Retained 47 191 149
+[five] Distinguished 47 246 66
+[five] Retained 48 49 47
+[five] Distinguished 48 37 22
+[large] Certificate east.xz
+[large] Passed 480 999 {'combinations': 357168, ('centers', 0): 54244, ('implications', 3): 77970, ('implications', 2): 9248, 'pivots': 175, 'ranges': 323, ('centers', 1): 11654}
+[large] Large finite range {'combinations': 357168, ('centers', 0): 54244, ('implications', 3): 77970, ('implications', 2): 9248, 'pivots': 175, 'ranges': 323, ('centers', 1): 11654}
+[large] PASS large
+PASS large 3667.1 seconds 7 certificate files
+START six
+[six] n=200 k=6 charges below 6: 135302
+[six] n=200 k=7 charges below 8: 189452
+[four] Passed 39 4 19 14 934 1926 0
+[six] n=200 k=8 charges below 10: 239831
+[six] n=240 k=9 charges below 12: 419360
+[six] n=200 k=7 charges below 8: 187842
+[six] Pair through size six, exception costs [88, 88, 60, 30, 14, 12] margins [27, 135, 228, 304, 384, 424, 424, 424, 424, 380, 313, 221, 104]
+[six] Short prefix 50 65 8 4 debit 915 least 1532
+[six] Short prefix 66 79 9 4 debit 1129 least 8235
+[six] Short prefix 66 72 8 8 debit 1860 least 950
+[six] Six arithmetic complete basic
+[six] Supplementary weights 6 cutoff 15 roots 24606
+[six] General bounds 39 area calls 0
+[six] General bounds 40 area calls 0
+[six] General bounds 41 area calls 0
+[six] General bounds 42 area calls 0
+[six] General bounds 43 area calls 0
+[six] General bounds 44 area calls 0
+[six] General bounds 45 area calls 0
+[six] General bounds 46 area calls 0
+[six] General bounds 47 area calls 0
+[six] General bounds 48 area calls 0
+[six] General bounds 49 area calls 1
+[six] Supplementary weights 7 cutoff 22 roots 42994
+[six] General bounds 50 area calls 0
+[five] Retained 49 265 142
+[six] General bounds 51 area calls 4
+[six] General bounds 52 area calls 7
+[four] Passed 39 5 28 17 548 1613 0
+[six] General bounds 53 area calls 20
+[six] General bounds 54 area calls 4
+[six] General bounds 55 area calls 8
+[four] Passed 39 6 16 6 203 1367 0
+[five] Distinguished 49 250 66
+[five] Seven 50 extension bins 16
+[six] General bounds 56 area calls 6
+[six] General bounds 57 area calls 22
+[six] General bounds 58 area calls 7
+[six] General bounds 59 area calls 4
+[six] General bounds 60 area calls 1
+[five] Retained 50 132 115
+[six] General bounds 61 area calls 29
+[five] Distinguished 50 63 33
+[five] Seven 51 extension bins 29
+[four] Passed 40 4 19 13 738 1530 0
+[six] General bounds 62 area calls 6
+[six] General bounds 63 area calls 1
+[six] General bounds 64 area calls 1
+[six] General bounds 65 area calls 1
+[four] Passed 40 5 28 16 490 819 0
+[six] General bounds 66 area calls 1
+[four] Passed 40 6 16 6 141 644 0
+[six] General bounds 67 area calls 1
+[six] General bounds 68 area calls 0
+[five] Retained 51 109 107
+[six] General bounds 69 area calls 0
+[six] General bounds 70 area calls 0
+[six] General bounds 71 area calls 0
+[five] Distinguished 51 37 26
+[five] Seven 52 extension bins 23
+[six] General bounds 72 area calls 0
+[six] General bounds 73 area calls 0
+[five] Retained 52 55 28
+[six] General bounds 74 area calls 0
+[five] Distinguished 52 14 18
+[five] Seven 53 extension bins 22
+[six] General bounds 75 area calls 0
+[six] General bounds 76 area calls 0
+[four] Passed 41 4 19 14 808 1767 0
+[six] General bounds 77 area calls 0
+[five] Retained 53 90 51
+[six] General bounds 78 area calls 0
+[four] Passed 41 5 28 18 519 873 0
+[five] Distinguished 53 27 21
+[five] Seven 54 extension bins 18
+[six] General bounds 79 area calls 1
+[six] Six arithmetic complete broad
+[six] Sevens 50 area bounds 1
+[four] Passed 41 6 16 6 216 750 0
+[five] Retained 54 16 13
+[six] Sevens 51 area bounds 4
+[five] Distinguished 54 0 0
+[five] Seven 55 extension bins 21
+[six] Sevens 52 area bounds 6
+[six] Sevens 53 area bounds 4
+[six] Sevens 54 area bounds 1
+[six] Sevens 55 area bounds 3
+[five] Retained 55 34 19
+[six] Sevens 56 area bounds 4
+[five] Distinguished 55 4 10
+[five] Seven 56 extension bins 21
+[five] Retained 56 6 12
+[six] Sevens 57 area bounds 32
+[five] Distinguished 56 0 0
+[five] Seven 57 extension bins 27
+[six] Sevens 58 area bounds 6
+[four] Passed 42 4 19 13 494 1166 0
+[six] Sevens 59 area bounds 2
+[six] Sevens 60 area bounds 0
+[five] Retained 57 26 13
+[five] Distinguished 57 0 0
+[five] Seven 58 extension bins 22
+[four] Passed 42 5 28 13 328 389 0
+[five] Retained 58 5 12
+[four] Passed 42 6 16 6 130 404 0
+[five] Distinguished 58 0 0
+[five] Seven 59 extension bins 22
+[five] Retained 59 0 0
+[six] Sevens 61 area bounds 31
+[five] Distinguished 59 0 0
+[five] Seven 60 extension bins 22
+[five] Retained 60 0 0
+[six] Sevens 62 area bounds 4
+[five] Distinguished 60 0 0
+[five] Seven 61 extension bins 26
+[six] Sevens 63 area bounds 1
+[six] Sevens 64 area bounds 1
+[five] Retained 61 4 12
+[six] Sevens 65 area bounds 1
+[five] Distinguished 61 0 0
+[five] Seven 62 extension bins 25
+[six] Sevens 66 area bounds 1
+[five] Retained 62 0 0
+[five] Distinguished 62 0 0
+[five] Seven 63 extension bins 24
+[six] Sevens 67 area bounds 1
+[five] Retained 63 0 0
+[six] Sevens 68 area bounds 0
+[five] Distinguished 63 0 0
+[five] Seven 64 extension bins 25
+[five] Retained 64 0 0
+[six] Sevens 69 area bounds 0
+[six] Sevens 70 area bounds 0
+[five] Distinguished 64 0 0
+[five] Seven 65 extension bins 24
+[five] Retained 65 0 0
+[six] Sevens 71 area bounds 1
+[six] Sevens 72 area bounds 0
+[five] Distinguished 65 0 0
+[five] Seven 66 extension bins 26
+[five] Retained 66 0 0
+[five] Distinguished 66 0 0
+[six] Sevens 73 area bounds 1
+[five] Seven 67 extension bins 26
+[four] Passed 43 4 19 14 655 1496 0
+[six] Sevens 74 area bounds 0
+[five] Retained 67 0 0
+[six] Sevens 75 area bounds 0
+[six] Sevens 76 area bounds 0
+[six] Sevens 77 area bounds 0
+[five] Distinguished 67 0 0
+[six] Sevens 78 area bounds 0
+[five] Seven 68 extension bins 25
+[six] Sevens 79 area bounds 0
+[six] Six arithmetic complete seven
+[five] Retained 68 0 0
+[five] Distinguished 68 0 0
+[five] Seven 69 extension bins 25
+[five] Retained 69 0 0
+[five] Distinguished 69 0 0
+[five] Seven 70 extension bins 26
+[five] Retained 70 0 0
+[five] Distinguished 70 0 0
+[five] Seven 71 extension bins 27
+[four] Passed 43 5 28 18 495 638 0
+[five] Retained 71 0 0
+[five] Distinguished 71 0 0
+[five] Seven 72 extension bins 28
+[five] Retained 72 0 0
+[four] Passed 43 6 16 7 160 484 0
+[five] Distinguished 72 0 0
+[five] Seven 73 extension bins 29
+[five] Retained 73 0 0
+[five] Distinguished 73 0 0
+[five] Seven 74 extension bins 29
+[six] Six-site intersections 39 chart bounds 713
+[five] Retained 74 0 0
+[five] Distinguished 74 0 0
+[five] Seven 75 extension bins 29
+[five] Retained 75 0 0
+[five] Distinguished 75 0 0
+[five] Seven 76 extension bins 29
+[five] Retained 76 0 0
+[five] Distinguished 76 0 0
+[five] Seven 77 extension bins 31
+[five] Retained 77 0 0
+[five] Distinguished 77 0 0
+[five] Seven 78 extension bins 31
+[six] Six-site intersections 40 chart bounds 423
+[five] Retained 78 0 0
+[five] Distinguished 78 0 0
+[five] Seven 79 extension bins 32
+[five] Retained 79 0 0
+[five] Distinguished 79 0 0
+[five] PASS minimum five
+PASS five 4980.7 seconds 26 certificate files
+START three
+[four] Passed 44 4 19 9 348 1024 0
+[three] empty 28, trials [7081901, 503085, 5669], pivots [476286, 115345, 116], elapsed 5.078
+[three] empty 29, trials [7710216, 526247, 5563], pivots [402129, 99051, 78], elapsed 5.281
+[three] empty 30, trials [7712747, 513399, 4946], pivots [315107, 81368, 50], elapsed 4.939
+[three] empty 31, trials [9221486, 590020, 5536], pivots [288951, 74829, 40], elapsed 5.339
+[three] empty 32, trials [9223863, 574138, 4932], pivots [223752, 61165, 22], elapsed 5.031
+[three] empty 33, trials [9539222, 575723, 4659], pivots [176935, 51014, 12], elapsed 4.645
+[three] empty 34, trials [10158898, 596413, 4597], pivots [137880, 41584, 6], elapsed 4.481
+[three] empty 35, trials [10313471, 587689, 4231], pivots [113203, 35899, 0], elapsed 4.270
+[three] empty 36, trials [11079965, 616108, 4238], pivots [83007, 27966, 0], elapsed 3.895
+[three] empty 37, trials [11398098, 616120, 3976], pivots [70503, 23935, 0], elapsed 3.732
+[three] empty 38, trials [12149589, 640664, 3895], pivots [49392, 17990, 0], elapsed 3.418
+[three] empty 39, trials [12255283, 631994, 3832], pivots [39075, 14901, 0], elapsed 3.060
+[four] Passed 44 5 28 14 308 447 0
+[three] empty 40, trials [12289717, 621264, 3539], pivots [27865, 11003, 0], elapsed 2.792
+[three] empty 41, trials [11799450, 584068, 3313], pivots [22677, 9097, 0], elapsed 2.572
+[three] empty 42, trials [11005713, 532524, 2671], pivots [15097, 6224, 0], elapsed 2.117
+[three] empty 43, trials [12120063, 574340, 2894], pivots [13177, 5307, 0], elapsed 2.121
+[three] empty 44, trials [11175383, 516680, 2320], pivots [8709, 3470, 0], elapsed 1.700
+[three] empty 45, trials [10920437, 497827, 2235], pivots [6668, 2714, 0], elapsed 1.525
+[three] empty 46, trials [11315796, 506105, 2274], pivots [4843, 1838, 0], elapsed 1.336
+[three] empty 47, trials [11216188, 492857, 2166], pivots [3886, 1438, 0], elapsed 1.149
+[three] empty 48, trials [9115893, 389825, 1447], pivots [2409, 830, 0], elapsed 0.894
+[four] Passed 44 6 16 6 54 234 0
+[three] empty 49, trials [9419736, 400120, 1538], pivots [2146, 642, 0], elapsed 0.871
+[three] empty 50, trials [8510744, 354438, 1304], pivots [1355, 389, 0], elapsed 0.711
+[three] empty 51, trials [8637820, 352851, 1282], pivots [1122, 286, 0], elapsed 0.743
+[three] empty 52, trials [7565747, 307400, 1082], pivots [726, 186, 0], elapsed 0.605
+[three] empty 53, trials [7251901, 288648, 989], pivots [557, 137, 0], elapsed 0.567
+[three] empty 54, trials [6141230, 240214, 761], pivots [305, 94, 0], elapsed 0.506
+[three] empty 55, trials [5447965, 209877, 647], pivots [261, 85, 0], elapsed 0.471
+[three] empty 56, trials [4345048, 165681, 459], pivots [105, 48, 0], elapsed 0.435
+[three] empty 57, trials [4135087, 157173, 448], pivots [85, 41, 0], elapsed 0.446
+[three] empty 58, trials [3640214, 137763, 400], pivots [26, 21, 0], elapsed 0.449
+[three] empty 59, trials [3449562, 130000, 391], pivots [15, 16, 0], elapsed 0.491
+[three] empty 60, trials [2067380, 73824, 182], pivots [0, 4, 0], elapsed 0.497
+[three] empty 61, trials [1992853, 72485, 233], pivots [4, 10, 0], elapsed 0.528
+[three] empty 62, trials [1366017, 50105, 133], pivots [0, 0, 0], elapsed 0.500
+[three] empty 63, trials [917318, 32815, 83], pivots [0, 1, 0], elapsed 0.550
+[three] empty 64, trials [707567, 25188, 48], pivots [0, 0, 0], elapsed 0.626
+[three] empty 65, trials [529183, 18326, 42], pivots [0, 0, 0], elapsed 0.627
+[three] empty 66, trials [202548, 5971, 12], pivots [0, 0, 0], elapsed 0.618
+[three] empty 67, trials [244061, 8577, 18], pivots [0, 0, 0], elapsed 0.740
+[three] empty 68, trials [77461, 2440, 0], pivots [0, 0, 0], elapsed 0.809
+[three] empty 69, trials [31338, 695, 0], pivots [0, 0, 0], elapsed 0.816
+[three] empty 70, trials [11755, 246, 0], pivots [0, 0, 0], elapsed 0.856
+[three] empty 71, trials [5808, 161, 0], pivots [0, 0, 0], elapsed 0.888
+[three] empty 72, trials [708, 25, 0], pivots [0, 0, 0], elapsed 1.064
+[three] empty 73, trials [1404, 61, 0], pivots [0, 0, 0], elapsed 1.042
+[six] Six-site intersections 41 chart bounds 670
+[three] Order 13 extent tests 447 0 mixed ranks 16 phased 16 calls 161 requiring x 12
+[three] Order 14 extent tests 565 0 mixed ranks 13 phased 4 calls 62 requiring x 3
+[three] Order 15 extent tests 718 0 mixed ranks 12 phased 5 calls 70 requiring x 3
+[three] Order 16 extent tests 880 0 mixed ranks 14 phased 3 calls 42 requiring x 1
+[three] Order 17 extent tests 1068 0 mixed ranks 12 phased 0 calls 12 requiring x 0
+[three] Order 18 extent tests 1245 0 mixed ranks 2 phased 0 calls 2 requiring x 0
+[three] Order 19 extent tests 1535 0 mixed ranks 4 phased 0 calls 4 requiring x 0
+[three] Order 20 extent tests 1763 1314 mixed ranks 67 phased 11 calls 133 requiring x 0
+[three] Order 21 extent tests 2040 1515 mixed ranks 65 phased 4 calls 89 requiring x 0
+[three] Order 22 extent tests 2366 1688 mixed ranks 56 phased 3 calls 74 requiring x 0
+[three] Order 23 extent tests 2719 1967 mixed ranks 42 phased 0 calls 42 requiring x 0
+[three] Order 24 extent tests 3036 2729 mixed ranks 14 phased 0 calls 14 requiring x 0
+[six] Six-site intersections 42 chart bounds 378
+[four] Passed 45 4 19 9 332 1107 0
+[three] Order 25 extent tests 3456 3090 mixed ranks 27 phased 4 calls 51 requiring x 0
+[three] Order 26 extent tests 3876 3300 mixed ranks 9 phased 0 calls 9 requiring x 0
+[three] Order 27 extent tests 4335 3693 mixed ranks 3 phased 0 calls 3 requiring x 0
+[three] Common pair 20 passed
+[three] Common pair 21 passed
+[three] Common pair 22 passed
+[four] Passed 45 5 28 14 281 509 0
+[four] Passed 45 6 16 6 96 207 0
+[six] Six-site intersections 43 chart bounds 367
+[three] Common pair 23 passed
+[three] Common pair 24 passed
+[six] Six-site intersections 44 chart bounds 230
+[four] Passed 46 4 19 9 318 963 0
+[three] Common pair 25 passed
+[four] Passed 46 5 28 14 305 487 0
+[six] Six-site intersections 45 chart bounds 342
+[six] Six arithmetic complete early
+[four] Passed 46 6 16 5 60 175 0
+[three] Common pair 26 passed
+[three] Common pair 27 passed
+[three] One common site, 240..999: 87 groups
+[six] Six-site intersections 46 chart bounds 279
+[three] Through 29, 7279 detailed extent tests
+[four] Passed 47 4 19 9 271 1067 0
+[six] Six-site intersections 47 chart bounds 157
+[three] Through 51, 117759 detailed extent tests
+[six] Six-site intersections 48 chart bounds 35
+[four] Passed 47 5 28 12 296 574 0
+[four] Passed 47 6 16 4 22 86 0
+[three] Through 96, 261468 detailed extent tests
+[three] Through 239, 314292 detailed extent tests
+[four] Passed 48 4 19 5 82 309 0
+[three] Triple counts 106 121 16 groups, 14595 intervals
+[three] Triple counts 122 151 15 groups, 17073 intervals
+[six] Six-site intersections 49 chart bounds 150
+[four] Passed 48 5 28 6 160 274 0
+[four] Passed 48 6 16 0 0 0 0
+[three] Triple counts 152 249 33 groups, 54820 intervals
+[three] Triple counts 250 299 10 groups, 16191 intervals
+[three] Triple counts 300 349 8 groups, 11458 intervals
+[three] Triple counts 350 450 12 groups, 16204 intervals
+[three] Triple counts 451 575 13 groups, 15242 intervals
+[three] Triple counts 576 699 9 groups, 26796 intervals
+[three] Triple counts 700 849 8 groups, 38973 intervals
+[three] Triple counts 850 999 7 groups, 47013 intervals
+[three] Short prefix 28 31 444 450
+[three] Short prefix 32 34 480 485
+[three] Short prefix 35 35 531 537
+[three] Short prefix 36 36 544 549
+[three] Short prefix 37 37 557 0
+[six] Six-site intersections 50 chart bounds 162
+[four] Passed 49 4 19 9 368 1029 0
+[six] Six-site intersections 51 chart bounds 160
+[four] Passed 49 5 28 11 360 532 0
+[four] Passed 49 6 16 5 42 70 0
+[six] Six-site intersections 52 chart bounds 82
+[four] Passed 50 4 19 4 122 223 0
+[four] Passed 50 5 28 7 192 260 0
+[four] Passed 50 6 16 0 0 0 0
+[four] Passed 51 4 19 6 148 217 0
+[six] Six-site intersections 53 chart bounds 112
+[four] Passed 51 5 28 6 180 225 0
+[six] Six-site intersections 54 chart bounds 25
+[four] Passed 51 6 16 0 0 0 0
+[four] Passed 52 4 19 4 71 77 0
+[six] Six-site intersections 55 chart bounds 30
+[four] Passed 52 5 28 6 116 180 0
+[six] Six-site intersections 56 chart bounds 14
+[four] Passed 52 6 16 3 16 65 0
+[four] Passed 53 4 19 4 90 80 0
+[six] Six-site intersections 57 chart bounds 23
+[four] Passed 53 5 28 5 112 109 0
+[six] Six-site intersections 58 chart bounds 15
+[four] Passed 53 6 16 3 19 82 0
+[four] Passed 54 4 19 2 6 29 0
+[four] Passed 54 5 28 0 0 0 0
+[six] Six-site intersections 59 chart bounds 14
+[six] Six-site intersections 60 chart bounds 0
+[four] Passed 54 6 16 1 3 9 0
+[four] Passed 55 4 19 3 37 51 0
+[six] Six-site intersections 61 chart bounds 15
+[six] Six arithmetic complete late
+[six] Six check passed basic
+[six] Six check passed broad
+[six] Six check passed seven
+[six] Six check passed early
+[six] Six check passed late
+PASS six 2874.8 seconds 0 certificate files
+START twenties
+[twenties] ordered templates 27 distinct relabelled patterns 590
+[twenties] partial states [0, 7, 54, 308, 1431, 5314, 15147, 29382, 34522, 20029, 4157, 0] total 110351
+[twenties] quartet degrees 1275 least margin 912
+[twenties] small complements of a pair 21 maximum excess 5
+[twenties] two labels, largest omitted gain 238
+[twenties] Certificate price20-0.xz
+[twenties] price 20 blocks 13 maximum 15667/96
+[four] Passed 55 5 28 5 50 65 0
+[twenties] Certificate double20-0.xz
+[twenties] two repetitions 20 748 price counts {6: 730, 2: 7, 8: 11} maximum 191
+[twenties] verified 20 elapsed seconds 10.1
+[twenties] Certificate price21-0.xz
+[twenties] price 21 blocks 11 maximum 88799/480
+[four] Passed 55 6 16 2 5 23 0
+[four] Passed 56 4 19 1 1 0 0
+[twenties] Certificate double21-0.xz
+[twenties] two repetitions 21 917 price counts {6: 837, 8: 80} maximum 212
+[four] Passed 56 5 28 0 0 0 0
+[twenties] Certificate supports21-0.xz
+[twenties] support prices 21 27537 intervals {2: 110, 3: 55} minima {2: 519, 3: 370}
+[twenties] verified 21 elapsed seconds 27.3
+[twenties] Certificate price22-0.xz
+[twenties] price 22 blocks 11 maximum 50399/240
+[four] Passed 56 6 16 0 0 0 0
+[four] Passed 57 4 19 3 28 48 0
+[twenties] Certificate double22-0.xz
+[twenties] two repetitions 22 1040 price counts {6: 948, 8: 92} maximum 233
+[twenties] Certificate supports22-0.xz
+[twenties] support prices 22 35051 intervals {2: 121, 3: 61} minima {2: 528, 3: 455}
+[twenties] verified 22 elapsed seconds 51.8
+[four] Passed 57 5 28 0 0 0 0
+[four] Passed 57 6 16 1 1 6 0
+[four] Passed 58 4 19 1 5 2 0
+[four] Passed 58 5 28 0 0 0 0
+[four] Passed 58 6 16 0 0 0 0
+[four] Passed 59 4 19 0 0 0 0
+[twenties] Certificate double23-0.xz
+[twenties] two repetitions 23 1248 price counts {8: 240, 6: 681, 2: 329} maximum 255
+[four] Passed 59 5 28 0 0 0 0
+[four] Passed 59 6 16 0 0 0 0
+[four] Passed 60 4 19 0 0 0 0
+[twenties] Certificate supports23-0.xz
+[twenties] support prices 23 44117 intervals {2: 132, 5: 12, 1: 61, 3: 156} minima {1: 240, 2: 537, 3: 562, 5: 181}
+[twenties] verified 23 elapsed seconds 100.9
+[four] Passed 60 5 28 0 0 0 0
+[twenties] Certificate supports24-0.xz
+[twenties] support prices 24 54965 intervals {1: 39} minima {1: 166}
+[twenties] verified 24 elapsed seconds 101.8
+[twenties] Certificate supports25-0.xz
+[twenties] support prices 25 67881 intervals {1: 37} minima {1: 12}
+[twenties] verified 25 elapsed seconds 103.0
+[four] Passed 60 6 16 0 0 0 0
+[twenties] Certificate supports26-0.xz
+[twenties] support prices 26 83109 intervals {1: 52} minima {1: 17}
+[twenties] verified 26 elapsed seconds 105.1
+[twenties] Certificate supports27-0.xz
+[twenties] support prices 27 100951 intervals {1: 56} minima {1: 30}
+[twenties] verified 27 elapsed seconds 107.6
+[four] Passed 61 4 21 1 5 3 0
+[twenties] Pair extensions 25 TN 4 712 0 0
+[three] Positions 28 34 2319582 837767 756462 3654 2
+[four] Passed 61 5 31 0 0 0 0
+[twenties] fixed 25 TF 12 0 226
+[four] Passed 61 6 18 0 0 0 0
+[twenties] fixed 25 TF 12 4 3
+[four] Passed 62 4 21 0 0 0 0
+[twenties] fixed 25 TF 11 0 86
+[four] Passed 62 5 31 0 0 0 0
+[four] Passed 62 6 18 0 0 0 0
+[twenties] fixed 25 TF 10 0 90
+[four] Passed 63 4 21 0 0 0 0
+[four] Passed 63 5 31 0 0 0 0
+[four] Passed 63 6 18 0 0 0 0
+[twenties] Pair extensions 25 TF 4 8630 405 15
+[twenties] Pair extensions 26 TN 4 388 0 0
+[four] Passed 64 4 21 0 0 0 0
+[four] Passed 64 5 31 0 0 0 0
+[four] Passed 64 6 18 0 0 0 0
+[four] Passed 65 4 21 0 0 0 0
+[four] Passed 65 5 31 0 0 0 0
+[four] Passed 65 6 18 0 0 0 0
+[twenties] Pair extensions 26 TF 4 5052 0 0
+[twenties] Pair extensions 27 TN 4 389 0 0
+[four] Passed 66 4 21 0 0 0 0
+[four] Passed 66 5 31 0 0 0 0
+[four] Passed 66 6 18 0 0 0 0
+[four] Passed 67 4 21 0 0 0 0
+[four] Passed 67 5 31 0 0 0 0
+[twenties] Pair extensions 27 TF 4 4717 0 0
+[four] Passed 67 6 18 0 0 0 0
+[twenties] Pair extensions 27 DN 1 438 0 0
+[four] Passed 68 4 21 0 0 0 0
+[twenties] fixed 27 DF 12 0 10
+[twenties] Pair extensions 27 DF 1 858 10 2
+[twenties] total elapsed seconds 230.3
+[twenties] twenties passed
+PASS twenties 230.6 seconds 14 certificate files
+START pairs
+[pairs] n=13 min=3 placements=462 baseline=82 with_avoider=81 target=82 failures=0
+[pairs] n=14 min=3 placements=546 baseline=95 with_avoider=94 target=95 failures=0
+[pairs] n=15 min=3 placements=728 baseline=109 with_avoider=109 target=109 failures=0
+[pairs] n=16 min=3 placements=840 baseline=124 with_avoider=124 target=124 failures=0
+[pairs] n=17 min=3 placements=1080 baseline=141 with_avoider=141 target=141 failures=0
+[pairs] n=18 min=3 placements=1224 baseline=158 with_avoider=158 target=158 failures=0
+[four] Passed 68 5 31 0 0 0 0
+[pairs] n=19 min=3 placements=1530 baseline=176 with_avoider=176 target=176 failures=0
+[pairs] n=20 min=3 placements=1710 baseline=195 with_avoider=195 target=195 failures=0
+[pairs] n=21 min=3 placements=2090 baseline=216 with_avoider=216 target=216 failures=0
+[four] Passed 68 6 18 0 0 0 0
+[pairs] n=22 min=3 placements=2310 baseline=237 with_avoider=237 target=237 failures=0
+[pairs] n=23 min=3 placements=2772 baseline=259 with_avoider=259 target=259 failures=0
+[pairs] n=24 min=3 placements=3036 baseline=282 with_avoider=282 target=282 failures=0
+[pairs] n=25 min=3 placements=3588 baseline=307 with_avoider=307 target=307 failures=0
+[four] Passed 69 4 21 0 0 0 0
+[pairs] n=26 min=3 placements=3900 baseline=332 with_avoider=332 target=332 failures=0
+[four] Passed 69 5 31 0 0 0 0
+[pairs] n=27 min=3 placements=4550 baseline=358 with_avoider=358 target=358 failures=0
+[pairs] n=13 exclusive=[77220, 4290] multiple=[8580, 286] failed=0
+[four] Passed 69 6 18 0 0 0 0
+[pairs] n=14 exclusive=[120120, 6006] multiple=[12012, 364] failed=0
+[pairs] n=15 exclusive=[180180, 8190] multiple=[16380, 455] failed=0
+[pairs] n=16 exclusive=[262080, 10920] multiple=[21840, 560] failed=0
+[pairs] n=17 exclusive=[371280, 14280] multiple=[28560, 680] failed=0
+[pairs] n=18 exclusive=[514080, 18360] multiple=[36720, 816] failed=0
+[pairs] n=19 exclusive=[697680, 23256] multiple=[46512, 969] failed=0
+[pairs] n=20 exclusive=[930240, 29070] multiple=[58140, 1140] failed=0
+[pairs] n=21 exclusive=[1220940, 35910] multiple=[71820, 1330] failed=0
+[pairs] n=22 exclusive=[1580040, 43890] multiple=[87780, 1540] failed=0
+[pairs] n=23 exclusive=[2018940, 53130] multiple=[106260, 1771] failed=0
+[pairs] n=24 exclusive=[2550240, 63756] multiple=[127512, 2024] failed=0
+[four] Passed 70 4 21 0 0 0 0
+[pairs] n=25 exclusive=[3187800, 75900] multiple=[151800, 2300] failed=0
+[pairs] n=26 exclusive=[3946800, 89700] multiple=[179400, 2600] failed=0
+[pairs] n=27 exclusive=[4843800, 105300] multiple=[210600, 2925] failed=0
+[four] Passed 70 5 31 0 0 0 0
+[three] Supplementary weights 6 cutoff 15 roots 24606
+[four] Passed 70 6 18 0 0 0 0
+[pairs] Both endpoints 13 tests 70 largest 79
+[pairs] Both endpoints 14 tests 40 largest 94
+[pairs] Both endpoints 15 tests 40 largest 107
+[pairs] Both endpoints 16 tests 42 largest 118
+[pairs] Both endpoints 17 tests 45 largest 134
+[pairs] Both endpoints 18 tests 30 largest 144
+[pairs] Both endpoints 19 tests 48 largest 163
+[pairs] Both endpoints 20 tests 14 largest 167
+[pairs] Both endpoints 21 tests 26 largest 196
+[pairs] Both endpoints 22 tests 14 largest 206
+[pairs] Both endpoints 23 tests 18 largest 230
+[pairs] Both endpoints 24 tests 6 largest 245
+[four] Passed 71 4 23 0 0 0 0
+[pairs] Both endpoints 25 tests 12 largest 275
+[pairs] Both endpoints 26 tests 9 largest 297
+[pairs] Both endpoints 27 tests 2 largest 314
+[pairs] PASS early pairs
+[pairs] Normalized boxes 10000 peak 38150517747183018042004810193377302899957261621/76832614714378523984020461046077182407680000000 at (12, 33)
+[pairs] Excess and order. Empty (-1, 61) two minima at least nine (-79, 81)
+[pairs] PASS long pairs
+[pairs] 28 -4 [122, 1982500, 16200]
+[pairs] 29 -4 [108, 1971216, 10819]
+[pairs] 30 -11 [96, 1959552, 668]
+[pairs] 31 -8 [95, 2159920, 2106]
+[pairs] 32 -14 [56, 1412880, 63]
+[pairs] 33 -11 [41, 1143900, 130]
+[pairs] 34 -19 [39, 1199328, 0]
+[pairs] 35 -20 [36, 1216512, 0]
+[pairs] 36 -32 [1, 37026, 0]
+[pairs] 37 -22 [20, 809200, 0]
+[pairs] 38 -34 [2, 88200, 0]
+[pairs] 39 -35 [1, 47952, 0]
+[pairs] 40 -42 [0, 0, 0]
+[pairs] 41 -40 [0, 0, 0]
+[pairs] 42 -51 [0, 0, 0]
+[pairs] 43 -52 [0, 0, 0]
+[pairs] 44 -60 [0, 0, 0]
+[pairs] 45 -62 [0, 0, 0]
+[pairs] 46 -68 [0, 0, 0]
+[pairs] 47 -72 [0, 0, 0]
+[pairs] 48 -88 [0, 0, 0]
+[pairs] 49 -71 [0, 0, 0]
+[pairs] 50 -87 [0, 0, 0]
+[pairs] 51 -95 [0, 0, 0]
+[pairs] 52 -105 [0, 0, 0]
+[pairs] 53 -106 [0, 0, 0]
+[pairs] 54 -122 [0, 0, 0]
+[pairs] 55 -121 [0, 0, 0]
+[pairs] 56 -133 [0, 0, 0]
+[pairs] 57 -128 [0, 0, 0]
+[pairs] PASS
+[pairs] 28 -4 [122, 1982500, 16200] (4032)
+[pairs] 29 -4 [108, 1971216, 10819] (4466)
+[pairs] 30 -11 [96, 1959552, 668] (4930)
+[pairs] 31 -8 [95, 2159920, 2106] (5425)
+[pairs] 32 -14 [56, 1412880, 63] (5952)
+[pairs] 33 -11 [41, 1143900, 130] (6512)
+[pairs] 34 -19 [39, 1199328, 0] (7106)
+[pairs] 35 -20 [36, 1216512, 0] (7735)
+[pairs] 36 -32 [1, 37026, 0] (8400)
+[pairs] 37 -22 [20, 809200, 0] (9102)
+[pairs] 38 -34 [2, 88200, 0] (9842)
+[pairs] 39 -35 [1, 47952, 0] (10621)
+[pairs] 40 -42 [0, 0, 0] (11440)
+[pairs] 41 -40 [0, 0, 0] (12300)
+[pairs] 42 -51 [0, 0, 0] (13202)
+[pairs] 43 -52 [0, 0, 0] (14147)
+[pairs] 44 -60 [0, 0, 0] (15136)
+[pairs] 45 -62 [0, 0, 0] (16170)
+[pairs] 46 -68 [0, 0, 0] (17250)
+[pairs] 47 -72 [0, 0, 0] (18377)
+[pairs] 48 -88 [0, 0, 0] (19552)
+[pairs] 49 -71 [0, 0, 0] (20776)
+[pairs] 50 -87 [0, 0, 0] (22050)
+[pairs] 51 -95 [0, 0, 0] (23375)
+[pairs] 52 -105 [0, 0, 0] (24752)
+[pairs] 53 -106 [0, 0, 0] (26182)
+[pairs] 54 -122 [0, 0, 0] (27666)
+[pairs] 55 -121 [0, 0, 0] (29205)
+[pairs] 56 -133 [0, 0, 0] (30800)
+[pairs] 57 -128 [0, 0, 0] (32452)
+[pairs] Passed explicit AP enumeration [458955, 617, 14028186, 29986]
+[four] Passed 71 5 34 0 0 0 0
+[pairs] Through order 28 [3612, 2202, 28452, 333000, 148920, 10786, 746855, 2007]
+[pairs] Through order 29 [7527, 4590, 60385, 719696, 310145, 22364, 1588152, 4508]
+[four] Passed 71 6 20 0 0 0 0
+[pairs] Through order 40 [74022, 40606, 585690, 8102110, 3260621, 156876, 13494026, 8836]
+[four] Passed 72 4 23 0 0 0 0
+[four] Passed 72 5 34 0 0 0 0
+[pairs] Through order 60 [344652, 155421, 2550888, 42740908, 21209216, 349948, 24379942, 9050]
+[four] Passed 72 6 20 0 0 0 0
+[four] Passed 73 4 23 0 0 0 0
+[four] Passed 73 5 34 0 0 0 0
+[four] Passed 73 6 20 0 0 0 0
+[four] Passed 74 4 23 0 0 0 0
+[four] Passed 74 5 34 0 0 0 0
+[four] Passed 74 6 20 0 0 0 0
+[pairs] Through order 79 [854802, 322749, 6109478, 120892248, 79150419, 466756, 29238307, 9050]
+[pairs] Through order 99 [1605452, 418911, 7061215, 129843436, 79929256, 511565, 30791712, 9050]
+[four] Passed 75 4 23 0 0 0 0
+[pairs] Through order 149 [5345827, 631656, 8791133, 138310828, 80377407, 521613, 30996051, 9050]
+[four] Passed 75 5 34 0 0 0 0
+[pairs] Through order 199 [12748702, 723971, 9116634, 139111101, 80377540, 521613, 30996051, 9050]
+[pairs] Through order 299 [43541952, 735668, 9117966, 139112587, 80377540, 521613, 30996051, 9050]
+[four] Passed 75 6 20 0 0 0 0
+[pairs] Through order 499 [204078452, 735668, 9117966, 139112587, 80377540, 521613, 30996051, 9050]
+[four] Passed 76 4 23 0 0 0 0
+[pairs] Through order 749 [693405327, 735668, 9117966, 139112587, 80377540, 521613, 30996051, 9050]
+[four] Passed 76 5 34 0 0 0 0
+[four] Passed 76 6 20 0 0 0 0
+[four] Passed 77 4 23 0 0 0 0
+[pairs] Through order 999 [1649294702, 735668, 9117966, 139112587, 80377540, 521613, 30996051, 9050]
+[pairs] PASS two endpoints
+[pairs] PASS middle pairs
+[pairs] One common site through 28: [60480, 20422, 283777, 748275]
+[pairs] One common site through 29: [131936, 42978, 595749, 1596667]
+[pairs] One common site through 30: [210816, 67100, 943382, 2568527]
+[pairs] One common site through 31: [303041, 94861, 1364588, 3802983]
+[pairs] One common site through 32: [404225, 124236, 1835562, 5225088]
+[four] Passed 77 5 34 0 0 0 0
+[pairs] One common site through 33: [508417, 151659, 2327126, 6736169]
+[pairs] One common site through 34: [629219, 182979, 2888102, 8514700]
+[four] Passed 77 6 20 0 0 0 0
+[pairs] One common site through 35: [760714, 215308, 3521126, 10582067]
+[pairs] One common site through 36: [903514, 248565, 4193307, 12818543]
+[four] Passed 78 4 23 0 0 0 0
+[pairs] One common site through 37: [1058248, 283686, 4949216, 15357503]
+[four] Passed 78 5 34 0 0 0 0
+[pairs] One common site through 38: [1225562, 319132, 5763241, 18149820]
+[four] Passed 78 6 20 0 0 0 0
+[pairs] One common site through 39: [1416740, 359504, 6710127, 21505545]
+[four] Passed 79 4 23 0 0 0 0
+[pairs] One common site through 40: [1622660, 399834, 7696016, 25038447]
+[four] Passed 79 5 34 0 0 0 0
+[pairs] One common site through 41: [1856360, 444520, 8783178, 29066682]
+[three] Positions 35 39 1326386 138549 114786 311 0
+[four] Passed 79 6 20 0 0 0 0
+[four] Full minimum-four verification passed, cases 3221
+PASS four 7025.2 seconds 0 certificate files
+START teen
+[teen] Certificate L13.xz
+[teen] Worked chart at 13 sites 250 914 18578 18592
+[teen] n=13 total=[[68866, 29546, 4310, 238], [12846, 5673, 769, 32]] frontier=[[52249, 27724, 4265, 238], [12423, 5661, 768, 32]] remaining=[[5439, 4499, 993, 58], [4628, 2653, 421, 19]]
+[teen] graph [30997, 444, 97, 450], largest 82
+[teen] n=13 tetra reps=365 literal checks=0 upper=81
+[teen] n=14 total=[[124832, 48648, 6378, 322], [20723, 8257, 1012, 38]] frontier=[[78074, 42152, 6222, 322], [18689, 8149, 1010, 38]] remaining=[[4323, 3373, 682, 34], [3798, 2028, 275, 10]]
+[pairs] One common site through 42: [2093996, 483381, 9822237, 32894867]
+[teen] graph [20566, 320, 75, 346], largest 95
+[teen] n=14 tetra reps=511 literal checks=0 upper=93
+[teen] n=15 total=[[213596, 76832, 9428, 444], [31918, 11767, 1334, 47]] frontier=[[106812, 60047, 8889, 444], [25902, 11228, 1321, 47]] remaining=[[3469, 2992, 677, 41], [3307, 1686, 194, 9]]
+[teen] graph [17064, 188, 16, 174], largest 109
+[teen] n=15 tetra reps=693 literal checks=0 upper=105
+[teen] n=16 total=[[350593, 116201, 13115, 571], [47656, 16126, 1684, 54]] frontier=[[136349, 79858, 11815, 567], [33799, 14505, 1655, 54]] remaining=[[2725, 2151, 403, 16], [2621, 1230, 129, 5]]
+[pairs] One common site through 43: [2348642, 521980, 10948015, 37096468]
+[teen] graph [12340, 127, 12, 137], largest 124
+[teen] n=16 tetra reps=924 literal checks=0 upper=117
+[teen] n=17 total=[[552507, 171183, 18129, 741], [68869, 21784, 2131, 64]] frontier=[[155411, 99227, 15227, 722], [40387, 17786, 2000, 64]] remaining=[[1531, 1611, 418, 21], [1819, 943, 107, 2]]
+[pairs] One common site through 44: [2621090, 559400, 12084577, 41363230]
+[teen] graph [8642, 54, 3, 53], largest 141
+[teen] n=17 tetra reps=1204 literal checks=0 upper=132
+[teen] n=18 total=[[844858, 244046, 24014, 922], [97251, 28590, 2607, 72]] frontier=[[170928, 116903, 18541, 881], [45889, 20605, 2298, 72]] remaining=[[703, 770, 182, 7], [1052, 532, 43, 2]]
+[pairs] One common site through 45: [2928320, 601344, 13353099, 46273749]
+[teen] graph [4055, 18, 0, 10], largest 158
+[teen] n=18 tetra reps=1548 literal checks=0 upper=146
+[teen] n=19 total=[[1253761, 341221, 31795, 1143], [134035, 37148, 3188, 85]] frontier=[[189348, 138261, 22628, 1075], [51224, 23695, 2670, 85]] remaining=[[594, 703, 142, 3], [850, 474, 42, 4]]
+[pairs] One common site through 46: [3256070, 642051, 14649442, 51321417]
+[teen] graph [3624, 12, 0, 9], largest 176
+[teen] n=19 tetra reps=1956 literal checks=0 upper=161
+[pairs] One common site through 47: [3605233, 681630, 16007540, 56615408]
+[teen] n=20 total=[[1818302, 465174, 40746, 1378], [181473, 47189, 3803, 95]] frontier=[[188362, 150145, 26109, 1274], [52301, 25461, 2935, 93]] remaining=[[184, 276, 50, 0], [417, 232, 13, 0]]
+[teen] graph [1314, 3, 0, 0], largest 194
+[teen] n=21 total=[[2576853, 625249, 52063, 1675], [241147, 59476, 4549, 108]] frontier=[[175146, 155749, 29227, 1525], [50112, 26842, 3181, 105]] remaining=[[61, 203, 88, 9], [206, 184, 20, 0]]
+[teen] graph [904, 2, 0, 0], largest 214
+[pairs] One common site through 48: [3937617, 706224, 16948500, 59830507]
+[teen] n=22 total=[[3586212, 823804, 64786, 1978], [315936, 73622, 5333, 119]] frontier=[[168572, 162653, 31732, 1755], [48685, 27960, 3364, 115]] remaining=[[33, 118, 15, 1], [172, 97, 7, 0]]
+[teen] graph [494, 0, 0, 0], largest 234
+[teen] n=23 total=[[4900710, 1073106, 80658, 2346], [407797, 90606, 6254, 133]] frontier=[[159065, 168702, 34603, 2033], [46165, 28961, 3544, 129]] remaining=[[8, 72, 17, 0], [101, 66, 2, 0]]
+[teen] graph [288, 0, 0, 0], largest 252
+[teen] n=24 total=[[6599543, 1375123, 98365, 2729], [520324, 109876, 7216, 144]] frontier=[[133940, 161890, 35540, 2292], [41083, 28344, 3551, 135]] remaining=[[0, 16, 3, 0], [28, 21, 0, 0]]
+[teen] graph [70, 0, 0, 0], largest 272
+[pairs] One common site through 49: [4353137, 748432, 18458223, 65893111]
+[teen] n=25 total=[[8756263, 1746811, 119749, 3177], [655918, 132600, 8336, 162]] frontier=[[113911, 155829, 36832, 2614], [35734, 27849, 3501, 148]] remaining=[[1, 21, 15, 0], [28, 30, 7, 0]]
+[teen] graph [109, 0, 0, 0], largest 296
+[teen] n=26 total=[[11477901, 2188953, 143307, 3639], [818946, 158078, 9500, 176]] frontier=[[94797, 147010, 37105, 2901], [30946, 27131, 3423, 158]] remaining=[[0, 8, 0, 0], [18, 0, 0, 0]]
+[teen] graph [26, 0, 0, 0], largest 315
+[pairs] One common site through 50: [4794137, 788570, 19965872, 71933725]
+[pairs] One common site through 51: [5191512, 807699, 20871561, 74850647]
+[pairs] PASS one common site with a pair
+[pairs] PASS transversal pairs
+PASS pairs 434.6 seconds 0 certificate files
+START initial
+[initial] Rooted estimate, 1275 rectangles: [(2, 2, -1), (4, 4, -1), (6, 6, -1)]
+[initial] Crooked sets, minima by size: [(190, 1), (477, 1), (780, 1), (915, 1), (786, 2), (490, 1)]
+[initial] n, large rows, calls, window lists, calls
+[initial] 1 0 0 0 0
+[initial] 2 0 0 0 0
+[initial] 3 0 0 0 0
+[initial] 4 0 0 0 0
+[initial] 5 0 0 0 0
+[initial] 6 0 0 0 0
+[initial] 7 0 0 0 0
+[initial] 8 0 0 1 1
+[initial] 9 1 1 1 1
+[initial] 10 11 19 4 36
+[initial] 11 67 592 10 843
+[teen] n=27 total=[[14862015, 2722843, 171565, 4177], [1012264, 187742, 10828, 194]] frontier=[[79191, 139173, 37423, 3203], [26883, 26337, 3305, 170]] remaining=[[0, 0, 1, 0], [2, 0, 0, 0]]
+[teen] graph [3, 0, 0, 0], largest 338
+[teen] PASS centering
+[teen] Certificate B13.xz
+[teen] B 13 42 charts 81 peak 546 of 546 unresolved 0
+[teen] Certificate B14.xz
+[teen] B 14 49 charts 95 peak 686 of 686 unresolved 0
+[teen] Certificate B15.xz
+[teen] B 15 56 charts 109 peak 840 of 840 unresolved 0
+[teen] Certificate B16.xz
+[teen] B 16 64 charts 124 peak 1024 of 1024 unresolved 0
+[teen] Certificate B17.xz
+[teen] B 17 72 charts 141 peak 1224 of 1224 unresolved 0
+[teen] Certificate B18.xz
+[teen] B 18 81 charts 158 peak 1458 of 1458 unresolved 0
+[teen] Certificate B19.xz
+[teen] B 19 90 charts 176 peak 1710 of 1710 unresolved 0
+[teen] Certificate D13.xz
+[teen] D 13 7 charts 75 peak 91 of 91 unresolved 0
+[teen] Certificate D14.xz
+[teen] D 14 7 charts 93 peak 98 of 98 unresolved 0
+[teen] Certificate D15.xz
+[teen] D 15 8 charts 108 peak 120 of 120 unresolved 0
+[teen] Certificate D16.xz
+[teen] D 16 8 charts 123 peak 128 of 128 unresolved 0
+[teen] Certificate D17.xz
+[teen] D 17 9 charts 140 peak 153 of 153 unresolved 0
+[initial] 12 299 35471 20 34292
+[initial] PASS initial
+PASS initial 10.3 seconds 0 certificate files
+START common
+[common] Small grid ideals: 80 exception: [(6, (1, 2, 3), 3)]
+[common] Retained progression tests: 235
+[teen] Certificate D18.xz
+[teen] D 18 9 charts 157 peak 162 of 162 unresolved 0
+[common] 5 connected 13 needing extra weights 9
+[common] 6 connected 45 needing extra weights 3
+[common] 7 connected 172 needing extra weights 8
+[common] 8 connected 673 needing extra weights 10
+[common] 9 connected 2759 needing extra weights 18
+[common] PASS common
+PASS common 0.5 seconds 0 certificate files
+START bridge
+[teen] Certificate D19.xz
+[teen] D 19 10 charts 175 peak 190 of 190 unresolved 0
+[teen] Certificate G13.xz
+[teen] G 13 84 charts 82 peak 1014 of 1014 unresolved 0
+[teen] Certificate G14.xz
+[teen] G 14 97 charts 95 peak 1274 of 1274 unresolved 0
+[bridge] Through 249, threshold 28, 50 groups, 342 bins
+[teen] Certificate G15.xz
+[teen] G 15 117 charts 109 peak 1575 of 1575 unresolved 0
+[three] Positions 40 45 680871 1550 1072 22 0
+[bridge] Through 379, threshold 30, 34 groups, 231 bins
+[bridge] Through 450, threshold 32, 9 groups, 71 bins
+[teen] Certificate G16.xz
+[teen] G 16 120 charts 124 peak 1920 of 1920 unresolved 0
+[bridge] Through 575, threshold 34, 12 groups, 87 bins
+[bridge] Through 675, threshold 48, 8 groups, 39 bins
+[bridge] Through 30, checks, bins, detailed pivots [20, 25, 199]
+[bridge] Through 54, checks, bins, detailed pivots [44, 52, 380]
+[teen] Certificate G17.xz
+[teen] G 17 140 charts 141 peak 2312 of 2312 unresolved 0
+[bridge] Through 79, checks, bins, detailed pivots [86, 127, 1380]
+[bridge] Through 100, checks, bins, detailed pivots [128, 227, 4174]
+[teen] Certificate G18.xz
+[teen] G 18 153 charts 158 peak 2754 of 2754 unresolved 0
+[teen] Certificate G19.xz
+[teen] G 19 173 charts 176 peak 3249 of 3249 unresolved 0
+[teen] Certificate M13.xz
+[teen] M 13 146 charts 82 peak 1168 of 1168 unresolved 0
+[teen] Certificate M14.xz
+[teen] M 14 182 charts 95 peak 1547 of 1547 unresolved 0
+[teen] Certificate M15.xz
+[teen] M 15 231 charts 109 peak 2079 of 2079 unresolved 0
+[teen] Certificate M16.xz
+[teen] M 16 280 charts 124 peak 2660 of 2660 unresolved 0
+[teen] Certificate M17.xz
+[teen] M 17 344 charts 141 peak 3440 of 3440 unresolved 0
+[teen] Certificate M18.xz
+[teen] M 18 408 charts 158 peak 4284 of 4284 unresolved 0
+[bridge] Through 129, checks, bins, detailed pivots [186, 403, 14238]
+[teen] Certificate M19.xz
+[teen] M 19 493 charts 176 peak 5379 of 5379 unresolved 0
+[teen] Certificate L13.xz
+[teen] L 13 7 charts 82 peak 7 of 7 unresolved 0
+[teen] Certificate L14.xz
+[teen] L 14 7 charts 95 peak 7 of 7 unresolved 0
+[teen] Certificate Q15.xz
+[teen] Q 15 8 charts 641 peak 8 of 8 unresolved 0
+[teen] Certificate Q16.xz
+[teen] Q 16 8 charts 767 peak 8 of 8 unresolved 0
+[teen] Certificate Q17.xz
+[teen] Q 17 9 charts 924 peak 9 of 9 unresolved 0
+[teen] Certificate Q18.xz
+[teen] Q 18 9 charts 1065 peak 9 of 9 unresolved 0
+[teen] Certificate Q19.xz
+[teen] Q 19 10 charts 1210 peak 10 of 10 unresolved 0
+[teen] Certificate W15.xz
+[teen] W 15 8 charts 1253 peak 120 of 120 unresolved 0
+[teen] Certificate W16.xz
+[teen] W 16 8 charts 1482 peak 128 of 128 unresolved 0
+[teen] Certificate W17.xz
+[teen] W 17 9 charts 1760 peak 153 of 153 unresolved 0
+[teen] Certificate W18.xz
+[teen] W 18 9 charts 2022 peak 162 of 162 unresolved 0
+[teen] Certificate W19.xz
+[teen] W 19 10 charts 2234 peak 190 of 190 unresolved 0
+[teen] Certificate DUO15.xz
+[teen] 15 repeated supports 281 {'third': 280, 'wide+*!': 1} upper 109
+[teen] Certificate DUO16.xz
+[teen] 16 repeated supports 337 {'third': 335, 'wide+*!': 2} upper 124
+[teen] Certificate DUO17.xz
+[bridge] Through 151, checks, bins, detailed pivots [219, 510, 22977]
+[bridge] PASS finite bridge
+PASS bridge 34.3 seconds 0 certificate files
+START infinite
+[infinite] Prime, logarithm and finite tariff checks passed.
+[infinite] Small regime: 676 27/20 upper incl. rounding allowance: 734134793891/1478412000000
+[infinite] Large regime: 23520 boxes. Maximum and indices: (Fraction(1448485973897, 2985900044400), 1, 64) threshold: 329/676
+[infinite] Scaled boxes 41634 correction 7/576 peak (Fraction(1167158005813381, 2347820384256000), 80, 216)
+[teen] 17 repeated supports 440 {'third': 436, 'wide+': 3, 'wide+*!': 1} upper 141
+[teen] Certificate DUO18.xz
+[teen] 18 repeated supports 515 {'third': 510, 'wide+': 3, 'wide+*!': 2} upper 158
+[teen] Certificate DUO19.xz
+[infinite] Through 1074 groups 20 intervals 3016 near counts 9850
+[teen] 19 repeated supports 649 {'third': 637, 'base': 5, 'wide+': 2, 'wide': 4, 'wide+*!': 1} upper 176
+[teen] PASS teen
+PASS teen 265.2 seconds 45 certificate files
+START star
+[star] Small configurations: 4022870
+[star] Pivot threshold 0 discount 14 required 7079/60 allowed 120
+[star] Pivot threshold 2 discount 17 required 726211/7920 allowed 100
+[star] Pivot threshold 8 discount 22 required 106097/792 allowed 140
+[star] Pivot threshold 11 discount 25 required 1788089/13104 allowed 140
+[star] Pivot threshold 14 discount 28 required 1950721/13650 allowed 150
+[star] Pivot threshold 19 discount 33 required 24587503/163800 allowed 160
+[star] Pivot threshold 21 discount 35 required 947957/6552 allowed 150
+[star] Pivot threshold 27 discount 42 required 33564401/235620 allowed 150
+[star] Pivot threshold 34 discount 50 required 426325/3192 allowed 140
+[star] 240 7/50 leaves 2282 max inverse split width 95600/1263 max -881218543/67174296000000
+[infinite] Through 1194 groups 40 intervals 5894 near counts 18968
+[star] 300 3/25 leaves 1537 max inverse split width 956800/6431 max -48765814519/13457353728000000
+[star] 500 1/10 leaves 1017 max inverse split width 79840/1073 max -383400107/19765699380000
+[star] 1000 3/40 leaves 1199 max inverse split width 852480/5861 max -870604097454649/2047995904002048000000
+[star] Common supports and intrinsic prices passed
+[star] Omitter bins 63213
+[star] PASS orders 32 to 239, maximum in hundredths and order (84, 42)
+[star] PASS unrestricted star
+PASS star 15.6 seconds 0 certificate files
+[infinite] Through 1349 groups 60 intervals 8652 near counts 27605
+[three] Positions 46 57 148438 0 0 0 0
+[infinite] Through 1637 groups 80 intervals 11540 near counts 36531
+[three] Positions 58 79 0 0 0 0 0
+[infinite] Through 2217 groups 100 intervals 14679 near counts 46081
+[infinite] Through 3490 groups 120 intervals 18315 near counts 57203
+[three] Positions 80 105 0 0 0 0 0
+[three] PASS triples
+PASS three 2416.6 seconds 0 certificate files
+[infinite] Through 6638 groups 140 intervals 23263 near counts 72528
+[infinite] Through 11078 groups 160 intervals 28898 near counts 88624
+[infinite] Through 14399 groups 167 intervals 31669 near counts 97132
+[infinite] PASS finite short range
+[infinite] PASS infinite ranges
+PASS infinite 350.4 seconds 0 certificate files
+Matched 299 files to SHA256SUMS
+Elapsed 7602.6 seconds
+All 13 verification stages passed.

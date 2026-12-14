@@ -1,0 +1,70 @@
+\subsection{Coloring one-deletion members}
+
+We bound the number of rows one deletion from an AP by testing
+which of them can coexist with enough genuine members. Select
+genuine members of size at least \(a\ge5\) and crooked rows of
+size at least \(k\ge a\) with \(\delta=1\). Their real spans
+share an integer \(c\). Besides \(c\) we may fix a residue
+\(z\bmod 6\) so each selected genuine member of pitch \(d\)
+has residue \(z\bmod\gcd(6,d)\). Such a \(z\) exists by
+intersection, which forces agreement in parity for even
+pitches and similarly modulo three.
+
+Use a nonempty list of tuples
+\[
+             (p,p',g,A_2,\ldots,A_D),\qquad
+             D=\floor{(n-1)/(a-1)} .
+\]
+A tuple requires at least \(p\) selected ordinary members and
+at least \(g\) selected nonunit genuine members, with at most
+\(A_d\) of pitch \(d\) for \(d\ge2\). It also requires at
+least \(p'\) ordinary intervals of length at least \(a\)
+through \(c\), each contained in a member. These may include
+the \(p\) ordinary members. Optionally fix a set \(E\) of sites
+and require all selected rows of either type shorter than
+\(b\) to meet \(E\).
+
+\begin{lemma}\label{five:chart}
+Suppose the genuine counts and coverage satisfy at least one
+of the listed tuples. The number of selected crooked rows is
+at most the number of colors in the following calculation.
+\end{lemma}
+\begin{proof}
+The vertices are candidates \(R=A\cup\{x\}\) obtained by
+adjoining one site to an AP. Require \(R\) to be crooked,
+of the prescribed size and spanning \(c\). List genuine
+candidates with the same span test, size cutoff \(a\) and any
+residue restriction. Apply the optional condition involving
+\(E\) to both lists.
+
+For any one or two crooked candidates, keep only genuine
+candidates meeting each in a nonempty AP. Among these let
+\(u_1\) count ordinary intervals and, for \(d\ge2\), let
+\(u_d\) be the largest number of candidates of pitch \(d\)
+on one residue line. For the coverage requirement, count all
+ordinary intervals of length at least \(a\) through \(c\)
+meeting each tested row in an AP or the empty set. Ignore
+\(E\) here. Write \(v\) for this count and require
+\[
+ u_1\ge p,\qquad v\ge p',\qquad
+ \sum_{d=2}^D \min(u_d,A_d)\ge g
+\]
+for some tuple. Indeed, members of each pitch lie on one line.
+An interval contained in a member has the required trace
+property even if the member is a tested row, since the trace
+is then the interval itself.
+
+Discard vertices failing the single-row test. Join two
+remaining vertices if the rows meet in a nonempty AP and pass
+the two-row test. If no two selected six-site members share
+five sites, omit the corresponding edges. The selected crooked
+rows form a clique, so any proper coloring gives the claimed
+bound.
+\end{proof}
+
+Color greedily in order of AP pitch and then added site, first
+trying colors recently used for that pitch and site. Before
+introducing a color we may free an existing one by moving all
+neighbors of the new vertex in that color class to distinct
+classes in which they have no neighbors. Any proper coloring
+suffices.

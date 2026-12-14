@@ -1,0 +1,973 @@
+\section{A two-point transversal}\label{sec:pairs}
+
+\begin{proposition}\label{pairs:bound}
+In Case U, \(\card\F\le B(n)\).
+\end{proposition}
+
+By Proposition~\ref{initial:bound} we may start at \(n=13\).
+Adjoin a transversal pair if necessary before fixing the parameters.
+This preserves legality since the pair meets every row.
+We may assume there is no common point. For any pair
+\(ha=\{h,a\}\) in the family, every omitter of \(h\) contains \(a\)
+and every common pivot lies in the pair's span.
+
+\subsection{Several pairs at orders 13--27}\label{pairs:multiple}
+
+Suppose there are two distinct pairs \(ha,hb\). The only possible
+pair missing \(h\) is \(ab\), in which case the pairs form a
+triangle. Otherwise all pairs contain \(h\). Call their other
+endpoints leaves. Let \(\rho\) count the leaves, \(C_h'\) count
+rows through \(h\) of size at least three, and \(Y,G'\) count
+crooked and genuine omitters of \(h\), respectively.
+Every omitter contains all the leaves.
+
+\paragraph{A matching through the root}
+We bound \(C_h'\) both with and without a specified genuine omitter
+\(J\). Apply \eqref{eq:activation} with weights supported on triples
+through \(h\), keeping crooked triples with the same hull distinct.
+Give each row value \(d\). Without \(J\) take \(d=1\) and unit
+weights. Given \(J\) take \(d=1\) or 2, giving weight \(d\) to
+triples meeting \(J\) and \(d-1\) to the rest through \(h\).
+Require each candidate to meet \(J\) in a nonempty AP whenever
+\(J\) is specified. Each positive-gain candidate is a union of
+APs through \(h\) and a second site \(x\). Indeed choose \(x\)
+in the trace on \(J\) if specified and otherwise anywhere else
+in the row. An intrinsic triple through \(h,x\) would cost
+\(d\), so Lemma~\ref{lem:catalogue} applies.
+
+To use the activated hulls, match \(g_R\) copies of each candidate
+of positive gain against \(w_t\) copies of each weighted triple
+\(t\), allowing a match only when \(K_t\subseteq R\).
+For \(l\) row copies in total and a matching of size \(k\),
+\[
+ C_h'\le \floor*{\frac{D+l-k}{d}}.
+\]
+Indeed, each matched copy of an actual row uses a distinct unit
+of the deduction for active hulls. Unmatched copies contribute
+at most \(l-k\). We find a matching by augmenting paths and
+check the incidence condition and disjointness.
+Let \(c_0\) be the unconditional bound and \(c_J\) the minimum
+of this and the two conditional bounds.
+
+\paragraph{Omitters}
+If there are at least two omitters, each contains the AP hull
+of the leaves, since their pairwise intersections do. By
+Lemma~\ref{lem:sparse}, \(\rho+Y\le N\) on the \(N=n-1\)
+available sites. Without a genuine omitter we check
+\(c_0+N+1\le B\), allowing one extra row for a sole omitter.
+
+Otherwise take consecutive leaves in their ordered list,
+\(a<b\) with gap \(g=b-a\). Let \(i\) count ordinary omitters.
+For \(i>0\) let \(U,K\) be their union and intersection.
+No leaf lies strictly between \(a,b\), so \(\rho\le\card K-g+1\).
+Lemma~\ref{lem:support} gives \(Y\le N-\card U+g-1\). The
+numbers of possible starts and ends sum to at most
+\(\card U-\card K+2\) and their product is at least the
+number of intervals. Hence
+\[
+ \rho+Y\le N-v(i),\qquad
+ v(i)=(\ceil{2\sqrt i}-2)_+.
+\]
+At \(i=0\) use the sparse bound or \(\rho\le N\) for a sole genuine
+omitter.
+
+Order all APs of size at least three through \(a,b\) avoiding
+\(h\) by nonincreasing \(c_J\). For each prefix of length \(k\)
+with \(j\) ordinary entries and last bound \(c\), test
+\[
+                     c+N+k-v(j)\le B .
+\]
+Take the prefix ending at the last actual genuine omitter. The
+test suffices since \(C_h'\le c,\ G'-i\le k-j,\ i\le j\) and
+\(i-v(i)\) is nondecreasing. Direct computation verifies the
+inequality for all prefixes, roots up to reflection and unordered
+leaf pairs at all gaps.
+
+\subsection{Three short witnesses}\label{pairs:triangle}
+
+Still at these orders, consider a triangle or a unique pair \(ab\)
+with a triple at each endpoint missing the other. The two triples
+share a site \(c\), so write them as \(acx,bcy\), allowing \(x=y\).
+The table lists the pairs in the witness union that meet all
+three witnesses.
+\[
+\begin{array}{@{}clc@{}}
+\toprule
+ \text{witnesses}&\text{pairs}&\text{actual pair allowance}\\\midrule
+ ab,ac,bc &ab,ac,bc&3\\
+ ab,acx,bcy &ab,ac,bc,ay,bx&1\\
+ ab,ac,bcx &ab,ac,bc,ax&3\\
+\bottomrule
+\end{array}
+\]
+The last line gives an additional case. At most one of \(bc,ax\)
+can occur. Letters denote distinct sites except possibly for
+\(x=y\). Every further row contains a listed pair. Indeed it
+contains a site of \(ab\) and meets the witness missing that site.
+
+Count the pairs and crooked witness triples separately. Assign
+every other crooked row to the first listed pair it contains,
+in lexicographic order. For each pair let \(S\) consist of the
+sites outside the witness union together with all sites in
+possible assigned traces inside it. These traces must meet every
+witness, contain no crooked witness and obey the same assignment
+rule. At gap \(g\), Lemma~\ref{lem:sparse} bounds the number
+assigned by \(\card S-2\). For a
+nonempty union \(U\) of actual ordinary intervals through the pair
+a second bound is
+\[
+             \omega(g)\card{S\setminus U}.
+\]
+Here \(\omega(g)\) is the width of the divisibility order on the
+divisors of \(g\). As in Lemma~\ref{lem:support}, the trace on
+\(U\) fixes each crooked row's grid. Select a site off its run,
+necessarily in \(S\setminus U\). By Lemma~\ref{lem:selections}
+the orders sharing a selection are incomparable. For \(g\le26\)
+the width is one for 1 and prime powers and two otherwise.
+In the latter case \(g=p^aq\) for distinct primes, so the divisors
+split into two chains.
+
+At each integer pivot in all three spans count APs of length
+at least three spanning the pivot and meeting the witnesses
+legally, including genuine witness triples. Maximize nonunit
+counts subject to the congruences of Section~\ref{sec:charts}.
+Pitches are at most 13. Consider each residue modulo 12 for
+\(2,3,4,6,12\). Maximize at 8 subject to the residue at 4,
+at 9 subject to 3, jointly at 5 and 10 subject to parity, and
+separately at \(7,11,13\). Missing pitches contribute zero.
+
+Initially count all ordinary candidates. Process right endpoints
+in decreasing order, recording the least chosen start, initially
+one past the pivot. Starts no earlier than this give contained
+intervals and may stay counted. Among earlier starts consider
+each possible least chosen start, or none, deducting one candidate
+per excluded start. A chosen interval enlarges the supporting union
+for each listed pair in it and may lower the corresponding bound.
+Ignoring contained intervals as supports can only raise the bound.
+Stop as soon as the total including the pair and witness allowances
+is at most \(B\).
+
+For each remaining pivot list all nonwitness rows of size at least
+three spanning it and compatible with the three witnesses.
+Partition them greedily into classes of mutually incompatible
+rows. Allow one per class, adding the witnesses and, in the last
+line only, one possible extra pair.
+
+We enumerate all placements. For \(ab,acx,bcy\) take \(a<b\) and,
+if \(x=y\), also \(c<x\) by symmetry of the common sites.
+For \(x\ne y\) and \(x=y\) this gives
+\(n(n-1)(n-2)(n-3)(n-4)/2\) and \(n(n-1)(n-2)(n-3)/4\) placements
+respectively. Every pivot is excluded. The first count below is
+for the root and unordered leaf pair in the earlier star test.
+\[
+\begin{array}{@{}rrrr@{}}
+\toprule
+ n&\text{star placements}&x\ne y&x=y\\\midrule
+13&462&77\,220&4290\\
+19&1530&697\,680&23\,256\\
+27&4550&4\,843\,800&105\,300\\
+\bottomrule
+\end{array}
+\]
+
+\subsection{Geometry at two sites}\label{pairs:geometry}
+
+For \(n\ge13\) the intersection \(H_3\) of the rows of size at
+most three lies in an actual pair. At \(13\le n\le27\) this pair
+is unique by Section~\ref{pairs:multiple} and the triangle test.
+Empty \(H_3\) would require a triple at each endpoint missing the
+other, already excluded. For \(\card{H_3}=1\) there is such a
+triple at the common endpoint. Lemma~\ref{three:shortpair}
+settles this case at \(13\le n\le27\), using only the preceding
+exclusion of several pairs. Thus \(\card{H_3}=2\) remains at
+every order, and the other cases only from order 28.
+
+When the intersection has size zero or two, write the endpoints
+as \(x,Y=x+g\) with \(g\ge1\), and put \(y=N-Y\).
+A common pivot \(p\) has the form \(x+w,\ 0\le w\le g\).
+Subscripts \(x,Y,0\) indicate rows through the first endpoint
+only, the second only, or both. Let \(C_x,C_Y,C_0\) count the
+respective crooked rows. The reflected bound at \(Y\) uses
+\(y,g,g-w\) in place of \(x,g,w\). Put
+\[
+  V(k)=V_1(k-1)=(k-1)(n-3)-\binom{k-1}2 .
+\]
+Given an omitter of \(x\) of size \(k\), each row of type \(x\)
+meets it among its \(k-1\) sites off the pair. With \(f\) ordinary
+rows of type \(x\),
+\begin{equation}\label{eq:pcontacts}
+       C_x\le V(k)-c_{k-1}(f)
+\end{equation}
+by \eqref{eq:first}, excluding \(Y\) and assigning intervals by
+first contact as in \eqref{eq:cheap-save}. Counting only a
+subcollection of the intervals also gives a valid bound.
+
+At pitch \(d\) the number of progressions of type \(x\) with
+at least \(k\) terms is at most
+\begin{equation}\label{eq:pslot}
+ R(1+\floor{x/d},(1+b_d-u)_+;k-u),\qquad
+ u=\ceil{w/d},\qquad
+ b_d=\begin{cases}
+ g/d-1 & d\mid g,\\
+ \floor{(N-x)/d} & d\nmid g
+ \end{cases}
+\end{equation}
+since the arms from \(x\) have lengths \(i,u+j\) in pitch units.
+Reflect for the other exclusive type. For \(d\nmid g\) take the
+larger count since rows on the two residue lines cannot coexist.
+For \(d\mid g\) sum both counts and for common rows of minimum
+length \(k_0\) add
+\[
+       R(1+\floor{x/d},1+\floor{y/d};k_0-g/d).
+\]
+The minima may differ by type. In the same order write \(P,Q,J\)
+for the respective numbers of ordinary slots, \(G_*\) for the total
+bound at pitches \(d\ge2\), and \(f,h,t\) for actual ordinary counts.
+
+For large orders use
+\begin{equation}\label{eq:harmonic}
+ \sum_{d\ge1}S(q_d,3)\le\frac{329}{800}n^2+n(1+\log(n/2)),
+ \qquad q_d=1+\floor{N/d}.
+\end{equation}
+Indeed, sum \((n/d+2)^2/4-3\) up to \(\floor{N/2}\), using
+\(\sum_{j\ge1}j^{-2}<329/200\) by the first 100 terms and an
+integral. We check this comparison and the one-variable bounds
+below by rational arithmetic.
+
+\subsection{Empty intersection of the short rows}\label{pairs:empty}
+
+For \(n\ge28\) and \(H_3=\varnothing\), choose an omitter of size
+at most three for each endpoint. Equation~\eqref{eq:pcontacts}
+at both ends and the sparse common-pair bound give at most
+\(2V(3)+n-2=5n-16\) crooked rows. At most three pairs occur,
+since a star center has an omitter of size at most three that
+must contain every leaf. Each of the four possible exclusive contacts and
+the common pair allows at most three genuine triples.
+Thus it suffices to add \(5n+2\) to \(\sum_{d\ge1} S(q_d,4)\).
+Direct summation suffices for \(58\le n<2500\). Thereafter use
+\eqref{eq:harmonic}, since \((1/2-329/800)n>7+\log(n/2)\)
+at 2500 and the difference increases.
+
+For \(28\le n\le57\) count slots at minimum length four by
+\eqref{eq:pslot} and the accompanying formulas. Put
+\[
+ d_0(v)=v-c_1(v),\qquad d_1(v)=v-c_2(v),\qquad
+ D=d_0(J)+d_1(P)+d_1(Q)+G_* .
+\]
+Both functions are nondecreasing. Apply Lemma~\ref{lem:support}
+at the common pair and \eqref{eq:pcontacts} at the exclusive
+sites. With several pairs one witness has size two, saving one
+contact. For several pairs and for one pair the respective bounds are
+\begin{align*}
+ &3+(n-2)+V(2)+V(3)+12+D,\\
+ &1+(n-2)+2V(3)+15+D .
+\end{align*}
+The first never exceeds \(B(n)\). For the second reflect to
+\(x\le y\). When necessary specify witnesses
+\(\{x,z,i\},\{Y,z,j\}\) meeting off the pair. Allow \(i=j\).
+Test every \(z\) off the pair and all ordered choices of
+\(i,j\) outside the pair and \(z\). At \(p=Y\) the second triple
+spans \(p\) even when both other sites exceed \(p\). We impose
+no span test on the witnesses. Require each row of type \(x\)
+to meet the pair \(z,j\) and each of type \(Y\) to meet \(z,i\).
+In \eqref{eq:pslot} subtract the rectangle avoiding both contacts,
+even when one or both contacts lie off the lattice.
+
+If the second bound still exceeds \(B(n)\) by \(\Delta>0\),
+strictness forces \(d_0(t)\ge d_0(J)-\Delta+1\). Let \(m'\) be
+\(J\) minus the least such \(t\), so at most \(m'\) common slots
+are missing. Of the \(J\) slots let \(A_v\) count those through \(v\).
+At both \(x,v\) and \(Y,v\) the resulting deduction on the full board
+is \(b_v=c_1((A_v-m')_+)\). At \(x\) take \(z\) first, then \(j\),
+bounding the respective crooked counts by
+\[
+ \min(n-3,n-2-b_z),\qquad
+ \min(n-4,n-2-b_j).
+\]
+Replace \(c_2(P)\) by the larger of itself and
+\((b_z-1)_++(b_j-2)_+\), and similarly at \(Y\) with \(i\)
+replacing \(j\). These are alternative savings on the same
+combined count. Supporting intervals constrain each group but
+count only once. This gives at most \(B(n)\) throughout.
+The first comparison leaves \(617\) placements requiring witnesses,
+giving \(14\,028\,186\) choices at \((n-2)(n-3)^2\) per placement.
+An independent calculation lists progressions explicitly and
+tests each possible number of common intervals.
+
+\subsection{Both endpoints common to the short rows}\label{pairs:both}
+
+Suppose \(H_3=\{x,Y\}\), the unique pair. Both exclusive classes
+are nonempty since there is no common point. Reflect so their
+respective minimum sizes satisfy \(4\le a\le b\le N\).
+Apart from the pair, count genuine rows at minima \(a,b,3\)
+for types \(x,Y,0\). The sparse bound gives
+\begin{equation}\label{eq:both-total}
+ \card\F\le 1+C_0+G_*+f+h+t+C_x+C_Y,
+ \qquad 1+C_0\le N .
+\end{equation}
+\paragraph{Pairs covered by ordinary rows}
+Of the \(Z=\binom{n-2}2\) pairs off both endpoints, let \(X\)
+consist of those covered by the \(F=f+t\) ordinary intervals
+through \(x\). None is deficient in a row of type \(x\), by
+Lemma~\ref{lem:private}. Set \(d_4=2\), \(E_4=\floor{3N/4}\)
+and truncate subscripts on \(d,E\) at nine.
+Lemmas~\ref{lem:double} and \ref{lem:rates} give
+\[
+ d_a C_x+\card X\le Z+E_a .
+\]
+For \(F>0\) the union \([x-i,x+j]\) has length \(L=i+j+1\),
+with \(j\ge w\). At most \(D=(1+i)(1+j-w)\le(L+1-w)^2/4\)
+intervals through \(x,p\) fit inside. The extreme intervals cover
+all pairs there except possibly those strictly straddling \([x,p]\).
+Each uncovered pair gives the endpoints of a distinct absent
+interval. Thus
+\[
+ \card X\ge\binom{L-2}{2}-D+F,\qquad
+ 2F-\card X\le \frac{(7-2w)L+w^2-2w-5}{2}.
+\]
+Here and below \(\binom z2=0\) for \(0\le z<2\).
+For \(w\ge4\) the last bound is nonpositive since \(L\ge w+1\).
+For smaller \(w\) use \(L\le n\). Including \(F=0\), we obtain
+\begin{equation}\label{eq:both-rate}
+ d_a C_x+2(f+t)\le A_x=Z+E_a+\Lambda(w),
+ \qquad\Lambda(w)=\floor{(7-2w)_+ n/2}.
+\end{equation}
+We have the reflected bound \(d_b C_Y+2(h+t)\le A_Y\)
+with \(g-w\) in place of \(w\).
+
+\paragraph{Pairs enclosing ordinary rows}
+Among the \(Q\) ordinary slots of type \(Y\), let \(q\) count
+those touching neither boundary of \([x+1,N]\). Then
+\[
+ q=R((w-1)_+,y;b-g+w),\qquad Q-q\le n .
+\]
+Let \(\mathcal D\) consist of the pairs \(u,v\) with
+\(x<u<p\le Y<v\le N\) whose open gap contains an actual ordinary
+row of type \(Y\). The open gaps themselves are among the
+\(q\) inner slots. With \(\beta_x\) as in Lemma~\ref{lem:double}
+at \(x\), we claim that
+\begin{equation}\label{eq:enclose}
+  2(C_x+h)\le Z+\beta_x+2Q-q-\card{X\setminus\mathcal D}.
+\end{equation}
+
+Apply Lemma~\ref{lem:enclosure} to the crooked rows of type
+\(x\) after translating \(x\) to zero, using the actual ordinary
+rows of type \(Y\). Each assigned interval contains one of these rows
+and is an absent slot of the same type. If \(z\) rows receive
+assignments, then \(h+z\le\card{\mathcal D}+Q-q\). Indeed,
+extending each actual or assigned inner interval by one site at
+both ends gives a distinct pair in \(\mathcal D\). Each remaining
+crooked row supplies two deficiencies outside \(\mathcal D\),
+except for at most \(\beta_x\) rows supplying one. Thus
+\[
+ 2(C_x-z)\le Z-\card{\mathcal D}
+                 -\card{X\setminus\mathcal D}+\beta_x .
+\]
+Adding twice the bound for the actual and assigned intervals
+and using \(\card{\mathcal D}\le q\) proves \eqref{eq:enclose}.
+
+A pair in both sets lies to the right of the first endpoint
+and straddles the pivot within the ordinary union. Thus
+\(\card{X\cap\mathcal D}\le w(j-w)\) when \(F>0\), giving
+\[
+ 2F-\card{X\setminus\mathcal D}
+ \le 2(1+i)(1+j-w)-\binom{i+j-1}{2}+w(j-w)\le 7n/2 .
+\]
+On expanding, the quadratic part is
+\(-((i-j+w)^2+2wi+w^2)/2\) and the remainder is
+\(7(i+j)/2+1-2w\). Combining this with the enclosure bound and
+including \(F=0\) gives
+\begin{equation}\label{eq:coarse-enclose}
+ 2(C_x+f+h+t)\le Z+\beta_x+Q+9n/2.
+\end{equation}
+
+\paragraph{Large exclusive minima}
+For \(a\ge9\) genuine rows of sizes two through eight contain
+the pair. Its positions determine the row, giving at most
+\(\sum_{j=2}^8\binom j2=84\) choices. Each longer ordinary row
+contributes at least two to the sum of \eqref{eq:both-rate} and
+its reflection. Counting just two and dividing by six leaves
+coefficient \(1-2/6>0\) in the total, so we may use the full
+ordinary allowance. Thus
+\begin{equation}\label{eq:nine}
+ \card\F\le N+84+\sum_{d\ge1}S(q_d,9)
+       +\left\lfloor\frac{2Z+5N+7n-2S(n,9)}6\right\rfloor .
+\end{equation}
+Direct summation suffices for \(80\le n<2500\). For \(n\ge2500\)
+use \(S(n,9)\ge n^2/4\) and \eqref{eq:harmonic}. The inequality
+\[
+ (1/2-329/800-1/12)n>5+\log(n/2)+84/n
+\]
+holds at 2500 by \(\log 1250<8\), and the difference increases.
+This gives the stronger bound \(\binom n2\).
+
+\paragraph{Bounds before placing the pair}
+At each pitch \(d\) put \(k=\ceil{w/d},\ L=q_d\), and define
+\begin{equation}\label{eq:displace}
+ H(d)=S(L,b)+\sum_{\ell=3}^{\min(b-1,L)}
+                      \min((\ell-k)_+,L+1-\ell).
+\end{equation}
+This bounds the number of genuine rows at this pitch apart from
+the pair. Shorter rows in the sum contain \(x\) and span \(p\),
+so must contain a fixed segment of \(k+1\) terms. The summand
+bounds their starts. Equivalently the slot count through this
+segment at lengths at least \(m'\) is at most
+\[
+ R(\floor{(L-k)/2}+1,\floor{(L-k+1)/2};m'-k)
+\]
+for \(k<L\), and zero otherwise. Centering the segment on a line
+of the maximum length attains the minimum in each summand
+simultaneously. We may therefore subtract the value at \(m'=b\)
+from that at \(m'=3\) to obtain the short sum. Ordinary slots of
+type \(Y\) lie in \([x+1,N]\) and contain \(p\), giving
+\(Q\le R(w,n-x-w;b)\).
+
+Let \(P_*,O_*,G'_*\) bound \(f+h+t,Q\) and the genuine nonunit
+count from length three, respectively. In \eqref{eq:both-total}
+apply \eqref{eq:pcontacts} at the second endpoint. At the first
+use the same estimate, \eqref{eq:both-rate} or
+\eqref{eq:coarse-enclose}, giving
+\begin{equation}\label{eq:prepair}
+\begin{split}
+ \card\F\le N+G'_*+V(a)+\min\Big\{&
+ P_*+V(b),\quad
+ P_*+\frac{A_x-2(P_*-O_*)_+}{d_a},\\
+ &\frac{Z+E_4+O_*+9n/2}{2}\Big\}.
+\end{split}
+\end{equation}
+In the second expression the ordinary rows through the first
+endpoint number at least the total ordinary count less the
+exclusive allowance at the second. The bound is nondecreasing
+in \(P_*\) since \(d_a\ge2\). Take \(P_*=H(1)\),
+\(O_*=R(w,n-w;b)\), \(G'_*=\sum_{d\ge2}H(d)\).
+
+\paragraph{Uniform bound for \(a\le8,\ n\ge1000\)}
+To control the \(n\log n\) errors in the first and third bounds,
+put \(u=(b-1)/n,\ v=w/n\). On \(z\ge0\) integrate
+\[
+ \min\{(z-\alpha)_+,(1/d-z)_+\},\qquad
+ \alpha=\begin{cases}v/d&z<u,\\0&z\ge u .\end{cases}
+\]
+The integral \(I_d(u,v)\) is nonincreasing in both variables.
+Compare the length-\(\ell\) count in \eqref{eq:displace} with
+\(n\) times the integrand at \(z=(\ell-\theta)/n,\ 0\le\theta\le1\).
+The short-length condition agrees except at one endpoint. The
+two arguments of the minimum decrease by at most \(\theta\)
+and \(2-\theta\), respectively, since \(q_d\le n/d+1\).
+Integrating the larger error costs at most \(3/2\) per term.
+With at most \(n/d\) terms per pitch and \(d\le N/2\), the total
+error divided by \(n^2\) is at most
+\[
+ \frac{3(1+\log(n/2))}{2n}\le\frac{12}{1000}.
+\]
+Also \(\sum_{d>50}I_d\le\sum_{d>50}1/(4d^2)\le1/200\).
+
+For each of the \(100^2\) closed squares of side \(1/100\)
+tiling \([0,1]^2\), let \(I\) be the sum of the integrals
+for \(2\le d\le50\) at its lower left corner plus \(1/200\), and
+evaluate \(I_1\) at that corner too. The maxima \(U,W\) of
+\(u-u^2/2,\ v(1-v)\) on the square bound \(V(b)/n^2\) and
+\(O_*/n^2\), respectively. With \(N+V(a)\le8n\) and
+\(Z+E_4+9n/2\le n^2/2+3n\) this gives
+\[
+ \frac{\card\F}{n^2}\le
+ I+\min\left(I_1+U+\frac{20}{1000},\
+       \frac14+\frac W2+\frac{43}{2000}\right)
+ <\frac{497}{1000}.
+\]
+For the strict inequality we integrate each triangular function
+exactly, splitting its support at the midpoint. The maximum occurs
+on the square starting at \((12/100,33/100)\) and is below \(B(n)/n^2\).
+
+\paragraph{Finite bounds}
+For \(28\le n<1000\) enumerate
+\(4\le b\le N,\ 0\le w\le N,\ 4\le a\le\min(b,8)\).
+For \(n<80\) treat \(9\le a\le b\) as one class when \(b\ge9\).
+Use nine for the first exclusive minimum and its rate index,
+but use \(b\) for the witness size in bounding \(C_Y\).
+This weakens \eqref{eq:pcontacts} since \(V\) is nondecreasing
+up to \(N\) and \(c_{k-1}(h)\) is nonincreasing in \(k\).
+For \(n\ge80\) use \eqref{eq:nine} for this class.
+
+Apply \eqref{eq:prepair} first as stated, then refine the bounds
+as we specify the placement.
+\begin{enumerate}
+\item Take \(0\le x\le N-w\) and
+\(O_*=R(w,n-x-w;b)\). Put
+\(P_*=O_*+R(x+1,n-x-w;3-w)\), allowing all ordinary rows
+through \(x,p\) of length at least three.
+\item Take \(\max(1,w)\le g\le N-x\). Use \(O_*=Q\) and
+\(P_*=P+Q+J\) from the three individual counts.
+\item Take \(G'_*=G_*\) from \eqref{eq:pslot} and the accompanying
+formulas. In addition test the upper bound
+\[
+ N+G_*+P+Q+\frac{A_x-2P}{d_a}
+        +\frac{A_Y-2Q}{d_b}
+        +\left(1-\frac2{d_a}-\frac2{d_b}\right)_+ J .
+\]
+To obtain it, divide the two bounds \eqref{eq:both-rate} by their
+rates, add them and maximize the remaining linear terms.
+\end{enumerate}
+A bound below \(B(n)+1\) at any stage excludes that placement.
+
+\paragraph{Paying for the common rows}
+Let \(I(g)\) count unordered pairs of divisors of \(g\) incomparable
+under divisibility, and put \(\gamma=(g-1-2I(g))_+\).
+For \(t>0\), Lemma~\ref{lem:support} saves at least
+\[
+ \gamma+\min\{i+j:0\le i\le x,\ 0\le j\le y,\
+                         (i+1)(j+1)\ge t\}
+\]
+from the bound \(n-2\) on \(C_0\). Indeed \(R_1(g)\le2I(g)\)
+by bounding cover sizes by edge counts in \eqref{eq:cover-price}.
+Take \(i,j\) as the extensions of the union beyond the pair.
+Initially use \(c_1(t)\) as a lower bound on the minimum.
+At \(t=0\) save zero.
+
+For the contribution \(C_0+G_*\) to the total estimate we can
+also save on common crooked rows or on vacant slots in \(G_*\).
+For \(d=2,3\) with \(d\mid g,\ 2d\le g\le78\) this saves
+\(\floor{x/d}+\floor{y/d}\). Take only the largest saving,
+including the ordinary one.
+
+Let \(W\) be the union of the genuine rows of pitch \(d\) through
+the pair. Suppose first that it is nonempty. It is an AP, and
+every crooked row through the pair has AP trace on \(W\), since
+its traces on the constituent rows agree between the endpoints
+and hence have the same pitch. Keep the union as a reserved row.
+Whenever a crooked row has a site off the pair private among the
+current rows including \(W\), remove the row and charge one such
+site. The proof of Lemma~\ref{lem:orders} applies at termination
+with \(W\) included, except for the final assertion about two primes.
+Indeed \(W\) has a complete grid and the intersection
+pitch rule still holds. Its order is \(\xi=g/d\). The nonprincipal
+rows cost at most \(\card{\partial D}\), and each principal crooked
+row selects one exterior site. For all divisor-closed sets \(D\)
+containing \(\xi\), including chains, direct enumeration gives
+\[
+ \card{\partial D}+2\sum_{u\in D}C_u(\xi)
+            \le\sum_{b'\in D,\ b'>1}\varphi(b').
+\]
+Thus the internal sites of the terminal union off the pair
+cover both the nonprincipal rows and the selections discarded
+in \eqref{eq:cover-price}. The remaining principal charges use
+distinct exterior sites off \(W\). Each possible exterior site on
+the line of \(W\) either belongs to this union and saves one site
+or certifies a vacancy, namely the shortest progression of pitch
+\(d\) containing that site and the pair. These slots are distinct
+and counted in \(G_*\). For empty \(W\) they are all vacant, so
+the sparse bound on \(C_0\) suffices.
+
+\paragraph{Exclusive counts}
+With a saving \(s'\) at \(t\), strict excess requires
+\[
+  f+h+C_x+C_Y\ge B(n)+1-N-G_*-t+s',\qquad
+                0\le f\le P,\quad 0\le h\le Q .
+\]
+Use \eqref{eq:pcontacts} and the constant bound
+\(d_a C_x\le Z+E_a\) for \(C_x\), and \eqref{eq:enclose}
+without its last deduction for \(C_x+h\). Use their reflections
+as well. Before varying \(0\le t\le J\), bound \(t-s'\) by
+\(\max(0,J-\gamma-c_1(J))\). At fixed \(t\) bound \(f+C_x,h+C_Y\)
+by substituting \(P,Q\) for the ordinary counts. Both sums have
+nondecreasing bounds using either the contact or the constant
+estimate. Subtract the bounds on \(h+C_Y\) and \(C_x\) from the
+required total to bound \(f\) below, and similarly for \(h\).
+Use both lower bounds in the contact savings. No simultaneous
+attainment is required.
+
+Apply the next two refinements also at \(Y\).
+\begin{enumerate}
+\item To bound \(F+C_x\) for \(F=f+t\) in a given range, vary the
+length of the ordinary union. For zero ordinary rows use just the
+constant bound. Otherwise write \(\delta=\mathbf1_{t>0}\) and
+take \(m'=a\) when \(t=0\), \(m'=\min(a,\max(3,g+1))\) otherwise.
+For each possible union length \(\max(m',w+1)\le L\le n-1+\delta\),
+centering the segment from the endpoint to the pivot gives
+\[
+ D(k)=R(\floor{(L-w)/2}+1,\floor{(L-w+1)/2};k-w),
+ \quad F\le D(m').
+\]
+Exactly \(L-1-\delta\) sites lie off the pair since any interval
+from \(x\) reaching \(Y\) is common. Counting uncovered pairs gives
+\[
+ \card X\ge\binom{L-1-\delta}2-D(3)+F.
+\]
+Here every absent interval counted has length at least three.
+Use the largest feasible \(F\) at each \(L\) since \(1-1/d_a\ge0\),
+then maximize over lengths. Apply this first to the remaining
+ranges and then to individual choices of \(f,h\).
+\item Fix \(f,t\) with \(F>0\) and distinguish the two arms of
+the union. Translate \(x\) to zero and enumerate \([-i,j]\) with
+\(0\le i\le x,\ w\le j\le N-x,\ [j\ge g]=\delta\).
+At minimum length \(k\) the exclusive and common slot counts are
+\[
+ R(i+1,(\min(g,j+1)-w)_+;k-w),\qquad
+ R(i+1,(j-g+1)_+;k-g).
+\]
+Require room for \(f,t\) at minima \(a,3\), respectively.
+Subtract \(f,t\) from the corresponding capacities at minimum
+three to bound the number of absent intervals of each type.
+Of pairs strictly straddling \([0,w]\), at most
+\(i(\min(j,g-1)-w)_+\) end before \(g\) and \(i(j-g)_+\) after
+\(g\). Limit each count by the corresponding bound on absent
+intervals. From \(Z\) remove all internal pairs except for these
+allowances, and all pairs forming an AP triple with zero that
+have a site outside \([-i,j]\). This bounds the available unit weight.
+
+For the extra weights in Lemma~\ref{lem:rates} consider only
+board pairs off both endpoints. At minimum four we can use
+\((1,4,1),(1,6,1),(-1,2,1)\) by the exceptions in
+Lemma~\ref{lem:double}. A deficient weighted pair in \([-i,j]\)
+must strictly straddle the root and pivot, say \(l<0\le w<r'\).
+No subinterval of the union containing this pair can be an actual
+row. Thus the two counts
+\[
+ (1+i+l)(\min(g,j+1)-r')_+,\qquad
+ (1+i+l)(j+1-\max(g,r'))_+
+\]
+must fit the respective bounds on absent intervals. Add the extra
+weights satisfying these conditions, divide by \(d_a\) and round down.
+\end{enumerate}
+For \(28\le n<1000\), only 9050 tuples \((n,a,b,w,x,g,t)\)
+require individual \(f,h\) tests when we group minima at nine.
+None reaches the required total.
+
+\paragraph{Orders 13 through 27}
+For \(13\le n\le27\) repeat the same tests, grouping minima at nine.
+In each remaining case let \(u_x,u_Y\) bound \(C_x,C_Y\) after both
+refinements. In a strict family, removing the pair leaves at
+least \(B(n)\) members, of which \(P'=f+h+t\) are ordinary. Put
+\[
+  A=\max\{P',\ B(n)-(n-2)-u_x-u_Y\}.
+\]
+Since \(C_0\le n-2\), at least \(A\) remaining rows are genuine and
+at least \(A-P'\) are genuine of nonunit pitch. This argument uses
+no saving from common slots a second time.
+
+Group the remaining cases by \(n,x,g,w\). At \(n=13\) separate
+\(P'<13\) from \(P'\ge13\). Minimize \(P',A-P',A\) separately in
+each group to obtain three simultaneous lower bounds. Apply
+Lemma~\ref{four:colors} to the complete list in Section~\ref{four:graph}
+with these bounds at minimum size three and pivot \(x+w\), without
+further reflection. Require triples to contain \(x\) and color only
+vertices, genuine or crooked, meeting \(\{x,x+g\}\). Every remaining
+member meets both requirements. Use the full list of genuine
+candidates for the ranks. First omit the residue restriction,
+then consider all six phases if necessary. A list truncated at
+\(200\,000\) gives no bound. All required color counts are below \(B(n)\).
+
+The numbers of nonempty groups are
+\[
+\begin{array}{@{}crrrrrrrr@{}}
+\toprule
+n&13&14&15&16&17&18&19&20\\\midrule
+\text{groups}&70&40&40&42&45&30&48&14\\[2pt]
+n&21&22&23&24&25&26&27\\\midrule
+\text{groups}&26&14&18&6&12&9&2\\
+\bottomrule
+\end{array}
+\]
+At \(n=14\) the largest color count is \(94\), one below \(B(14)\).
+This settles the case of two common endpoints.
+
+\subsection{One common endpoint}\label{pairs:one}
+
+Suppose \(n\ge28\) and \(\card{H_3}=1\). For \(n\ge52\)
+Lemma~\ref{three:center} applies independently of this proposition.
+Its extension to smaller orders uses the proposition, so for
+\(28\le n\le51\) we argue separately. We exploit divisibility of
+repeated gaps even when all supporting intervals miss the root.
+
+Place the common endpoint at 0 on \([-L,R]\), \(L+R=N\).
+All \(p\ge1\) pairs contain the root. Reflect to make the common
+integer pivot \(w\) nonnegative, choosing a positive leaf at
+\(w=0\). Since each pair spans the pivot, the largest leaf \(g\)
+satisfies \(w\le g\), strictly if \(p\ge2\). Every omitter of 0
+contains \(g\). As in Section~\ref{star:graph} assume at least
+two omitters. Their minimum size \(s\) satisfies
+\[
+                 4\le s<s_*(n)
+\]
+by Lemma~\ref{lem:star}. This is the same \(s\) as in the
+threshold notation, since \(H_{s-1}=H_3=\{0\}\) and
+\(H_s=\varnothing\).
+
+Let \(y,o\) count crooked and ordinary omitters, \(C,f\) the
+corresponding rooted rows of size at least three, and \(G'\) all
+nonunit genuine rows of size at least three. Thus
+\[
+ \card\F=p+y+o+W,\qquad W=C+f+G'.
+\]
+Call the exterior pairs of rooted triples \emph{links}. Let \(t\)
+be their number and put
+\[
+ P_0=\binom N2,\qquad V_0(j)=P_0-\binom{N-j}2 .
+\]
+A shortest omitter meets every link. The number of exterior pairs
+meeting it also bounds \(C\) by first contacts. Thus
+\begin{equation}\label{pairs:basic}
+ C,t\le V_0(s),\qquad
+ t\le P_0-\binom{L+w-1}2\quad(w>0),
+\end{equation}
+since a link wholly below a positive pivot would give a triple
+whose span misses the pivot.
+
+\paragraph{Counts at the leaf}
+Let \(b_0\) be the saving given by Lemma~\ref{lem:grid} at \(q=1\)
+with just the pair marked and reserve \(s-3\), minimized over gaps
+1 through \(N\). Take its maximum with zero by Lemma~\ref{lem:sparse}.
+On the board without the root, \(D=N-2-b_0\) bounds the number of
+crooked omitters through \(g\) and another fixed site. Indeed each
+has at least \(s-2\) unmarked sites before its unit charge.
+
+For \(p\ge2\) use \(p+y\le N-c_1(o)\) as in Section~\ref{pairs:multiple}.
+Without nonunit genuine omitters this case follows from
+Section~\ref{star:common}.
+
+For \(p=1\) some link misses \(g\), since otherwise the short rows
+would share both endpoints. Order the two sites of this link and
+assign omitters to the first site they contain. This gives
+\begin{equation}\label{pairs:om}
+ 0\le y\le 2D-1,\qquad
+ o\le\floor*{\frac{(b_0+2)^2}{4}}+
+       \floor*{\frac{(b_0+2+2D-1-y)^2}{4}} .
+\end{equation}
+The second class excludes the first site. With \(j\) unused
+units in a class, Lemma~\ref{lem:support} bounds the total
+extension of its ordinary intervals beyond the pair by \(b_0+j\).
+Hence at most \(\floor{(b_0+j+2)^2/4}\) intervals occur.
+Successive differences are nondecreasing, so put all slack in
+one class as in \eqref{three:om}.
+
+For \(p=1,\ y\ge D+2\) delete \(g\) from the graph of links.
+At each remaining vertex \(v\) at least \(y-D\) crooked omitters
+miss \(v\). Their intersection is an AP through \(g\) avoiding
+0 and \(v\). It contains all remaining neighbors of \(v\), since
+each omitter meets every link. If ordinary it lies in \([1,R]\).
+Otherwise its length is at most \(\ceil{n/2}\). For positive
+degree, Lemma~\ref{lem:sparse} with this AP fixed on \(N-1\)
+available sites gives \(y-D\le N-2-\deg v\). Thus
+\begin{align}
+ d_*&=\min\{\max(R,\ceil{n/2})-1,(N-2+D-y)_+\},\nonumber\\
+ t&\le N-1+\min\{(s-1)d_*,\floor{(N-1)d_*/2}\}.
+ \label{pairs:degree}
+\end{align}
+After allowing all edges at the deleted vertex, use both the
+size-\(s-1\) cover left after deleting \(g\) and the degree sum.
+
+\paragraph{Ordinary intervals with \(y\) crooked omitters}
+For \(o>0\) let \(U\) and \(K=[c,e]\) be the union and intersection
+of the ordinary omitters. Then
+\[
+        1\le c\le w\le g\le e\le R,\qquad
+        \ell=\card U,\quad k=\card K.
+\]
+Let \(u,v\) count the sites of \(U\) to the left and right of
+\(K\), respectively. With \(M_j=R(u+1,v+1;j-k+1)\) we have
+\(o\le M_s\). For \(p=1\) we further claim that
+\begin{align}
+ y&\le\binom{N-1}2-\binom{\ell-1}2+M_3-o,
+       \label{pairs:occupied}\\
+ (s-1)y&\le (N-\ell)D+(\ell-1)(N-\ell)
+   +\floor{(\ell-k)^2/2}+\sum_{x\ne0,g}R_1(|x-g|).
+       \label{pairs:incidences}
+\end{align}
+Each crooked omitter has a deficient pair relative to root \(g\)
+on the board without 0. Within \(U\) the extreme ordinary omitters
+cover all pairs except possibly those strictly straddling \(K\).
+Each uncovered pair there determines a distinct absent interval
+through \(K\) of length at least three, proving the first bound.
+
+For the second bound, sum the crooked counts through \(g,x\).
+Each crooked omitter contributes its size minus one.
+Outside \(U\) use \(D\). At \(x\in K\setminus\{g\}\) the supporting
+union has size \(\ell\). On the left and right wings the extreme
+intervals give sizes at least \(\ell-v,\ell-u\), respectively.
+Now apply Lemma~\ref{lem:support} and \(2uv\le(\ell-k)^2/2\).
+
+At fixed \(k,\ell\), counting along antidiagonals shows that
+all \(M_j\) are maximized by dividing \(u+v=\ell-k\) as evenly
+as possible subject to \(u\le w-1,\ v\le R-g\).
+Test \(\max(k,s)\le\ell\le R\). For \(p\ge2\) we need only
+\(o\le M_s\), so take \(\ell=R\).
+
+\paragraph{Repeated gaps}
+Let \([-a,b]\) be the union of the rooted ordinary rows counted by
+\(f\), with \(a=b=0\) for an empty union. For \(o>0\) we combine
+its extent and a lower bound \(m'\ge1\) on \(o\) to control
+rooted rows missing the common interval of the ordinary omitters.
+
+\begin{lemma}\label{pairs:gap}
+In this setting put \(A=c(R-e+1)\) and let
+\[
+ S_b=\sum_{i=c}^{\min(e,b)}(b-1-R_1(i)-(i-c))_+ .
+\]
+Write \(M(a',b')=R(a',R-b'+1;s+a'-b')\) for the number of
+intervals in \([1,R]\) of length at least \(s\) starting at or
+before \(a'\) and ending at or after \(b'\), where
+\(0\le a'\le c\le e\le b'\le R+1\).
+
+For \(1\le x<c,\ e<z\le R\) with \(d=z-x\mid x\),
+let \(D(x,z)\) be the maximum of zero and the values of
+\[
+           L+h-\floor{h/d}+j-1
+\]
+over \(0\le h<x,\ 0\le j\le R-z\) subject to the following
+constraint, in which \(v=R-j+1\).
+\begin{equation}\label{pairs:strips}
+ R(c-x,z-e;s-k+1)+M(h,z)+M(x,v)-M(h,v)
+ \le M(c,e)-m'.
+\end{equation}
+Then
+\begin{equation}\label{pairs:cross}
+ C+o\le V_0(k)-S_b+A+
+ \sum_{\substack{1\le x<c,\ e<z\le R\\ z-x\mid x}} D(x,z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assign rooted crooked rows meeting \(K\) to their first contact
+in increasing order. At \(i\le b\) the rooted interval reaching
+\(b\) supports \(0,i\), giving the full-board bound \(N-b+R_1(i)\).
+Taking the smaller of this and \(n-2-(i-c)\) at each such site
+gives \(V_0(k)-S_b\) in total.
+
+Each remaining rooted crooked row meets an ordinary omitter starting
+at \(c\) and one ending at \(e\), so meets both sides of \(K\) in
+\([1,R]\). Take its nearest sites \(x<c,\ z>e\) on these two sides.
+The gap \([x+1,z-1]\) misses the row and thus gives an absent
+interval through \(K\), distinct for each pair. There are \(A\)
+intervals through \(K\), including lengths below \(s\). Thus the
+\(o\) actual intervals and one row per pair together use at most
+\(A\) places.
+
+If two rows use the same pair, their intersection is an AP with
+consecutive terms \(x,z\) that also contains zero. Hence \(d=z-x\)
+divides \(x\). Every row in this group contains the grid of pitch
+\(d\) from 0 to \(z\), possibly with extra sites between 0 and \(x\).
+
+In each row choose a site off the maximal run of multiples of
+\(d\) containing 0 and \(z\). Such a site exists since the row is
+crooked. It is private in the group, since a shared site would
+extend the intersection of pitch \(d\) to it. At most \(L\)
+choices are negative. Let \(h\) be the greatest positive choice
+below \(x\), or zero if none, and \(v\) the least above \(z\),
+or \(R+1\) if none. Below \(x\) positive choices avoid multiples
+of \(d\), giving at most \(L+h-\floor{h/d}+R-v+1\) rows.
+
+Three sets of ordinary slots must be vacant. Intervals inside
+the open gap miss the entire group. An interval starting at
+or before \(h\) and ending at or after \(z\) would meet the row
+choosing \(h\) in an AP with consecutive terms \(x,z\), putting
+\(h\) on the grid. An interval starting at or before \(x\) and
+ending at or after \(v\) would likewise extend the run in the row
+choosing \(v\). The last two sets are empty at their respective
+default values. They overlap in \(M(h,v)\) slots and are disjoint
+from the first set. Restricting all three counts to intervals
+through \(K\) of length at least \(s\) gives \eqref{pairs:strips}.
+Deducting the first row already counted for each pair proves
+the claimed bound.
+\end{proof}
+
+\paragraph{Reserved pairs}
+Apply Lemma~\ref{three:reserved} with its parameter \(k=3\). All
+omitters contain \(g\). The bounds \eqref{three:one}
+and \eqref{three:two} are independent of this proposition.
+Let \(A(i,j)=\floor{i/2}+
+\floor{j/2}+\min(i,j)\) count pairs forming an AP triple with
+zero in \([-i,j]\). For pitch \(d\) put \(h=\ceil{w/d}\) and use
+\[
+ F_d(i,j;m)=R(i+1,(j+1-h)_+;m-h)
+\]
+to count slots of length at least \(m\) through zero on \(d[-i,j]\)
+spanning the pivot. Write \(F=F_1(a,b;3)\), \(F'=F_1(a,b;4)\),
+taking both to be zero for an empty union. Put
+\[
+ D_0=P_0-A(L,R)-\binom{a+b}2+A(a,b).
+\]
+This counts the exterior pairs left after reserving all pairs
+forming an AP triple with zero and all pairs in the ordinary union.
+
+For \(d\ge2\) vary \(0\le i\le\floor{L/d}\), \(h\le j\le\floor{R/d}\)
+as the maximum left and right arms, in pitch units, of rooted
+genuine rows of pitch \(d\) and size at least three.
+Let \(P(i,j)\) count pairs of nonzero sites in \([-i,j]\)
+with coprime absolute values that form no AP triple with zero.
+Scaling by \(d\) reserves
+\[
+ Q_d=P(i,j)-P(\min(i,\floor{a/d}),\min(j,\floor{b/d}))
+\]
+new pairs. Their gcd determines the pitch, so the sets of
+reserved pairs are disjoint across pitches.
+Let \(h_d,j_d\) be the respective maxima of zero and
+\[
+ F_d(i,j;3)-Q_d,\qquad
+ F_d(i,j;3)+F_d(i,j;4)-Q_d .
+\]
+Zero allows an empty line. The number \(O_d\) of omitting slots at
+\(g\) of length at least \(s\) is given by \eqref{eq:pslot} with
+\(R-g,g-w\) replacing \(x,w\). Write \(x\circ_d y=x+y\) if \(d\mid g\)
+and \(x\circ_d y=\max(x,y)\) otherwise, since in the latter case
+the two lines cannot both occur. Let \(G_*\) combine the full-board
+\(F_d\) at minimum three and \(O_d\) by this rule, summing over
+nonunit pitches \(2\le d\le N/2\). With \(\beta\) as in
+Lemma~\ref{lem:double} we obtain
+\begin{align}
+ W&\le H=D_0+F+\sum_d(h_d\circ_d O_d),\label{pairs:h}\\
+ 2W-t&\le J=D_0+\beta+F+F'+\sum_d(j_d\circ_d 2O_d).
+ \label{pairs:j}
+\end{align}
+Here \(\beta\) covers all single-deficiency exceptions. A deficient
+reserved pair straddles zero, since on one arm a segment reaching
+the farther site covers both. Its positive site lies beyond \(w\)
+since the segment through its negative site extends
+at least as far as \(w\).
+The pair thus determines a distinct missing slot spanning the
+pivot. Its length is at least four since the pair forms no AP triple
+with zero. It pays in both bounds. The second counts each actual
+triple only once.
+
+For \(o=0,\ p+y\le N\) the common-point count in
+Section~\ref{star:root} shows that strict excess requires a
+nonunit genuine omitter. If \(3(s-1)>N\) it has pitch two.
+If also \(g\) is odd, this excludes even pitches through zero.
+Then replace each summand in \eqref{pairs:h} by \(O_d\) for
+even \(d\) and \(h_d\) for odd \(d\).
+
+\paragraph{Final comparison}
+Enumerate \(n,L,w,g,s\) in the stated ranges and
+\(0\le a\le L,\ 0\le b\le R\), requiring \(b\ge w,\ a+b\ge2\)
+except at \((0,0)\). For one pair vary \(y\) by \eqref{pairs:om}
+and set \(P=1+y\). For several pairs take \(P=N\).
+Combining \eqref{pairs:h} and \eqref{pairs:j} with the first-contact
+estimate gives the upper bound
+\[
+ M_0=\min\{H,\floor{(J+t_*)/2}, F+G_*+V_0(s)\}
+\]
+for the rooted crooked rows and all genuine rows other than pairs
+and ordinary omitters. Take the link bound \(t_*\) from
+\eqref{pairs:basic} and, when applicable, \eqref{pairs:degree}.
+Without ordinary omitters test \(P+M_0\le B\), using the preceding refinements as needed.
+Otherwise find the least positive integer \(m'\le O_1\) satisfying
+\[
+ B+1\le P+M_0+m'-[p\ge2]c_1(m').
+\]
+If none exists, strict excess is impossible. Otherwise \(o\ge m'\)
+and \(p+y\le P-[p\ge2]c_1(m')\). For one pair require also that
+\eqref{pairs:om} allow this many ordinary omitters.
+
+For each \(g-w+1\le k\le R\) test the union lengths \(\ell\) above,
+requiring room for at least \(m'\) ordinary omitters. For a single
+pair use this lower bound in \eqref{pairs:occupied} and impose
+\eqref{pairs:incidences} as well. If any length passes, apply Lemma~\ref{pairs:gap}
+for each \(1\le c\le w\le g\le e=c+k-1\le R\) with
+\(R(c,R-e+1;s-k+1)\ge m'\). Check that the right side of
+\eqref{pairs:cross} plus \(F+G_*+P-[p\ge2]c_1(m')\) is at most \(B\).
+
+Of \(5\,191\,512\) initial tuples \((n,L,w,g,s)\), \(807\,699\)
+reach the comparison by pair count. The length test leaves
+\(74\,850\,647\) evaluations of \eqref{pairs:cross}.
+By inclusion of missing slots in \eqref{pairs:strips}, feasible
+\(j\)'s form a possibly empty initial interval that can only shrink
+as \(h\) increases. All comparisons hold, proving
+Proposition~\ref{pairs:bound}.
